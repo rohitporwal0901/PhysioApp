@@ -1277,28 +1277,12 @@
       </div>
     </div>
 
-    <!-- Mobile Speed Dial FAB (Combines Chat & Top) -->
-    <div class="sm:hidden flex flex-col items-end gap-3 pointer-events-auto">
-
-      <!-- Expanded Options -->
-      <div *ngIf="isFabMenuOpen" class="flex flex-col items-end gap-3 mb-2 animate-fade-in-up">
-        <div class="flex items-center gap-3">
-          <span class="bg-slate-800 text-white text-[10px] font-bold px-2 py-1 rounded-md shadow-sm">Top</span>
-          <button (click)="scrollToTop(); isFabMenuOpen = false"
-            class="w-10 h-10 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-lg flex items-center justify-center transition-all bg-gradient-to-tr from-emerald-600 to-teal-500">
-            <i-lucide name="arrow-up" class="w-4 h-4"></i-lucide>
-          </button>
-        </div>
-      </div>
-
-      <!-- Main Toggle -->
-      <button (click)="toggleFabMenu()"
+    <!-- Mobile Scroll-to-Top FAB -->
+    <div class="sm:hidden flex flex-col items-end pointer-events-auto">
+      <button (click)="scrollToTop()" aria-label="Scroll to top"
         class="w-12 h-12 rounded-full bg-gradient-to-tr from-primary-600 to-emerald-500 text-white shadow-lg shadow-emerald-500/30 flex items-center justify-center transition-all duration-300 active:scale-95 z-50">
-        <i-lucide *ngIf="!isFabMenuOpen" name="layout-grid"
-          class="w-5 h-5 transition-transform duration-300"></i-lucide>
-        <i-lucide *ngIf="isFabMenuOpen" name="x" class="w-5 h-5 transition-transform duration-300 rotate-90"></i-lucide>
+        <i-lucide name="arrow-up" class="w-5 h-5"></i-lucide>
       </button>
-
     </div>
   </div>
 
