@@ -212,7 +212,7 @@ export class DoctorProfileComponent implements OnInit {
                 const currentUser = this.authService.currentUser;
                 paymentResponse = await this.paymentService.openRazorpay({
                     amount: this.appointmentFee,
-                    name: 'HealthHub',
+                    name: 'HospitalAthome',
                     description: `Appointment with ${this.doctor.fullName || this.doctor.name}`,
                     bookingType: 'appointment',
                     metadata: {

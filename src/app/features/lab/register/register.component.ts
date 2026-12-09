@@ -255,7 +255,7 @@ export class LabRegisterComponent {
             try {
                 paymentResponse = await this.paymentService.openRazorpay({
                     amount: this.selectedPlan.price,
-                    name: 'HealthHub',
+                    name: 'HospitalAthome',
                     description: `${this.selectedPlan.name} — Lab Subscription`,
                     bookingType: 'subscription',
                     metadata: {

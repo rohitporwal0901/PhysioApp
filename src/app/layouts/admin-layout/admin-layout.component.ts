@@ -115,7 +115,7 @@ export class AdminLayoutComponent implements OnInit {
         try {
             paymentResponse = await this.paymentService.openRazorpay({
                 amount: this.selectedPlan.price,
-                name: 'HealthHub',
+                name: 'HospitalAthome',
                 description: `${this.selectedPlan.name} — Subscription Renewal`,
                 bookingType: 'subscription',
                 metadata: {

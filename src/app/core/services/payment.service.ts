@@ -114,9 +114,9 @@ export class PaymentService {
         order_id: order.orderId,
         amount: order.amountInPaise,
         currency: order.currency,
-        name: options.name || 'HealthHub',
+        name: options.name || 'HospitalAthome',
         description: options.description,
-        image: 'https://ui-avatars.com/api/?name=HealthHub&background=0d8abc&color=fff&bold=true',
+        image: 'https://ui-avatars.com/api/?name=HospitalAthome&background=0d8abc&color=fff&bold=true',
         prefill: {
           name: options.prefill?.name ?? '',
           email: options.prefill?.email ?? '',

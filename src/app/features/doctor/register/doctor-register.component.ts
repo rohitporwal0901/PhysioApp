@@ -283,7 +283,7 @@ export class DoctorRegisterComponent implements OnInit {
             try {
                 paymentResponse = await this.paymentService.openRazorpay({
                     amount: this.selectedPlan.price,
-                    name: 'HealthHub',
+                    name: 'HospitalAthome',
                     description: `${this.selectedPlan.name} — Doctor Subscription`,
                     bookingType: 'subscription',
                     metadata: {

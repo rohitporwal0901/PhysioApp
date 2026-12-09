@@ -17,7 +17,7 @@ import { LucideAngularModule } from 'lucide-angular';
             <div class="rzp-logo">
               <i-lucide name="shield-check" class="w-5 h-5 text-white"></i-lucide>
             </div>
-            <span>HealthHub Payments</span>
+            <span>HospitalAthome Payments</span>
           </div>
           <button class="close-btn" (click)="onCancel()">
             <i-lucide name="x" class="w-4 h-4"></i-lucide>

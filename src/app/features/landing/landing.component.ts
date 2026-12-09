@@ -174,10 +174,10 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     ];
 
     testimonials = [
-        { name: 'Priya Sharma', role: 'Working Professional', rating: 5, text: 'I consulted a cardiologist on HealthHub and was diagnosed early. The doctor was thorough, explained everything clearly and my health has improved dramatically.', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop' },
+        { name: 'Priya Sharma', role: 'Working Professional', rating: 5, text: 'I consulted a cardiologist on HospitalAthome and was diagnosed early. The doctor was thorough, explained everything clearly and my health has improved dramatically.', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop' },
         { name: 'Ramesh Gupta', role: 'Business Owner', rating: 5, text: 'Booking an appointment took 2 minutes. The doctor was on time, the consultation was excellent and my diabetes is now well under control. Highly recommend!', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop' },
-        { name: 'Neha Verma', role: 'School Teacher', rating: 5, text: 'Found a top dermatologist in my city through HealthHub. The skin condition I\'d struggled with for years was resolved in just 4 weeks. Truly life-changing!', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop' },
-        { name: 'Arjun Mehta', role: 'Software Engineer', rating: 5, text: 'My mother needed a neurologist urgently. HealthHub connected us with a specialist same day. The care and follow-up were outstanding. Couldn\'t be more grateful.', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop' },
+        { name: 'Neha Verma', role: 'School Teacher', rating: 5, text: 'Found a top dermatologist in my city through HospitalAthome. The skin condition I\'d struggled with for years was resolved in just 4 weeks. Truly life-changing!', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop' },
+        { name: 'Arjun Mehta', role: 'Software Engineer', rating: 5, text: 'My mother needed a neurologist urgently. HospitalAthome connected us with a specialist same day. The care and follow-up were outstanding. Couldn\'t be more grateful.', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop' },
         { name: 'Sunita Rao', role: 'Retired Civil Servant', rating: 5, text: 'The senior citizen health programme connected me with a caring geriatrician. Regular check-ups, medication reminders and follow-ups — all managed seamlessly. 10/10.', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop' },
     ];
 
@@ -205,10 +205,10 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     ];
 
     socialLinks = [
-        { icon: 'instagram', label: 'Instagram', url: 'https://instagram.com/healthhub' },
-        { icon: 'twitter', label: 'Twitter', url: 'https://twitter.com/healthhub' },
-        { icon: 'linkedin', label: 'LinkedIn', url: 'https://linkedin.com/company/healthhub' },
-        { icon: 'youtube', label: 'YouTube', url: 'https://youtube.com/healthhub' },
+        { icon: 'instagram', label: 'Instagram', url: 'https://instagram.com/hospitalathome' },
+        { icon: 'twitter', label: 'Twitter', url: 'https://twitter.com/hospitalathome' },
+        { icon: 'linkedin', label: 'LinkedIn', url: 'https://linkedin.com/company/hospitalathome' },
+        { icon: 'youtube', label: 'YouTube', url: 'https://youtube.com/hospitalathome' },
     ];
 
     @HostListener('window:scroll')
