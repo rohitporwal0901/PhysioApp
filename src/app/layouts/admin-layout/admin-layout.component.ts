@@ -117,6 +117,11 @@ export class AdminLayoutComponent implements OnInit {
                 amount: this.selectedPlan.price,
                 name: 'HealthHub',
                 description: `${this.selectedPlan.name} — Subscription Renewal`,
+                bookingType: 'subscription',
+                metadata: {
+                    planType: this.selectedPlan.type,
+                    userType: currentUser.role as any
+                },
                 prefill: {
                     name: currentUser.fullName,
                     email: currentUser.email
@@ -134,14 +139,16 @@ export class AdminLayoutComponent implements OnInit {
 
         const expiryDate = this.paymentService.calculateExpiryDate(this.selectedPlan.type);
 
-        await this.paymentService.saveSubscriptionTransaction({
+        await this.paymentService.verifyAndRecordPayment({
+            razorpay_order_id: paymentResponse.razorpay_order_id,
+            razorpay_payment_id: paymentResponse.razorpay_payment_id,
+            razorpay_signature: paymentResponse.razorpay_signature,
+            bookingType: 'subscription',
             userId: currentUser.uid,
             userType: currentUser.role as any,
             userName: currentUser.fullName,
             planType: this.selectedPlan.type,
-            amount: this.selectedPlan.price,
-            paymentResponse: paymentResponse,
-            expiryDate: expiryDate
+            amount: this.selectedPlan.price
         });
 
         await this.authService.updateProfile(currentUser.uid, {

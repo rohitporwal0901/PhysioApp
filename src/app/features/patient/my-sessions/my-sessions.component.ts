@@ -1,4 +1,5 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
@@ -19,6 +20,7 @@ export class MySessionsComponent implements OnInit {
   private bookingService = inject(BookingService);
   private authService = inject(AuthService);
   private toast = inject(ToastService);
+  private destroyRef = inject(DestroyRef);
 
   upcomingSessions: BookedAppointment[] = [];
   pastSessions: BookedAppointment[] = [];
@@ -48,7 +50,9 @@ export class MySessionsComponent implements OnInit {
   ngOnInit() {
     const user = this.authService.currentUser;
     if (user && user.role === 'patient') {
-      this.bookingService.getPatientAppointments(user.uid).subscribe(appointments => {
+      this.bookingService.getPatientAppointments(user.uid)
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe(appointments => {
         this.upcomingSessions = appointments
           .filter(apt => apt.status === 'pending' || apt.status === 'confirmed')
           .sort((a, b) => this.compareDateTime(a, b));

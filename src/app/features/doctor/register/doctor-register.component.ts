@@ -285,6 +285,11 @@ export class DoctorRegisterComponent implements OnInit {
                     amount: this.selectedPlan.price,
                     name: 'HealthHub',
                     description: `${this.selectedPlan.name} — Doctor Subscription`,
+                    bookingType: 'subscription',
+                    metadata: {
+                        planType: this.selectedPlan.type,
+                        userType: 'doctor'
+                    },
                     prefill: {
                         name: this.fullName,
                         email: this.email,
@@ -331,18 +336,20 @@ export class DoctorRegisterComponent implements OnInit {
                 if (currentUser) {
                     const expiryDate = this.paymentService.calculateExpiryDate(this.selectedPlan.type);
 
-                    // Save to transactions collection with real Razorpay IDs
-                    await this.paymentService.saveSubscriptionTransaction({
+                    // Verify payment signature & record subscription via Cloud Function
+                    await this.paymentService.verifyAndRecordPayment({
+                        razorpay_order_id: paymentResponse.razorpay_order_id,
+                        razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                        razorpay_signature: paymentResponse.razorpay_signature,
+                        bookingType: 'subscription',
                         userId: currentUser.uid,
                         userType: 'doctor',
                         userName: this.fullName,
                         planType: this.selectedPlan.type,
-                        amount: this.selectedPlan.price,
-                        paymentResponse: paymentResponse,
-                        expiryDate: expiryDate
+                        amount: this.selectedPlan.price
                     });
 
-                    // Update User Profile with subscription info
+                    // Sync local profile subscription state
                     await this.authService.updateProfile(currentUser.uid, {
                         subscription: {
                             plan: this.selectedPlan.type,

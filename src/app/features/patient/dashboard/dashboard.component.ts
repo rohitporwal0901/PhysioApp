@@ -1,4 +1,5 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MockApiService } from '../../../core/services/mock-api.service';
@@ -18,6 +19,7 @@ export class DashboardComponent implements OnInit {
   private api = inject(MockApiService);
   private bookingService = inject(BookingService);
   private authService = inject(AuthService);
+  private destroyRef = inject(DestroyRef);
 
   doctors$: Observable<any[]> | null = null;
   upcomingAppointments: BookedAppointment[] = [];
@@ -41,7 +43,9 @@ export class DashboardComponent implements OnInit {
       this.patientName = user.fullName.split(' ')[0];
 
       // Get real-time appointments from Firestore
-      this.bookingService.getPatientAppointments(user.uid).subscribe(appointments => {
+      this.bookingService.getPatientAppointments(user.uid)
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe(appointments => {
         // Show only confirmed appointments in the dashboard summary
         this.upcomingAppointments = appointments.filter(apt => apt.status === 'confirmed');
         this.isLoading = false;

@@ -1,9 +1,11 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { BookingService, BookedAppointment } from '../../../core/services/booking.service';
+import { BookingService, BookedAppointment, getLocalDateString } from '../../../core/services/booking.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { ImageUploadService } from '../../../core/services/image-upload.service';
+import { ToastService } from '../../../core/services/toast.service';
 import { Observable, of } from 'rxjs';
 import { LucideAngularModule } from 'lucide-angular';
 
@@ -20,10 +22,12 @@ export class AgendaComponent implements OnInit {
   private bookingService = inject(BookingService);
   private authService = inject(AuthService);
   private imageUploadService = inject(ImageUploadService);
+  private toast = inject(ToastService);
+  private destroyRef = inject(DestroyRef);
 
   allAppointments: BookedAppointment[] = [];
   filteredAgenda: BookedAppointment[] = [];
-  selectedDate: string = new Date().toISOString().split('T')[0];
+  selectedDate: string = getLocalDateString();
   private prevDate: string = this.selectedDate;
   selectedAppointment: BookedAppointment | null = null;
   isLoading = true;
@@ -60,11 +64,13 @@ export class AgendaComponent implements OnInit {
   ngOnInit() {
     const user = this.authService.currentUser;
     if (user && user.role === 'doctor') {
-      this.bookingService.getDoctorAppointments(user.uid).subscribe(data => {
-        this.allAppointments = data;
-        this.filterAgenda();
-        this.isLoading = false;
-      });
+      this.bookingService.getDoctorAppointments(user.uid)
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe(data => {
+          this.allAppointments = data;
+          this.filterAgenda();
+          this.isLoading = false;
+        });
     }
   }
 
@@ -118,9 +124,11 @@ export class AgendaComponent implements OnInit {
             if (this.selectedAppointment?.id === apt.id) {
               this.selectedAppointment.status = 'confirmed';
             }
+            this.toast.success('Appointment confirmed.', 'Confirmed');
           }
-        } catch (error) {
+        } catch (error: any) {
           console.error('Error confirming appointment', error);
+          this.toast.error(error?.message || 'Failed to confirm appointment.', 'Error');
         } finally {
           this.actionLoading = false;
         }
@@ -143,13 +151,15 @@ export class AgendaComponent implements OnInit {
         try {
           if (apt.id) {
             // Rejection cancels the appointment, opening the slot back up
-            await this.bookingService.updateAppointmentStatus(apt.id, 'cancelled');
+            await this.bookingService.updateAppointmentStatus(apt.id, 'cancelled', 'Declined by doctor');
             if (this.selectedAppointment?.id === apt.id) {
               this.selectedAppointment.status = 'cancelled';
             }
+            this.toast.info('Appointment declined.', 'Declined');
           }
-        } catch (error) {
+        } catch (error: any) {
           console.error('Error rejecting appointment', error);
+          this.toast.error(error?.message || 'Failed to decline appointment.', 'Error');
         } finally {
           this.actionLoading = false;
         }
@@ -219,15 +229,9 @@ export class AgendaComponent implements OnInit {
     this.isUploadingPrescription = true;
 
     try {
-      // Save treatment notes
-      if (this.clinicalNotes) {
-        await this.bookingService.updateTreatmentNotes(apt.id, this.clinicalNotes);
-      }
-
-      // Upload prescription files if any
+      // Upload prescription files first (if any) before atomic Firestore update
+      let uploadedFiles: { name: string; url: string; type: string }[] = [];
       if (this.prescriptionFiles.length > 0) {
-        const uploadedFiles: { name: string; url: string; type: string }[] = [];
-
         for (const pf of this.prescriptionFiles) {
           const path = `prescriptions/${apt.id}/${Date.now()}_${pf.name}`;
           const url = await this.imageUploadService.uploadFile(pf.file, path);
@@ -237,9 +241,18 @@ export class AgendaComponent implements OnInit {
             type: pf.type
           });
         }
+      }
 
-        await this.bookingService.updatePrescription(apt.id, uploadedFiles);
-        if (this.selectedAppointment?.id === apt.id) {
+      // Atomically save notes, prescriptions, and mark session as completed
+      await this.bookingService.completeAppointmentSession(apt.id, {
+        treatmentNotes: this.clinicalNotes,
+        prescriptionFiles: uploadedFiles.length > 0 ? uploadedFiles : undefined
+      });
+
+      if (this.selectedAppointment?.id === apt.id) {
+        this.selectedAppointment.status = 'completed';
+        this.selectedAppointment.treatmentNotes = this.clinicalNotes;
+        if (uploadedFiles.length > 0) {
           this.selectedAppointment.prescription = {
             files: uploadedFiles,
             uploadedAt: new Date()
@@ -247,17 +260,12 @@ export class AgendaComponent implements OnInit {
         }
       }
 
-      // Mark as completed
-      await this.bookingService.updateAppointmentStatus(apt.id, 'completed');
-      if (this.selectedAppointment?.id === apt.id) {
-        this.selectedAppointment.status = 'completed';
-        this.selectedAppointment.treatmentNotes = this.clinicalNotes;
-      }
-
+      this.toast.success('Session marked as completed.', 'Completed');
       this.closeCompleteModal();
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error completing appointment', error);
-      this.prescriptionUploadError = 'Failed to complete. Please try again.';
+      this.prescriptionUploadError = error?.message || 'Failed to complete. Please try again.';
+      this.toast.error(this.prescriptionUploadError, 'Error');
     } finally {
       this.actionLoading = false;
       this.isUploadingPrescription = false;
@@ -284,7 +292,7 @@ export class AgendaComponent implements OnInit {
     if (type === 'reminder') {
       message = `Hello ${apt.patientName}, this is a reminder for your HealthHub appointment today at ${apt.time}. Please be on time.`;
     }
-    
+
     // Clean phone number (remove any non-numeric characters except +)
     const phone = apt.patientPhone.replace(/[^\d+]/g, '');
     const baseUrl = `https://wa.me/${phone}`;

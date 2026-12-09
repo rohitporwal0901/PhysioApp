@@ -257,6 +257,11 @@ export class LabRegisterComponent {
                     amount: this.selectedPlan.price,
                     name: 'HealthHub',
                     description: `${this.selectedPlan.name} — Lab Subscription`,
+                    bookingType: 'subscription',
+                    metadata: {
+                        planType: this.selectedPlan.type,
+                        userType: 'lab'
+                    },
                     prefill: {
                         name: this.fullName,
                         email: this.email,
@@ -295,18 +300,20 @@ export class LabRegisterComponent {
                 if (currentUser) {
                     const expiryDate = this.paymentService.calculateExpiryDate(this.selectedPlan.type);
 
-                    // Save transaction with real Razorpay IDs
-                    await this.paymentService.saveSubscriptionTransaction({
+                    // Verify payment signature & record subscription via Cloud Function
+                    await this.paymentService.verifyAndRecordPayment({
+                        razorpay_order_id: paymentResponse.razorpay_order_id,
+                        razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                        razorpay_signature: paymentResponse.razorpay_signature,
+                        bookingType: 'subscription',
                         userId: currentUser.uid,
                         userType: 'lab',
                         userName: this.fullName,
                         planType: this.selectedPlan.type,
-                        amount: this.selectedPlan.price,
-                        paymentResponse: paymentResponse,
-                        expiryDate: expiryDate
+                        amount: this.selectedPlan.price
                     });
 
-                    // Update User Profile
+                    // Sync local profile subscription state
                     await this.authService.updateProfile(currentUser.uid, {
                         subscription: {
                             plan: this.selectedPlan.type,

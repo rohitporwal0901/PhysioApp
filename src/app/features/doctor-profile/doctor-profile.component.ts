@@ -4,7 +4,7 @@ import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { LucideAngularModule } from 'lucide-angular';
 import { MockApiService } from '../../core/services/mock-api.service';
-import { BookingService } from '../../core/services/booking.service';
+import { BookingService, getLocalDateString } from '../../core/services/booking.service';
 import { Observable, of } from 'rxjs';
 import { AuthService } from '../../core/services/auth.service';
 
@@ -32,7 +32,7 @@ export class DoctorProfileComponent implements OnInit {
     isProcessing = false;
 
     // Booking form
-    selectedDate = new Date().toISOString().split('T')[0];
+    selectedDate = getLocalDateString();
     private prevDate: string = this.selectedDate;
     selectedSlot = '';
     bookingConfirmed = false;
@@ -191,6 +191,20 @@ export class DoctorProfileComponent implements OnInit {
         this.isProcessing = true;
         this.bookingError = '';
 
+        // Pre-check slot & doctor availability BEFORE taking payment
+        const slotCheck = await this.bookingService.validateSlotBeforePayment(
+            this.doctor.id,
+            this.selectedDate,
+            this.selectedSlot
+        );
+        if (!slotCheck.valid) {
+            this.bookingError = slotCheck.error || 'This slot is no longer available.';
+            this.toast.error(this.bookingError, 'Slot Unavailable');
+            this.isProcessing = false;
+            this.bookedSlots = await this.bookingService.getBookedSlotsForDoctor(this.doctor.id, this.selectedDate);
+            return;
+        }
+
         // Step 1: Open Razorpay Payment (skip for free consultations)
         let paymentResponse: any = null;
         if (this.appointmentFee > 0) {
@@ -200,6 +214,12 @@ export class DoctorProfileComponent implements OnInit {
                     amount: this.appointmentFee,
                     name: 'HealthHub',
                     description: `Appointment with ${this.doctor.fullName || this.doctor.name}`,
+                    bookingType: 'appointment',
+                    metadata: {
+                        doctorId: this.doctor.id,
+                        date: this.selectedDate,
+                        time: this.selectedSlot
+                    },
                     prefill: {
                         name: currentUser?.fullName ?? '',
                         email: currentUser?.email ?? '',
@@ -227,25 +247,35 @@ export class DoctorProfileComponent implements OnInit {
         });
 
         if (result.success) {
-            // Step 3: Save transaction to Firestore
+            // Step 3: Verify payment signature & record transaction via Cloud Function
             try {
                 const currentUser = this.authService.currentUser;
                 if (currentUser && paymentResponse) {
-                    await this.paymentService.saveAppointmentTransaction({
+                    await this.paymentService.verifyAndRecordPayment({
+                        razorpay_order_id: paymentResponse.razorpay_order_id,
+                        razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                        razorpay_signature: paymentResponse.razorpay_signature,
+                        bookingType: 'appointment',
+                        userId: currentUser.uid,
+                        userType: 'patient',
+                        userName: currentUser.fullName,
                         patientId: currentUser.uid,
                         patientName: currentUser.fullName,
                         doctorId: this.doctor.id,
                         doctorName: this.doctor.fullName || this.doctor.name,
-                        appointmentId: `appt_${Date.now()}`,
+                        appointmentId: result.appointmentId!,
                         appointmentDate: this.selectedDate,
                         appointmentTime: this.selectedSlot,
                         consultationType: this.selectedConsultationType,
-                        amount: this.appointmentFee,
-                        paymentResponse: paymentResponse
+                        amount: this.appointmentFee
                     });
                 }
             } catch (txnErr) {
-                console.error('Transaction save error:', txnErr);
+                console.error('Payment verification error:', txnErr);
+                this.toast.warning(
+                    'Appointment booked, but payment verification could not be completed. Please contact support with your payment ID.',
+                    'Verification Warning'
+                );
             }
 
             this.toast.success('Your appointment has been booked & payment confirmed!', 'Success');
@@ -282,7 +312,7 @@ export class DoctorProfileComponent implements OnInit {
     }
 
     get minDate(): string {
-        return new Date().toISOString().split('T')[0];
+        return getLocalDateString();
     }
 
     getDoctorImage(): string {
