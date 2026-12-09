@@ -10,23 +10,47 @@ import { SpecializationService, Specialty } from '../../../core/services/special
   standalone: true,
   imports: [CommonModule, RouterModule, LucideAngularModule],
   template: `
-    <div class="min-h-screen bg-slate-50 pt-12 md:pt-24 pb-12 overflow-hidden">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        <!-- Back Button -->
-        <div class="mb-6 md:mb-10 reveal-header">
-           <a routerLink="/" class="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-xl shadow-sm border border-slate-100 text-slate-600 hover:text-emerald-600 hover:border-emerald-100 transition-all duration-300 group">
-              <i-lucide name="arrow-left" class="w-4 h-4 transition-transform group-hover:-translate-x-1"></i-lucide>
-              <span class="text-xs font-black uppercase tracking-widest">Back to Home</span>
-           </a>
+    <div class="min-h-screen bg-slate-50 pb-12 overflow-hidden">
+      <!-- Sticky App Header -->
+      <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-slate-100">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <a routerLink="/" aria-label="Back to Home"
+               class="w-9 h-9 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-emerald-600 hover:border-emerald-200 transition-colors">
+              <i-lucide name="arrow-left" class="w-4 h-4"></i-lucide>
+            </a>
+            <a routerLink="/" class="flex items-center gap-2">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="logoGradSpec" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0F9B8E" />
+                    <stop offset="100%" stop-color="#10B981" />
+                  </linearGradient>
+                </defs>
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="url(#logoGradSpec)" />
+                <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="text-lg font-bold text-slate-800 font-heading tracking-tight">
+                Health<span class="text-emerald-600">Hub</span>
+              </span>
+            </a>
+          </div>
+          <a routerLink="/specialties/doctors"
+             class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-bold transition-colors flex items-center gap-1.5">
+            <i-lucide name="users" class="w-3.5 h-3.5"></i-lucide>
+            <span>All Doctors</span>
+          </a>
         </div>
+      </header>
 
-        <!-- Header -->
-        <div class="text-center mb-8 md:mb-16 reveal-header">
-          <h1 class="text-4xl md:text-5xl font-black text-slate-900 mb-4 md:mb-6 font-heading tracking-tight leading-tight">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 md:pt-12 relative z-10">
+
+        <!-- Title -->
+        <div class="text-center mb-6 md:mb-14 reveal-header">
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-2 md:mb-4 font-heading tracking-tight leading-tight">
             Browse by <span class="bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 to-teal-500">Specialty</span>
           </h1>
-          <p class="text-slate-600 max-w-2xl mx-auto text-lg md:text-xl font-light">
+          <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base md:text-xl font-light">
             Select a specialty to view our certified medical experts and book your consultation.
           </p>
         </div>
