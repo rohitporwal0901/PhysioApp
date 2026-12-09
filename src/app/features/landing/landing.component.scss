@@ -117,7 +117,8 @@ html {
 nav {
   background: transparent;
   padding-top: env(safe-area-inset-top, 0px);
-  min-height: 80px; /* Ensures height is maintained even with safe area */
+  min-height: 80px;
+  /* Ensures height is maintained even with safe area */
 
   &.nav-scrolled {
     background: rgba(255, 255, 255, 0.95);
@@ -231,7 +232,7 @@ nav {
 // Quick Cards
 .quick-card {
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-  
+
   &:hover {
     transform: translateY(-3px);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
@@ -514,7 +515,7 @@ nav {
       opacity: 0.25 !important;
       transform: scale(1);
     }
-    
+
     .step-icon {
       transform: scale(1.1) rotate(5deg);
     }
@@ -523,7 +524,7 @@ nav {
 
 .step-icon {
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  
+
   &--teal {
     background: linear-gradient(135deg, #3cc0b0, #0F9B8E);
     color: #fff;
@@ -886,6 +887,7 @@ button {
     opacity: 0;
     transform: translateX(120px) scale(0.9);
   }
+
   to {
     opacity: 1;
     transform: translateX(0) scale(1);
@@ -893,8 +895,15 @@ button {
 }
 
 @keyframes bounce-subtle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 .animate-bounce-subtle {
@@ -906,7 +915,7 @@ button {
   position: relative;
   overflow: hidden;
   mask-image: -webkit-radial-gradient(white, black); // Fixes overflow:hidden on some browsers with border-radius
-  
+
   &::before {
     content: '';
     position: absolute;
@@ -914,18 +923,17 @@ button {
     left: -150%;
     width: 200%;
     height: 200%;
-    background: linear-gradient(
-      115deg, 
-      transparent 0%, 
-      transparent 40%, 
-      rgba(255, 255, 255, 0.15) 50%, 
-      transparent 60%, 
-      transparent 100%
-    );
+    background: linear-gradient(115deg,
+        transparent 0%,
+        transparent 40%,
+        rgba(255, 255, 255, 0.15) 50%,
+        transparent 60%,
+        transparent 100%);
     transition: left 0.75s ease;
     pointer-events: none;
     z-index: 20;
   }
+
   &:hover::before {
     left: 150%;
   }
@@ -933,7 +941,8 @@ button {
 
 @media (max-width: 768px) {
   .fixed.bottom-6.right-6 {
-    bottom: 5.5rem !important; /* Move above the mobile bottom CTA */
+    bottom: 5.5rem !important;
+    /* Move above the mobile bottom CTA */
     right: 1.2rem !important;
   }
 
@@ -948,6 +957,7 @@ button {
     opacity: 0;
     transform: translateY(20px) scale(0.8);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -956,26 +966,27 @@ button {
 
 /* ── Custom Utilities for Slider ── */
 .no-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+
+  /* Firefox */
   &::-webkit-scrollbar {
-    display: none; /* Chrome, Safari and Opera */
+    display: none;
+    /* Chrome, Safari and Opera */
   }
 }
 
-/* ── Animation for AI loading bars ── */
-@keyframes loadingBar {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(0); }
-}
-
-.animate-loading-bar {
-  animation: loadingBar 2s ease-out forwards;
-}
-
 @keyframes pulseSlow {
-  0%, 100% { opacity: 0.1; }
-  50% { opacity: 0.3; }
+
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
 }
 
 .animate-pulse-slow {

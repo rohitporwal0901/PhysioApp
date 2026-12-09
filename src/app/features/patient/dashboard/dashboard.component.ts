@@ -23,7 +23,6 @@ export class DashboardComponent implements OnInit {
   upcomingAppointments: BookedAppointment[] = [];
   patientName = 'Guest';
   isLoading = true;
-  currentTreatmentPlan: any = null;
 
   // Unsplash doctor profile image collection
   private doctorImages = [
@@ -45,27 +44,6 @@ export class DashboardComponent implements OnInit {
       this.bookingService.getPatientAppointments(user.uid).subscribe(appointments => {
         // Show only confirmed appointments in the dashboard summary
         this.upcomingAppointments = appointments.filter(apt => apt.status === 'confirmed');
-
-        // Find latest appointment with an AI Report to show as current treatment plan
-        const today = new Date().toISOString().split('T')[0];
-        const todayReport = appointments.find(apt =>
-          apt.date === today &&
-          apt.status === 'completed' &&
-          apt.aiReport
-        );
-        if (todayReport) {
-          this.currentTreatmentPlan = todayReport.aiReport;
-        } else {
-          // Fallback: Agar aaj ki nahi hai toh latest utha lo (purana logic)
-          const latestWithAI = appointments
-            .filter(apt => !!apt.aiReport)
-            .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0];
-
-          if (latestWithAI) {
-            this.currentTreatmentPlan = latestWithAI.aiReport;
-          }
-        }
-
         this.isLoading = false;
       });
     }

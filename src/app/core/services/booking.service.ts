@@ -47,13 +47,6 @@ export interface BookedAppointment {
     createdAt: any;
   };
   createdAt: any;
-  aiReport?: {
-    summary: string;
-    score: number;
-    roadmap: any[]; // Changed from string[][] to any[] of objects
-    recommendation: string;
-    generatedAt: any;
-  };
 }
 
 @Injectable({
@@ -228,16 +221,6 @@ export class BookingService {
         });
       }
     }
-  }
-
-  async updateAiReport(appointmentId: string, aiReport: any): Promise<void> {
-    const docRef = doc(this.firestore, 'appointments', appointmentId);
-    await updateDoc(docRef, {
-      aiReport: {
-        ...aiReport,
-        generatedAt: Timestamp.now()
-      }
-    });
   }
 
   getLatestFeedbacks(limitCount: number = 6): Observable<BookedAppointment[]> {

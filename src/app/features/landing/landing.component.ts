@@ -14,12 +14,11 @@ import { SettingsService, AppSettings } from '../../core/services/settings.servi
 import { SafePipe } from '../../shared/pipes/safe.pipe';
 import { SpecializationService, Specialty } from '../../core/services/specialization.service';
 import { LegalModalComponent } from '../../shared/components/legal-modal/legal-modal.component';
-import { ChatbotComponent } from '../../shared/components/chatbot/chatbot.component';
 
 @Component({
     selector: 'app-landing',
     standalone: true,
-    imports: [CommonModule, FormsModule, RouterModule, LucideAngularModule, SafePipe, LegalModalComponent, ChatbotComponent],
+    imports: [CommonModule, FormsModule, RouterModule, LucideAngularModule, SafePipe, LegalModalComponent],
     templateUrl: './landing.component.html',
     styleUrl: './landing.component.scss'
 })

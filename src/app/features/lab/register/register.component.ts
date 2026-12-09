@@ -117,11 +117,11 @@ export class LabRegisterComponent {
     ];
 
     sidebarSteps = [
-        { num: 1, label: 'Basic Info', icon: 'building' },
-        { num: 2, label: 'Contact', icon: 'map-pin' },
-        { num: 3, label: 'Documents', icon: 'file-text' },
-        { num: 4, label: 'Account', icon: 'lock' },
-        { num: 5, label: 'Subscription', icon: 'credit-card' }
+        { num: 1, label: 'Subscription', icon: 'credit-card' },
+        { num: 2, label: 'Basic Info', icon: 'building' },
+        { num: 3, label: 'Contact', icon: 'map-pin' },
+        { num: 4, label: 'Documents', icon: 'file-text' },
+        { num: 5, label: 'Account', icon: 'lock' }
     ];
 
     get passwordsMatch(): boolean {
@@ -138,19 +138,19 @@ export class LabRegisterComponent {
     }
 
     get step1Valid(): boolean {
-        return !!(this.fullName && this.labName);
+        return !!this.selectedPlan;
     }
     get step2Valid(): boolean {
-        return !!(this.email && this.isEmailValid && this.phone && this.isPhoneValid && this.address && this.city);
+        return !!(this.fullName && this.labName);
     }
     get step3Valid(): boolean {
-        return !!(this.licenseNumber);
+        return !!(this.email && this.isEmailValid && this.phone && this.isPhoneValid && this.address && this.city);
     }
     get step4Valid(): boolean {
-        return !!(this.password && this.password.length >= 6 && this.passwordsMatch && this.agreeTerms);
+        return !!(this.licenseNumber);
     }
     get step5Valid(): boolean {
-        return !!this.selectedPlan;
+        return !!(this.password && this.password.length >= 6 && this.passwordsMatch && this.agreeTerms);
     }
     get currentStepValid(): boolean {
         switch (this.currentStep) {
@@ -244,7 +244,7 @@ export class LabRegisterComponent {
 
     async register() {
         this.submitAttempted = true;
-        if (!this.step4Valid || !this.step5Valid) return;
+        if (!this.step1Valid || !this.step5Valid) return;
 
         this.isLoading = true;
         this.errorMessage = '';
@@ -319,7 +319,7 @@ export class LabRegisterComponent {
                     // --- SHOW SUCCESS ANIMATION ---
                     this.isPaymentProcessing = false;
                     this.isPaymentSuccess = true;
-                    
+
                     // Wait for 2.5 seconds to show the animation, then navigate
                     setTimeout(() => {
                         this.router.navigate(['/lab/dashboard']);

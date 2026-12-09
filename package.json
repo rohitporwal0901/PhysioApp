@@ -31,7 +31,6 @@
     "@capacitor/core": "^8.2.0",
     "@capacitor/filesystem": "^8.1.2",
     "@capacitor/share": "^8.0.1",
-    "@google/generative-ai": "^0.24.1",
     "firebase": "^12.9.0",
     "jspdf": "^4.2.0",
     "jspdf-autotable": "^5.0.7",

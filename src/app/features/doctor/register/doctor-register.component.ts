@@ -147,12 +147,12 @@ export class DoctorRegisterComponent implements OnInit {
     dynamicSpecialties: any[] = [];
 
     sidebarSteps = [
-        { num: 1, label: 'Basic Information', icon: 'user' },
-        { num: 2, label: 'Contact Details', icon: 'phone' },
-        { num: 3, label: 'Qualifications', icon: 'graduation-cap' },
-        { num: 4, label: 'Fees & Availability', icon: 'calendar' },
-        { num: 5, label: 'Account & Documents', icon: 'shield-check' },
-        { num: 6, label: 'Subscription Plan', icon: 'credit-card' },
+        { num: 1, label: 'Subscription Plan', icon: 'credit-card' },
+        { num: 2, label: 'Basic Information', icon: 'user' },
+        { num: 3, label: 'Contact Details', icon: 'phone' },
+        { num: 4, label: 'Qualifications', icon: 'graduation-cap' },
+        { num: 5, label: 'Fees & Availability', icon: 'calendar' },
+        { num: 6, label: 'Account & Documents', icon: 'shield-check' },
     ];
 
     get passwordsMatch(): boolean {
@@ -169,22 +169,22 @@ export class DoctorRegisterComponent implements OnInit {
     }
 
     get step1Valid(): boolean {
-        return !!(this.fullName && this.gender && this.dob);
+        return !!this.selectedPlan;
     }
     get step2Valid(): boolean {
-        return !!(this.email && this.isEmailValid && this.phone && this.isPhoneValid);
+        return !!(this.fullName && this.gender && this.dob);
     }
     get step3Valid(): boolean {
-        return !!(this.qualification && this.specialization && this.experience);
+        return !!(this.email && this.isEmailValid && this.phone && this.isPhoneValid);
     }
     get step4Valid(): boolean {
-        return !!(this.consultationFee);
+        return !!(this.qualification && this.specialization && this.experience);
     }
     get step5Valid(): boolean {
-        return !!(this.password && this.password.length >= 6 && this.passwordsMatch && this.agreeTerms);
+        return !!(this.consultationFee);
     }
     get step6Valid(): boolean {
-        return !!this.selectedPlan;
+        return !!(this.password && this.password.length >= 6 && this.passwordsMatch && this.agreeTerms);
     }
 
     get currentStepValid(): boolean {
@@ -273,7 +273,7 @@ export class DoctorRegisterComponent implements OnInit {
 
     async register() {
         this.submitAttempted = true;
-        if (!this.step6Valid || !this.step5Valid) return;
+        if (!this.step1Valid || !this.step6Valid) return;
         this.isLoading = true;
         this.errorMessage = '';
 
