@@ -12,14 +12,13 @@ import { MockApiService } from '../../core/services/mock-api.service';
 import { AuthService } from '../../core/services/auth.service';
 import { BookingService, BookedAppointment } from '../../core/services/booking.service';
 import { SettingsService, AppSettings } from '../../core/services/settings.service';
-import { SafePipe } from '../../shared/pipes/safe.pipe';
 import { SpecializationService, Specialty } from '../../core/services/specialization.service';
 import { LegalModalComponent } from '../../shared/components/legal-modal/legal-modal.component';
 
 @Component({
     selector: 'app-landing',
     standalone: true,
-    imports: [CommonModule, FormsModule, RouterModule, LucideAngularModule, SafePipe, LegalModalComponent],
+    imports: [CommonModule, FormsModule, RouterModule, LucideAngularModule, LegalModalComponent],
     templateUrl: './landing.component.html',
     styleUrl: './landing.component.scss'
 })
@@ -74,26 +73,20 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     private heroImageInterval: any;
     heroImages = [
         {
-            url: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop',
-            label: 'Expert Doctor Consultation',
-            caption: 'Personalised care by board-certified specialists'
+            url: 'assets/hero/doctor-care.jpg',
+            label: 'Expert Medical Care',
+            caption: 'Trusted doctors across all medical specialties'
         },
         {
-            url: 'https://images.unsplash.com/photo-1551190822-a9333d879b1f?q=80&w=1200&auto=format&fit=crop',
-            label: 'Advanced Diagnostics',
-            caption: 'Cutting-edge diagnostic tools for accurate results'
+            url: 'assets/hero/slide-2.jpg',
+            label: '24/7 Video Consultation',
+            caption: 'Connect with verified specialists in minutes'
         },
         {
-            url: 'https://images.unsplash.com/photo-1530026405186-ed1f139313f3?q=80&w=1200&auto=format&fit=crop',
-            label: 'Preventive Healthcare',
-            caption: 'Regular health check-ups for a healthier tomorrow'
-        },
-        {
-            url: 'https://images.unsplash.com/photo-1666214280429-8d828f79eed6?q=80&w=1200&auto=format&fit=crop',
-            label: 'Specialist Care',
-            caption: 'Access top specialists across every medical field'
-        },
-
+            url: 'assets/hero/slide-3.jpg',
+            label: 'Home Lab Diagnostics',
+            caption: 'Certified sample pickup & digital reports'
+        }
     ];
 
     private labImages = [
@@ -350,12 +343,20 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
         }
 
     startHeroImageRotation() {
-            // Disabled since we are now using a YouTube Video iframe
-            // this.heroImageInterval = setInterval(() => {
-            //     this.activeHeroImage = (this.activeHeroImage + 1) % this.heroImages.length;
-            //     this.cdr.markForCheck();
-            // }, 3800);
-        }
+        clearInterval(this.heroImageInterval);
+        this.ngZone.runOutsideAngular(() => {
+            this.heroImageInterval = setInterval(() => {
+                this.ngZone.run(() => {
+                    this.activeHeroImage = (this.activeHeroImage + 1) % this.heroImages.length;
+                    this.cdr.markForCheck();
+                });
+            }, 4200);
+        });
+    }
+
+    nextHeroImage() {
+        this.goToHeroImage((this.activeHeroImage + 1) % this.heroImages.length);
+    }
 
     goToHeroImage(i: number) {
             this.activeHeroImage = i;
@@ -486,6 +487,6 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     onTestImgError(event: any, name: string) {
-        event.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=4F46E5&color=fff`;
+        event.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=0d9488&color=fff`;
     }
 }

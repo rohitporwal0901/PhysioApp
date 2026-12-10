@@ -6,19 +6,19 @@
   <!-- ══════════════════ NAVBAR ══════════════════ -->
   <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-400" [class.nav-scrolled]="navScrolled"
     [class.mobile-menu-active]="mobileMenuOpen">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-3">
 
       <!-- Logo -->
-      <a href="#" class="flex items-center gap-2.5 group" aria-label="HospitalAthome Home">
+      <a href="#" class="flex items-center gap-2.5 group flex-shrink-0" aria-label="HospitalAthome Home">
         <img src="assets/hospital-athome-logo.jpg" alt="HospitalAthome"
-          class="w-10 h-10 rounded-xl object-cover shadow-md group-hover:scale-105 transition-transform duration-300" />
-        <span class="text-xl font-bold text-slate-800 font-heading tracking-tight">
-          Hospital<span class="text-primary-500">Athome</span>
+          class="w-9 h-9 md:w-10 md:h-10 rounded-xl object-cover shadow-md group-hover:scale-105 transition-transform duration-300" />
+        <span class="text-lg md:text-xl font-bold text-slate-800 font-heading tracking-tight">
+          Hospital<span class="text-primary-600">Athome</span>
         </span>
       </a>
 
       <!-- Desktop nav -->
-      <div class="hidden md:flex items-center gap-7">
+      <div class="hidden lg:flex items-center gap-6">
         <a href="#services" class="nav-link text-sm font-medium text-slate-600">Services</a>
         <a href="#how-it-works" class="nav-link text-sm font-medium text-slate-600">How It Works</a>
         <a href="#doctors" class="nav-link text-sm font-medium text-slate-600">Doctors</a>
@@ -37,30 +37,31 @@
       </div>
 
       <!-- Desktop CTA -->
-      <div class="hidden md:flex items-center gap-3">
+      <div class="hidden md:flex items-center gap-2.5 flex-shrink-0">
         <ng-container *ngIf="isAuthChecking; else authContent">
-          <!-- Loading state with animation -->
           <div
-            class="flex items-center gap-3 px-4 py-2 bg-slate-100/50 backdrop-blur-sm rounded-xl border border-slate-200/50 animate-pulse">
-            <div class="w-4 h-4 rounded-full border-2 border-primary-500 border-t-transparent animate-spin"></div>
+            class="flex items-center gap-2.5 px-4 py-2 bg-white/80 backdrop-blur-sm rounded-full border border-slate-200/60 animate-pulse">
+            <div class="w-3.5 h-3.5 rounded-full border-2 border-primary-500 border-t-transparent animate-spin"></div>
             <span class="text-xs font-bold text-slate-500 tracking-tight">Checking...</span>
           </div>
         </ng-container>
         <ng-template #authContent>
           <button *ngIf="!isLoggedIn" (click)="goToLogin()"
-            class="text-sm font-bold text-slate-700 hover:text-primary-600 px-4 py-2 transition-colors">
+            class="text-sm font-bold text-slate-700 hover:text-primary-600 px-3.5 py-2 rounded-full transition-colors">
             Login
           </button>
           <button (click)="isLoggedIn ? goToDashboard() : goToRegister()"
-            class="btn-primary px-5 py-2.5 rounded-xl text-white text-sm font-bold shadow-md shadow-primary-500/30">
-            {{ isLoggedIn ? 'Go to Dashboard' : 'Book Appointment' }}
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-primary-700 text-white text-sm font-bold shadow-md shadow-slate-900/15 transition-all active:scale-95">
+            <span>{{ isLoggedIn ? 'Go to Dashboard' : 'Book Appointment' }}</span>
+            <i-lucide name="arrow-right" class="w-3.5 h-3.5"></i-lucide>
           </button>
         </ng-template>
       </div>
 
       <!-- Mobile hamburger -->
       <button (click)="toggleMobileMenu()"
-        class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-primary-50 transition-all">
+        class="md:hidden p-2 rounded-xl bg-white/80 backdrop-blur-sm border border-slate-200/60 text-slate-700 hover:bg-primary-50 transition-all"
+        aria-label="Toggle Menu">
         <i-lucide [name]="mobileMenuOpen ? 'x' : 'menu'" class="w-5 h-5"></i-lucide>
       </button>
     </div>
@@ -117,246 +118,153 @@
     <div class="hidden md:block orb orb-2 absolute w-[500px] h-[500px] -bottom-40 -left-40 pointer-events-none"></div>
     <div class="hidden md:block orb orb-3 absolute w-72 h-72 top-1/2 left-1/3 pointer-events-none"></div>
 
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-16 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-20 items-center min-h-[calc(100svh-4rem)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-14 sm:pt-6 sm:pb-16 lg:pt-6 lg:pb-20 relative z-10">
 
-        <!-- ── LEFT CONTENT ── -->
-        <div class="hero-content flex flex-col justify-center">
-
-
-          <!-- Headline -->
-          <h1
-            class="text-[2.6rem] sm:text-5xl lg:text-[3.2rem] xl:text-[3.8rem] font-black font-heading text-slate-900 leading-[1.08] mb-5">
-            Your Path to
-            <span class="hero-highlight block text-gradient">Better Health</span>
-            <span class="text-slate-600 text-3xl sm:text-4xl lg:text-[2.4rem] font-bold">starts here.</span>
-          </h1>
-
-          <!-- <p class="text-base sm:text-[1.05rem] text-slate-600 mb-8 leading-relaxed max-w-md">
-            Book certified physiotherapists for <strong class="text-slate-800 font-semibold">in-clinic, online or home
-              visits</strong>.
-            Personalised treatment. Expert care. Real results.
-          </p> -->
-
-          <!-- Search Widget -->
-          <!-- <div
-            class="search-widget bg-white rounded-2xl shadow-xl shadow-primary-100/60 border border-slate-200/80 mb-6 overflow-hidden">
-            <div class="flex flex-col sm:flex-row">
-              <div class="flex items-center gap-3 flex-1 px-4 py-3.5">
-                <i-lucide name="search" class="w-4 h-4 text-slate-400 flex-shrink-0"></i-lucide>
-                <input [(ngModel)]="searchQuery" (keyup.enter)="searchAndBook()" type="text"
-                  placeholder="Condition, e.g. Back Pain, Knee Injury…"
-                  class="flex-1 text-sm text-slate-700 bg-transparent placeholder-slate-400 outline-none min-w-0">
-              </div>
-              <div class="hidden sm:flex items-center gap-2 px-4 py-3.5 border-l border-slate-100">
-                <i-lucide name="map-pin" class="w-4 h-4 text-primary-400 flex-shrink-0"></i-lucide>
-                <span class="text-sm text-slate-600 font-medium">Mumbai</span>
-                <i-lucide name="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i-lucide>
-              </div>
-              <button (click)="searchAndBook()"
-                class="btn-primary flex items-center justify-center gap-2 px-6 py-3.5 text-white font-bold text-sm whitespace-nowrap">
-                <i-lucide name="search" class="w-4 h-4"></i-lucide>
-                Find a Physio
-              </button>
-            </div>
-          </div> -->
-
-          <!-- Popular conditions chips -->
-          <!-- <div class="flex flex-wrap gap-2 mb-8">
-            <span class="text-xs text-slate-500 font-semibold self-center">Trending: </span>
-            @for (c of conditions.slice(0, 5); track c.label) {
-            <button (click)="bookCondition(c.label)"
-              class="condition-chip inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-primary-50 hover:border-primary-200 hover:text-primary-700 shadow-xs transition-all duration-200">
-              <span class="w-1.5 h-1.5 rounded-full bg-primary-400"></span>
-              {{ c.label }}
-            </button>
-            }
-          </div> -->
-
-          <!-- Social proof row -->
-          <div class="flex flex-wrap items-center gap-4 sm:gap-6 pt-4 sm:pt-5 border-t border-slate-200/60">
-            <!-- Avatar stack -->
-            <div class="flex items-center gap-2">
-              <div class="flex -space-x-2">
-                <img src="https://randomuser.me/api/portraits/women/32.jpg"
-                  class="w-8 h-8 rounded-full ring-2 ring-white object-cover" alt="">
-                <img src="https://randomuser.me/api/portraits/men/45.jpg"
-                  class="w-8 h-8 rounded-full ring-2 ring-white object-cover" alt="">
-                <img src="https://randomuser.me/api/portraits/women/68.jpg"
-                  class="w-8 h-8 rounded-full ring-2 ring-white object-cover" alt="">
-                <div
-                  class="w-8 h-8 rounded-full ring-2 ring-white bg-primary-500 flex items-center justify-center text-white text-[10px] font-bold">
-                  +5K</div>
-              </div>
-              <div>
-                <div class="flex items-center gap-0.5">
-                  @for (s of [1,2,3,4,5]; track s) {
-                  <i-lucide name="star" class="w-3 h-3 text-amber-400" [ngStyle]="{'fill':'currentColor'}"></i-lucide>
-                  }
-                </div>
-                <p class="text-[11px] text-slate-500">5,000+ happy patients</p>
-              </div>
-            </div>
-
-            @for (badge of trustBadges.slice(0, 2); track badge.label) {
-            <div class="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-              <i-lucide [name]="badge.icon" class="w-4 h-4 text-primary-500"></i-lucide>
-              {{ badge.label }}
-            </div>
-            }
-          </div>
+      <!-- ── CENTERED HERO HEADER (Web & Mobile) ── -->
+      <div class="text-center max-w-3xl mx-auto mb-6 sm:mb-8 lg:mb-8">
+        <!-- Eyebrow Badge -->
+        <div
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200/80 shadow-sm mb-4 sm:mb-5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-[11px] sm:text-xs font-bold text-slate-700 tracking-tight">
+            Doctors &middot; Lab tests &middot; Care, at your door
+          </span>
         </div>
 
-        <!-- ── MOBILE Hero Image (visible only on small screens) ── -->
-        <div class="hero-mobile-image block lg:hidden mt-6 mb-20 sm:mb-24 reveal">
-          <div class="relative mx-auto max-w-sm">
+        <!-- Headline -->
+        <h1
+          class="text-[2.15rem] sm:text-5xl lg:text-[3.5rem] font-black font-heading text-slate-900 leading-[1.08] tracking-tight mb-4">
+          Your Path to <span class="text-gradient">Better</span>
+          <span class="block sm:inline"><span class="text-gradient"> Health</span> starts here.</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <!-- <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto mb-6 sm:mb-7">
+          Consult trusted doctors, book lab tests and receive care at home, all in one place and backed by certified quality.
+        </p> -->
+
+        <!-- Centered CTA Pills -->
+        <!-- <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+          <button (click)="isLoggedIn ? goToDashboard() : goToRegister()"
+            class="btn-primary inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-white text-sm font-bold shadow-lg shadow-primary-500/25">
+            <i-lucide name="calendar-check" class="w-4 h-4"></i-lucide>
+            <span>{{ isLoggedIn ? 'Go to Dashboard' : 'Book Free Consultation' }}</span>
+          </button>
+          <button (click)="scrollToSection('how-it-works')"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/95 hover:bg-white text-slate-700 text-sm font-bold border border-slate-200/80 shadow-sm hover:shadow-md transition-all active:scale-95">
+            <span>How it works</span>
+          </button>
+        </div> -->
+      </div>
+
+      <!-- ── BENTO SHOWCASE GRID (Desktop 3-Col · Mobile Adaptive) ── -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">
+
+        <!-- LEFT BENTO COLUMN (Lab tests + Video consult) -->
+        <div class="lg:col-span-3 order-2 lg:order-1 grid grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4">
+          <!-- Card 1: Lab tests at home -->
+          <div (click)="scrollToSection('labs')"
+            class="cursor-pointer bg-white/92 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-slate-200/75 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between">
             <div
-              class="absolute inset-[-6px] bg-gradient-to-br from-primary-300/30 to-secondary-400/20 rounded-3xl blur-sm">
+              class="w-10 h-10 rounded-xl bg-primary-50 border border-primary-100 flex items-center justify-center mb-3 sm:mb-4">
+              <i-lucide name="flask-conical" class="w-5 h-5 text-primary-600"></i-lucide>
             </div>
-            <div *ngIf="heroVideoSettings?.isActive"
-              class="relative w-full h-56 sm:h-72 rounded-3xl overflow-hidden shadow-xl bg-slate-900">
-              <iframe class="absolute inset-0 w-full h-full scale-[1.5] pointer-events-none"
-                [src]="'https://www.youtube.com/embed/' + heroVideoSettings?.videoId + '?autoplay=1&mute=1&loop=1&playlist=' + heroVideoSettings?.videoId + '&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3' | safe:'resourceUrl'"
-                title="Healthcare Mobile Video" frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-              </iframe>
-              <!-- Top gradient overlay to hide YouTube branding -->
-              <div
-                class="absolute top-0 left-0 right-0 h-14 bg-gradient-to-b from-slate-900/70 to-transparent pointer-events-none z-20">
-              </div>
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent pointer-events-none">
-              </div>
-
-              <div class="absolute bottom-3 left-3 right-3 z-30 pointer-events-none">
-                <div
-                  class="flex items-center gap-2 bg-white/15 backdrop-blur-md rounded-xl px-3 py-2 border border-white/15">
-                  <div class="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center flex-shrink-0">
-                    <i-lucide name="play-circle" class="w-3.5 h-3.5 text-white"></i-lucide>
-                  </div>
-                  <div class="flex-1 min-w-0">
-                    <p class="text-white font-bold text-xs">Expert Medical Care</p>
-                    <p class="text-white/60 text-[10px] truncate">Trusted doctors across all specialties</p>
-                  </div>
-                </div>
-              </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 font-heading mb-1">Lab tests at home</h3>
+              <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed">Sample pickup, reports on your phone.</p>
             </div>
+          </div>
 
-            <!-- Fallback Image if Video is disabled -->
-            <div *ngIf="!heroVideoSettings?.isActive"
-              class="relative w-full h-56 sm:h-72 rounded-3xl overflow-hidden shadow-xl">
-              <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=800&auto=format&fit=crop"
-                class="w-full h-full object-cover" alt="Doctor consultation">
+          <!-- Card 2: Video consult -->
+          <div (click)="goToSpecialties()"
+            class="cursor-pointer bg-white/92 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-slate-200/75 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between">
+            <div
+              class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center mb-3 sm:mb-4">
+              <i-lucide name="video" class="w-5 h-5 text-emerald-600"></i-lucide>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 font-heading mb-1">Video consult</h3>
+              <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed">Talk to a doctor in minutes.</p>
             </div>
           </div>
         </div>
 
-        <!-- ── RIGHT — Platform Visual Panel (Desktop only) ── -->
-        <div class="hero-visual relative hidden lg:block">
+        <!-- CENTER BENTO CARD (Animated Image Slider — Mobile First) -->
+        <div class="lg:col-span-6 order-1 lg:order-2">
+          <div
+            class="hero-slideshow relative w-full h-64 sm:h-80 lg:h-full min-h-[260px] lg:min-h-[340px] rounded-3xl overflow-hidden shadow-2xl border border-white/60 bg-primary-900">
+            @for (slide of heroImages; track slide.url; let i = $index) {
+            <div class="hero-slide absolute inset-0" [class.hero-slide--active]="activeHeroImage === i">
+              <img [src]="slide.url" [alt]="slide.label" class="w-full h-full object-cover" />
+            </div>
+            }
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-900/10 to-transparent pointer-events-none z-20">
+            </div>
 
-          <!-- Background card shape -->
-          <div class="hero-panel relative ml-auto w-full max-w-[460px]">
-
-            <!-- Main image with frame -->
-            <div class="hero-image-frame relative">
-              <!-- Soft glow behind -->
-              <div
-                class="absolute inset-[-8px] bg-gradient-to-br from-primary-400/25 to-secondary-400/20 rounded-[3.2rem] blur-lg">
-              </div>
-              <!-- Rotated accent card behind -->
-              <div
-                class="absolute inset-0 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-[2.8rem] rotate-[3deg] scale-[0.97] opacity-60 shadow-lg">
-              </div>
-
-              <!-- Slideshow container / Now Youtube Video -->
-              <div *ngIf="heroVideoSettings?.isActive"
-                class="hero-slideshow relative w-full h-[400px] xl:h-[460px] rounded-[2.8rem] overflow-hidden shadow-2xl z-10 bg-slate-900">
-                <iframe class="absolute inset-0 w-full h-full scale-[1.5] pointer-events-none" [src]="'https://www.youtube.com/embed/' + heroVideoSettings?.videoId + 
-  '?autoplay=1&mute=1&loop=1&playlist=' + heroVideoSettings?.videoId + 
-  '&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1' 
-  | safe:'resourceUrl'" title="Healthcare Video" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
-                </iframe>
-                <!-- Top gradient overlay to hide any YouTube branding -->
-                <div
-                  class="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-slate-900/70 to-transparent pointer-events-none z-20">
+            <!-- Bottom Translucent Glass Caption Card -->
+            <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 z-30">
+              <div (click)="nextHeroImage()" class="cursor-pointer flex items-center justify-between gap-3 bg-slate-950/35 backdrop-blur-md
+                rounded-2xl px-4 py-3 shadow-lg border border-white/25 hover:bg-slate-950/45 transition-colors">
+                <div class="min-w-0 flex-1">
+                  <p class="text-white font-extrabold text-xs sm:text-sm truncate drop-shadow-sm">{{
+                    heroImages[activeHeroImage].label }}</p>
+                  <p class="text-white/80 text-[11px] truncate">{{ heroImages[activeHeroImage].caption }}</p>
                 </div>
-                <div
-                  class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent pointer-events-none">
-                </div>
-
-                <!-- Caption at bottom -->
-                <div class="absolute bottom-0 left-0 right-0 z-30 p-5 pointer-events-none">
-                  <div
-                    class="flex items-center gap-3 bg-white/10 backdrop-blur-md rounded-2xl px-4 py-3 border border-white/15">
-                    <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
-                      <i-lucide name="play-circle" class="w-4 h-4 text-white"></i-lucide>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                      <p class="text-white font-bold text-sm">Expert Medical Care</p>
-                      <p class="text-white/65 text-[11px] truncate">Trusted doctors across all specialties</p>
-                    </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <div class="flex items-center gap-1">
+                    @for (slide of heroImages; track slide.url; let i = $index) {
+                    <button (click)="goToHeroImage(i); $event.stopPropagation()" type="button" aria-label="Go to slide"
+                      class="h-1.5 rounded-full transition-all duration-300"
+                      [ngClass]="activeHeroImage === i ? 'w-4 bg-white' : 'w-1.5 bg-white/45 hover:bg-white/70'"></button>
+                    }
                   </div>
-                </div>
-              </div>
-
-              <!-- Fallback Slideshow/Image if Video is disabled -->
-              <div *ngIf="!heroVideoSettings?.isActive"
-                class="hero-slideshow relative w-full h-[400px] xl:h-[460px] rounded-[2.8rem] overflow-hidden shadow-2xl z-10">
-                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop"
-                  class="w-full h-full object-cover" alt="Doctor consultation">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
-                <div class="absolute bottom-8 left-8 right-8 text-white">
-                  <p class="text-2xl font-black mb-2">Expert Care</p>
-                  <p class="text-sm opacity-80">Trusted doctors across all specialties, at your service.</p>
+                  <i-lucide name="arrow-right" class="w-4 h-4 text-white/90"></i-lucide>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
 
-            <!-- ── Floating card 1: Doctor available (top-left, outside image) ── -->
-            <!-- <div
-              class="floating-card absolute -left-16 top-6 bg-white rounded-2xl shadow-xl border border-slate-100 p-3.5 z-40 w-52 animate-float">
-              <div class="flex items-center gap-2.5 mb-2">
-                <div class="relative">
-                  <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-9 h-9 rounded-xl object-cover"
-                    alt="Doctor">
-                  <span
-                    class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
-                </div>
-                <div>
-                  <p class="text-[10px] text-slate-500 font-medium">Available Now</p>
-                  <p class="text-xs font-bold text-slate-800">Dr. Anita Kapoor</p>
-                </div>
-              </div>
-              <div class="flex items-center justify-between text-[11px]">
-                <span class="text-slate-500">Sports Physio · 8 yrs</span>
-                <span class="bg-primary-50 text-primary-700 font-bold px-2 py-0.5 rounded-full text-[10px]">Book</span>
-              </div>
-            </div> -->
-
-            <!-- ── Floating card 2: Rating (bottom-left, outside image) ── -->
-            <!-- <div
-              class="floating-card absolute -left-12 bottom-20 bg-white rounded-2xl shadow-xl border border-slate-100 px-3.5 py-3 z-40 animate-float animation-delay-1000">
-              <div class="flex items-center gap-0.5 mb-0.5">
+        <!-- RIGHT BENTO COLUMN (Social Proof + Trust Badges) -->
+        <div class="lg:col-span-3 order-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4">
+          <!-- Card 3: 5,000+ Happy Patients -->
+          <div
+            class="bg-white/92 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-slate-200/75 shadow-sm flex flex-col justify-between">
+            <div class="flex -space-x-2.5 mb-4">
+              <img src="https://randomuser.me/api/portraits/women/32.jpg"
+                class="w-9 h-9 rounded-full ring-2 ring-white object-cover" alt="">
+              <img src="https://randomuser.me/api/portraits/men/45.jpg"
+                class="w-9 h-9 rounded-full ring-2 ring-white object-cover" alt="">
+              <img src="https://randomuser.me/api/portraits/women/68.jpg"
+                class="w-9 h-9 rounded-full ring-2 ring-white object-cover" alt="">
+              <div
+                class="w-9 h-9 rounded-full ring-2 ring-white bg-primary-600 flex items-center justify-center text-white text-[10px] font-extrabold">
+                +5K</div>
+            </div>
+            <div>
+              <div class="flex items-center gap-0.5 mb-1.5">
                 @for (s of [1,2,3,4,5]; track s) {
-                <i-lucide name="star" class="w-3 h-3 text-amber-400" [ngStyle]="{'fill':'currentColor'}"></i-lucide>
+                <i-lucide name="star" class="w-3.5 h-3.5 text-amber-400 [&>svg]:fill-amber-400"></i-lucide>
                 }
               </div>
-              <p class="text-sm font-black text-slate-800">4.9 <span class="text-xs font-normal text-slate-400">/
-                  5.0</span></p>
-            </div> -->
+              <p class="text-sm sm:text-base font-extrabold text-slate-900 font-heading">5,000+ happy patients</p>
+            </div>
+          </div>
 
-            <!-- ── Floating card 3: Sessions stat (bottom-right) ── -->
-            <!-- <div
-              class="floating-card absolute -right-8 bottom-24 bg-gradient-to-br from-primary-500 to-primary-700 text-white rounded-2xl shadow-glow p-3.5 z-40 animate-float animation-delay-2000">
-              <div class="flex items-center gap-1.5 mb-1">
-                <i-lucide name="activity" class="w-4 h-4 opacity-90"></i-lucide>
-                <p class="text-[10px] font-semibold opacity-80">This Month</p>
+          <!-- Card 4: ISO & NABH Trust -->
+          <div
+            class="bg-white/92 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-slate-200/75 shadow-sm flex flex-col justify-between">
+            <div class="space-y-2.5 mb-3">
+              @for (badge of trustBadges.slice(0, 2); track badge.label) {
+              <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <i-lucide [name]="badge.icon" class="w-4 h-4 text-primary-600 flex-shrink-0"></i-lucide>
+                <span>{{ badge.label }}</span>
               </div>
-              <p class="text-xl font-black">680</p>
-              <p class="text-[10px] opacity-70">Sessions completed</p>
-            </div> -->
-
+              }
+            </div>
+            <p class="text-sm font-extrabold text-slate-900 font-heading pt-2 border-t border-slate-100">Quality you can
+              trust</p>
           </div>
         </div>
 
@@ -577,7 +485,8 @@
 
             <!-- Doctor image -->
             <div class="relative h-52 bg-gradient-to-br from-primary-400 to-primary-700 overflow-hidden">
-                alt="{{ doc.fullName }}" loading="lazy" decoding="async"
+              <img [src]="getDoctorImage(doc, i)" alt="{{ doc.fullName }}" loading="lazy" decoding="async"
+                (error)="onTestImgError($event, doc.fullName)"
                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-600 ease-out">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
 
@@ -705,7 +614,7 @@
               [class.lab-card--unavailable]="!(lab.available)">
               <!-- Lab Image -->
               <div class="relative h-40 sm:h-44 overflow-hidden">
-                  alt="{{ lab.fullName || lab.name }}" loading="lazy" decoding="async"
+                <img [src]="getLabImage(lab, i)" alt="{{ lab.fullName || lab.name }}" loading="lazy" decoding="async"
                   (error)="onTestImgError($event, lab.fullName || lab.name)"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/20 to-transparent"></div>

@@ -47,12 +47,16 @@
 .dr-register-container {
     max-width: 1250px;
     margin: 0 auto;
-    padding: 1rem 1rem 2rem;
+    padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem calc(2rem + env(safe-area-inset-bottom, 0px));
     position: relative;
     z-index: 1;
 
+    @media (max-width: 768px) {
+        padding: calc(max(env(safe-area-inset-top, 0px), 2.25rem) + 0.75rem) 0.875rem calc(2rem + env(safe-area-inset-bottom, 0px));
+    }
+
     @media (max-width: 480px) {
-        padding: 1rem 0.75rem 2rem;
+        padding: calc(max(env(safe-area-inset-top, 0px), 2.25rem) + 0.5rem) 0.75rem calc(2rem + env(safe-area-inset-bottom, 0px));
     }
 }
 
@@ -67,6 +71,8 @@
     @media (max-width: 480px) {
         gap: 0.5rem;
         margin-bottom: 1rem;
+        flex-wrap: nowrap;
+        justify-content: space-between;
     }
 }
 
