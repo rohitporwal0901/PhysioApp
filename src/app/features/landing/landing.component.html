@@ -6,11 +6,12 @@
   <!-- ══════════════════ NAVBAR ══════════════════ -->
   <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-400" [class.nav-scrolled]="navScrolled"
     [class.mobile-menu-active]="mobileMenuOpen">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
 
       <!-- Logo -->
       <a href="#" class="flex items-center gap-2.5 group" aria-label="HospitalAthome Home">
-        <img src="assets/hospital-athome-logo.jpg" alt="HospitalAthome" class="w-10 h-10 rounded-xl object-cover shadow-md group-hover:scale-105 transition-transform duration-300" />
+        <img src="assets/hospital-athome-logo.jpg" alt="HospitalAthome"
+          class="w-10 h-10 rounded-xl object-cover shadow-md group-hover:scale-105 transition-transform duration-300" />
         <span class="text-xl font-bold text-slate-800 font-heading tracking-tight">
           Hospital<span class="text-primary-500">Athome</span>
         </span>
@@ -112,15 +113,15 @@
     <!-- Rich layered background -->
     <div class="hero-bg-gradient absolute inset-0"></div>
     <div class="hero-mesh absolute inset-0 pointer-events-none"></div>
-    <div class="orb orb-1 absolute w-[700px] h-[700px] -top-48 -right-48 pointer-events-none"></div>
-    <div class="orb orb-2 absolute w-[500px] h-[500px] -bottom-40 -left-40 pointer-events-none"></div>
-    <div class="orb orb-3 absolute w-72 h-72 top-1/2 left-1/3 pointer-events-none"></div>
+    <div class="hidden md:block orb orb-1 absolute w-[700px] h-[700px] -top-48 -right-48 pointer-events-none"></div>
+    <div class="hidden md:block orb orb-2 absolute w-[500px] h-[500px] -bottom-40 -left-40 pointer-events-none"></div>
+    <div class="hidden md:block orb orb-3 absolute w-72 h-72 top-1/2 left-1/3 pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-16 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-20 items-center min-h-[calc(100svh-4rem)]">
 
         <!-- ── LEFT CONTENT ── -->
-        <div style="margin-top: 70px;" class="hero-content flex flex-col justify-center">
+        <div class="hero-content flex flex-col justify-center">
 
 
           <!-- Headline -->
@@ -576,7 +577,7 @@
 
             <!-- Doctor image -->
             <div class="relative h-52 bg-gradient-to-br from-primary-400 to-primary-700 overflow-hidden">
-              <img [src]="getDoctorImage(doc, i)" alt="{{ doc.fullName }}"
+                alt="{{ doc.fullName }}" loading="lazy" decoding="async"
                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-600 ease-out">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
 
@@ -704,7 +705,7 @@
               [class.lab-card--unavailable]="!(lab.available)">
               <!-- Lab Image -->
               <div class="relative h-40 sm:h-44 overflow-hidden">
-                <img [src]="getLabImage(lab, i)" alt="{{ lab.fullName || lab.name }}"
+                  alt="{{ lab.fullName || lab.name }}" loading="lazy" decoding="async"
                   (error)="onTestImgError($event, lab.fullName || lab.name)"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/20 to-transparent"></div>
@@ -1073,7 +1074,8 @@
         <!-- Brand -->
         <div class="sm:col-span-2 lg:col-span-2 space-y-4">
           <div class="flex items-center gap-2.5 group">
-            <img src="assets/hospital-athome-logo.jpg" alt="HospitalAthome" class="w-9 h-9 rounded-xl object-cover shadow-md group-hover:scale-105 transition-transform duration-300" />
+            <img src="assets/hospital-athome-logo.jpg" alt="HospitalAthome"
+              class="w-9 h-9 rounded-xl object-cover shadow-md group-hover:scale-105 transition-transform duration-300" />
             <span class="text-xl font-bold text-white font-heading">Hospital<span
                 class="text-primary-400">Athome</span></span>
           </div>

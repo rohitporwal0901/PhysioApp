@@ -13,7 +13,7 @@ import { SpecializationService, Specialty } from '../../../core/services/special
     <div class="min-h-screen bg-slate-50 pb-12 overflow-hidden">
       <!-- Sticky App Header -->
       <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-slate-100">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <a routerLink="/" aria-label="Back to Home"
                class="w-9 h-9 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-emerald-600 hover:border-emerald-200 transition-colors">
@@ -98,6 +98,7 @@ import { SpecializationService, Specialty } from '../../../core/services/special
   `,
   styles: [`
     :host { display: block; }
+    header { padding-top: env(safe-area-inset-top, 0px); }
     .font-heading { font-family: 'Outfit', sans-serif; }
 
     .reveal-header {
@@ -187,7 +188,7 @@ import { SpecializationService, Specialty } from '../../../core/services/special
 export class SpecialtyListComponent implements OnInit {
   private specializationService = inject(SpecializationService);
   private router = inject(Router);
-  
+
   specialties$: Observable<Specialty[]> | undefined;
 
   ngOnInit() {

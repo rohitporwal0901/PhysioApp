@@ -1,12 +1,13 @@
 import {
-    Component, inject, OnInit, OnDestroy, AfterViewInit,
-    HostListener, ChangeDetectorRef, ViewChild, ElementRef
+    Component, DestroyRef, inject, NgZone, OnInit, OnDestroy, AfterViewInit,
+    ChangeDetectorRef, ViewChild, ElementRef
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
-import { Observable, map } from 'rxjs';
+import { Observable, map, tap } from 'rxjs';
 import { MockApiService } from '../../core/services/mock-api.service';
 import { AuthService } from '../../core/services/auth.service';
 import { BookingService, BookedAppointment } from '../../core/services/booking.service';
@@ -30,6 +31,11 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     private bookingService = inject(BookingService);
     private settingsService = inject(SettingsService);
     private specializationService = inject(SpecializationService);
+    private ngZone = inject(NgZone);
+    private destroyRef = inject(DestroyRef);
+    private scrollHandler?: () => void;
+    private counterTimers: any[] = [];
+    private scrollAnimTimeout: any;
 
     doctors$: Observable<any[]> | undefined;
     labs$: Observable<any[]> | undefined;
@@ -211,64 +217,81 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
         { icon: 'youtube', label: 'YouTube', url: 'https://youtube.com/hospitalathome' },
     ];
 
-    @HostListener('window:scroll')
-    onScroll() {
-        this.navScrolled = window.scrollY > 30;
-    }
-
     ngOnInit() {
         this.doctors$ = this.api.getDoctors().pipe(
             map(docs => docs
                 .filter(doc => doc.active)
                 .sort((a, b) => (b.ratingScore || 0) - (a.ratingScore || 0))
                 .slice(0, 10)
-            )
+        ),
+            tap(() => this.scheduleScrollAnimations())
         );
         this.labs$ = this.api.getLabTechnicians().pipe(
-            map(labs => labs.filter(lab => lab.active))
+            map(labs => labs.filter(lab => lab.active)),
+            tap(() => this.scheduleScrollAnimations())
         );
         this.specialties$ = this.specializationService.getSpecialties();
-        // Re-trigger observer whenever doctors load
-        this.doctors$.subscribe(() => {
-            setTimeout(() => this.setupScrollAnimations(), 200);
-        });
-        this.labs$.subscribe(() => {
-            setTimeout(() => this.setupScrollAnimations(), 200);
-        });
 
-        this.feedbacks$ = this.bookingService.getLatestFeedbacks(6);
-        this.feedbacks$.subscribe(feedbacks => {
-            if (feedbacks && feedbacks.length > 0) {
-                this.feedbackCount = feedbacks.length;
-            }
-        });
+        this.feedbacks$ = this.bookingService.getLatestFeedbacks(6).pipe(
+            tap(feedbacks => {
+                if (feedbacks && feedbacks.length > 0) {
+                    this.feedbackCount = feedbacks.length;
+                }
+            })
+        );
 
-        this.settingsService.settings$.subscribe(settings => {
-            if (settings) {
-                this.heroVideoSettings = settings.heroVideo;
-            }
-        });
+        this.settingsService.settings$
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe(settings => {
+                if (settings) {
+                    this.heroVideoSettings = settings.heroVideo;
+                }
+            });
 
         this.startTestimonialRotation();
         this.startHeroImageRotation();
 
         // Manage auth checking state
-        this.authService.currentUser$.subscribe(user => {
-            if (user !== undefined) {
-                this.isAuthChecking = false;
-                this.cdr.markForCheck();
-            }
-        });
+        this.authService.currentUser$
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe(user => {
+                if (user !== undefined) {
+                    this.isAuthChecking = false;
+                    this.cdr.markForCheck();
+                }
+            });
     }
 
     ngAfterViewInit() {
         this.setupScrollAnimations();
+        this.ngZone.runOutsideAngular(() => {
+            this.scrollHandler = () => {
+                const isScrolled = window.scrollY > 30;
+                if (isScrolled !== this.navScrolled) {
+                    this.ngZone.run(() => {
+                        this.navScrolled = isScrolled;
+                        this.cdr.markForCheck();
+                    });
+                }
+            };
+            window.addEventListener('scroll', this.scrollHandler, { passive: true });
+        });
     }
 
     ngOnDestroy() {
         this.observers.forEach(o => o.disconnect());
         clearInterval(this.testimonialInterval);
         clearInterval(this.heroImageInterval);
+        clearTimeout(this.scrollAnimTimeout);
+        this.counterTimers.forEach(t => clearInterval(t));
+        if (this.scrollHandler) {
+            window.removeEventListener('scroll', this.scrollHandler);
+        }
+    }
+
+    private scheduleScrollAnimations() {
+        clearTimeout(this.scrollAnimTimeout);
+        this.scrollAnimTimeout = setTimeout(() => this.setupScrollAnimations(), 150);
     }
 
     private setupScrollAnimations() {
@@ -295,40 +318,48 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     animateCounters() {
-        this.statCounters.forEach(stat => {
-            if (stat.animated) return;
-            stat.animated = true;
-            const duration = 2000;
-            const steps = 70;
-            const stepVal = stat.numericValue / steps;
-            let current = 0;
-            const timer = setInterval(() => {
-                current = Math.min(current + stepVal, stat.numericValue);
-                stat.current = Math.floor(current);
-                this.cdr.markForCheck();
-                if (current >= stat.numericValue) clearInterval(timer);
-            }, duration / steps);
-        });
-    }
+            this.ngZone.runOutsideAngular(() => {
+                this.statCounters.forEach(stat => {
+                    if (stat.animated) return;
+                    stat.animated = true;
+                    const duration = 1200;
+                    const steps = 30;
+                    const stepVal = stat.numericValue / steps;
+                    let current = 0;
+                    const timer = setInterval(() => {
+                        current = Math.min(current + stepVal, stat.numericValue);
+                        const nextVal = Math.floor(current);
+                        if (nextVal !== stat.current) {
+                            this.ngZone.run(() => {
+                                stat.current = nextVal;
+                                this.cdr.markForCheck();
+                            });
+                        }
+                        if (current >= stat.numericValue) clearInterval(timer);
+                    }, duration / steps);
+                    this.counterTimers.push(timer);
+                });
+            });
+        }
 
     startTestimonialRotation() {
-        this.testimonialInterval = setInterval(() => {
-            this.activeTestimonial = (this.activeTestimonial + 1) % this.feedbackCount;
-            this.cdr.markForCheck();
-        }, 4500);
-    }
+            this.testimonialInterval = setInterval(() => {
+                this.activeTestimonial = (this.activeTestimonial + 1) % this.feedbackCount;
+                this.cdr.markForCheck();
+            }, 4500);
+        }
 
     startHeroImageRotation() {
-        // Disabled since we are now using a YouTube Video iframe
-        // this.heroImageInterval = setInterval(() => {
-        //     this.activeHeroImage = (this.activeHeroImage + 1) % this.heroImages.length;
-        //     this.cdr.markForCheck();
-        // }, 3800);
-    }
+            // Disabled since we are now using a YouTube Video iframe
+            // this.heroImageInterval = setInterval(() => {
+            //     this.activeHeroImage = (this.activeHeroImage + 1) % this.heroImages.length;
+            //     this.cdr.markForCheck();
+            // }, 3800);
+        }
 
     goToHeroImage(i: number) {
-        this.activeHeroImage = i;
-        clearInterval(this.heroImageInterval);
+            this.activeHeroImage = i;
+            clearInterval(this.heroImageInterval);
         this.startHeroImageRotation();
     }
 
