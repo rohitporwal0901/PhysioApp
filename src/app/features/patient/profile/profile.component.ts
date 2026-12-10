@@ -25,6 +25,15 @@ export class ProfileComponent implements OnInit {
   isUpdating = false;
   isUploadingImage = false;
 
+  get memberSinceDate(): Date | null {
+    const val = this.user?.createdAt;
+    if (!val) return null;
+    if (typeof val.toDate === 'function') return val.toDate();
+    if (typeof val.seconds === 'number') return new Date(val.seconds * 1000);
+    const parsed = new Date(val);
+    return isNaN(parsed.getTime()) ? null : parsed;
+  }
+
   ngOnInit() {
     this.authService.currentUser$.subscribe(user => {
       if (user) {

@@ -27,6 +27,14 @@ export class BookAppointmentComponent implements OnInit {
 
   doctors$: Observable<any[]> | null = null;
 
+  private doctorImages = [
+    'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=400&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=400&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1559839734-2b71f1536783?q=80&w=400&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=400&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=400&auto=format&fit=crop'
+  ];
+
   // Booking State
   currentStep = 1;
   selectedDoctor: any = null;
@@ -57,6 +65,31 @@ export class BookAppointmentComponent implements OnInit {
     this.doctors$ = this.api.getDoctors().pipe(
       map(docs => docs.filter(doc => doc.active))
     );
+  }
+
+  getDoctorImage(doc: any, index?: number): string {
+    if (doc?.image && !doc.image.includes('ui-avatars.com')) {
+      return doc.image;
+    }
+    if (typeof index === 'number') {
+      return this.doctorImages[index % this.doctorImages.length];
+    }
+    const seed = (doc?.fullName || doc?.name || '').length;
+    return this.doctorImages[seed % this.doctorImages.length];
+  }
+
+  onDoctorImgError(event: Event, doc: any, index?: number) {
+    const img = event.target as HTMLImageElement;
+    const fallbackIdx = typeof index === 'number' ? index : (doc?.fullName || doc?.name || '').length;
+    const fallback = this.doctorImages[fallbackIdx % this.doctorImages.length];
+    if (img && img.src !== fallback) {
+      img.src = fallback;
+    }
+  }
+
+  getConsultationFee(doc: any): number {
+    const fee = parseFloat(doc?.consultationFee ?? '0');
+    return isNaN(fee) ? 0 : fee;
   }
 
   get patientName(): string {
@@ -235,14 +268,14 @@ export class BookAppointmentComponent implements OnInit {
       }
 
       this.toast.success('Appointment booked & payment confirmed!', 'Booking Successful');
-      
+
       this.isPaymentProcessing = false;
       this.isPaymentSuccess = true;
 
       setTimeout(() => {
-          this.isPaymentSuccess = false;
-          this.isProcessing = false;
-          this.currentStep = 3;
+        this.isPaymentSuccess = false;
+        this.isProcessing = false;
+        this.currentStep = 3;
       }, 2500);
     } else {
       this.bookingError = result.error || 'Booking failed.';

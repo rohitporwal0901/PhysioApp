@@ -41,15 +41,17 @@ export class PatientsComponent implements OnInit {
             this.patients$ = combineLatest([patientsList$, appointments$]).pipe(
                 map(([patients, appointments]: [any[], any[]]) => {
                     return patients.map(patient => {
-                        // Find the next upcoming session for this patient
-                        const patientAppointments = (appointments || [])
-                            .filter((apt: any) => apt.patientId === patient.uid && (apt.status === 'confirmed' || apt.status === 'pending'))
+                        const allPatientApts = (appointments || [])
+                            .filter((apt: any) => apt.patientId === patient.uid);
+                        const upcomingApts = allPatientApts
+                            .filter((apt: any) => apt.status === 'confirmed' || apt.status === 'pending')
                             .sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime());
                         
                         return {
                             ...patient,
                             name: patient.fullName,
-                            nextSession: patientAppointments.length > 0 ? patientAppointments[0] : null
+                            nextSession: upcomingApts.length > 0 ? upcomingApts[0] : null,
+                            totalSessions: allPatientApts.length
                         };
                     });
                 })
@@ -68,6 +70,15 @@ export class PatientsComponent implements OnInit {
         }
         // Use a high-quality Unsplash image from our local array based on index
         return this.profileImages[index % this.profileImages.length];
+    }
+
+    callPatient(patient: any): void {
+        const phone = patient.phone || patient.phoneNumber;
+        if (!phone) {
+            alert('Phone number not available for this patient');
+            return;
+        }
+        window.open(`tel:${phone}`, '_self');
     }
 
     sendWhatsApp(patient: any): void {

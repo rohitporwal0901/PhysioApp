@@ -2,44 +2,44 @@
 
     <!-- Hero Header -->
     <div
-        class="relative overflow-hidden bg-gradient-to-br from-slate-900 to-primary-900 rounded-2xl sm:rounded-3xl p-5 sm:p-10 mb-6 sm:mb-10 shadow-2xl">
-        <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary-500/20 sm:bg-primary-500/10 rounded-full blur-3xl">
+        class="relative overflow-hidden bg-gradient-to-br from-slate-900 to-primary-900 rounded-2xl sm:rounded-3xl p-4 sm:p-10 mb-5 sm:mb-10 shadow-2xl">
+        <div class="hidden sm:block absolute -top-24 -right-24 w-64 h-64 bg-primary-500/10 rounded-full blur-3xl">
         </div>
         <div
-            class="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary-500/20 sm:bg-secondary-500/10 rounded-full blur-3xl">
+            class="hidden sm:block absolute -bottom-24 -left-24 w-64 h-64 bg-secondary-500/10 rounded-full blur-3xl">
         </div>
 
-        <div class="relative z-10 flex flex-col lg:flex-row items-center gap-8">
+        <div class="relative z-10 flex flex-col lg:flex-row items-center gap-6 sm:gap-8">
             <div class="flex-1 text-center lg:text-left">
                 <span
-                    class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-primary-500/20 text-primary-300 text-[10px] sm:text-xs font-black uppercase tracking-widest mb-4 border border-primary-500/20 backdrop-blur-sm shadow-inner">
+                    class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1 sm:py-2 rounded-full bg-primary-500/20 text-primary-300 text-[9px] sm:text-xs font-black uppercase tracking-widest mb-2.5 sm:mb-4 border border-primary-500/20">
                     <i-lucide name="sparkles" class="w-3 h-3 sm:w-4 sm:h-4"></i-lucide>
                     Premium Health Support
                 </span>
                 <h1
-                    class="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-3 sm:mb-4 font-heading leading-[1.15] tracking-tight">
+                    class="text-2xl sm:text-4xl lg:text-5xl font-black text-white mb-2 sm:mb-4 font-heading leading-[1.15] tracking-tight">
                     Home Sample <span class="text-primary-400 bg-clip-text">Collection</span>
                 </h1>
                 <p
-                    class="text-slate-400 text-[13px] sm:text-base lg:text-lg mb-6 sm:mb-8 leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium">
-                    Hassle-free diagnostic testing from the comfort of your home. Professional care, fast results.
+                    class="text-slate-300 sm:text-slate-400 text-xs sm:text-base lg:text-lg mb-3.5 sm:mb-8 leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium">
+                    Hassle-free diagnostic testing from the comfort of your home.
                 </p>
 
                 <div
-                    class="flex flex-wrap justify-center lg:justify-start gap-3 sm:gap-6 text-[10px] sm:text-xs font-bold uppercase tracking-wide">
+                    class="flex flex-wrap justify-center lg:justify-start gap-2 sm:gap-6 text-[9px] sm:text-xs font-bold uppercase tracking-wide">
                     <div
-                        class="flex items-center gap-1.5 sm:gap-2 text-slate-200 bg-white/5 py-1.5 px-3 rounded-lg backdrop-blur-sm border border-white/5">
-                        <i-lucide name="shield-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary-400"></i-lucide>
-                        Safe & Hygienic
+                        class="flex items-center gap-1 sm:gap-2 text-slate-200 bg-white/5 py-1 px-2.5 sm:py-1.5 sm:px-3 rounded-lg border border-white/5">
+                        <i-lucide name="shield-check" class="w-3 h-3 sm:w-4 sm:h-4 text-primary-400"></i-lucide>
+                        Safe &amp; Hygienic
                     </div>
                     <div
-                        class="flex items-center gap-1.5 sm:gap-2 text-slate-200 bg-white/5 py-1.5 px-3 rounded-lg backdrop-blur-sm border border-white/5">
-                        <i-lucide name="zap" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-secondary-400"></i-lucide>
+                        class="flex items-center gap-1 sm:gap-2 text-slate-200 bg-white/5 py-1 px-2.5 sm:py-1.5 sm:px-3 rounded-lg border border-white/5">
+                        <i-lucide name="zap" class="w-3 h-3 sm:w-4 sm:h-4 text-secondary-400"></i-lucide>
                         Fast Reports
                     </div>
                     <div
-                        class="flex items-center gap-1.5 sm:gap-2 text-slate-200 bg-white/5 py-1.5 px-3 rounded-lg backdrop-blur-sm border border-white/5">
-                        <i-lucide name="award" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-400"></i-lucide>
+                        class="flex items-center gap-1 sm:gap-2 text-slate-200 bg-white/5 py-1 px-2.5 sm:py-1.5 sm:px-3 rounded-lg border border-white/5">
+                        <i-lucide name="award" class="w-3 h-3 sm:w-4 sm:h-4 text-accent-400"></i-lucide>
                         Verified Labs
                     </div>
                 </div>
@@ -83,114 +83,166 @@
         </div>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" *ngIf="labs$ | async as labs">
-        <div *ngFor="let lab of labs"
-            class="group bg-white dark:bg-slate-800 rounded-xl sm:rounded-[2rem] border border-slate-100 dark:border-slate-700 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col relative"
-            [ngClass]="{'opacity-80 saturate-50 hover:-translate-y-0 hover:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border-slate-200/50 dark:border-slate-700/50 bg-slate-50/50 dark:bg-slate-800/30': !lab.available}">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6" *ngIf="labs$ | async as labs">
+        <ng-container *ngFor="let lab of labs; let i = index">
+            <!-- MOBILE COMPACT LAB CARD (< sm) -->
+            <div class="sm:hidden bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700/80 p-3.5 shadow-sm transition-all"
+                [ngClass]="{'opacity-70 saturate-50': !lab.available}">
+                <div class="flex items-center gap-3">
+                    <!-- Avatar + Status Dot -->
+                    <div class="relative w-14 h-14 rounded-2xl overflow-hidden flex-shrink-0 bg-slate-100 dark:bg-slate-900 ring-2 ring-slate-100 dark:ring-slate-700">
+                        <img [src]="getLabImage(lab, i)" (error)="onLabImgError($event, i)" loading="lazy" decoding="async"
+                            class="w-full h-full object-cover" alt="{{ lab.name }}">
+                        <span [ngClass]="lab.available ? 'bg-emerald-500' : 'bg-red-500'"
+                            class="absolute bottom-1 right-1 w-2.5 h-2.5 rounded-full ring-2 ring-white dark:ring-slate-800"></span>
+                    </div>
 
-            <!-- Card Header Image/Banner -->
-            <div class="h-16 sm:h-24 bg-gradient-to-r relative overflow-hidden shrink-0"
-                [ngClass]="lab.available ? 'from-primary-50 to-secondary-50 dark:from-slate-700/50 dark:to-slate-800' : 'from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900'">
-                <!-- Abstract Pattern -->
-                <div class="absolute inset-0 opacity-10"
-                    style="background-image: radial-gradient(var(--tw-gradient-stops)); background-size: 20px 20px;"
-                    [ngClass]="lab.available ? 'from-primary-500' : 'from-slate-500'"></div>
-
-                <!-- Availability Badge -->
-                <div class="absolute top-3 right-3 z-10">
-                    <span
-                        class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full backdrop-blur-md border shadow-sm text-[9px] sm:text-[10px] font-black uppercase tracking-wider"
-                        [ngClass]="lab.available ? 'bg-white/90 dark:bg-slate-900/90 border-green-500/20 text-green-600 dark:text-green-400' : 'bg-slate-100/90 dark:bg-slate-950/90 border-red-500/20 text-red-500 dark:text-red-400'">
-                        <!-- Indicator Dot -->
-                        <span class="w-1.5 h-1.5 rounded-full mr-1 animate-pulse"
-                            [ngClass]="lab.available ? 'bg-green-500' : 'bg-red-500 hidden sm:block'"></span>
-                        {{ lab.available ? 'Open Now' : 'Closed' }}
-                    </span>
-                </div>
-            </div>
-
-            <!-- Content Area -->
-            <div class="px-4 sm:px-6 pb-4 sm:pb-6 -mt-8 relative z-10 flex-1 flex flex-col">
-                <!-- Avatar row -->
-                <div class="flex items-end gap-3 sm:gap-4 mb-3 sm:mb-5">
-                    <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-[1rem] sm:rounded-2xl overflow-hidden ring-[3px] sm:ring-4 ring-white dark:ring-slate-800 shadow-lg bg-white dark:bg-slate-900 shrink-0 transform transition-transform group-hover:scale-105"
-                        [ngClass]="!lab.available ? 'grayscale' : ''">
-                        <img [src]="lab.image"
-                            onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Lab&background=0F172A&color=fff&size=200&bold=true'"
-                            class="w-full h-full object-cover">
+                    <!-- Lab Info -->
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-sm font-black text-slate-900 dark:text-white font-heading truncate">
+                                {{ lab.name }}
+                            </h3>
+                            <span class="flex-shrink-0 px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider"
+                                [ngClass]="lab.available ? 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400' : 'bg-red-50 dark:bg-red-900/30 text-red-500 dark:text-red-400'">
+                                {{ lab.available ? 'Open' : 'Closed' }}
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-1 mt-0.5 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                            <i-lucide name="shield-check" class="w-3 h-3 text-blue-500 flex-shrink-0"></i-lucide>
+                            <span class="truncate">Certified Partner</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 mt-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                            <span class="inline-flex items-center gap-1">
+                                <i-lucide name="clock" class="w-3 h-3 text-primary-500"></i-lucide>
+                                {{ lab.experience || '24/7' }}
+                            </span>
+                            <span class="text-slate-300 dark:text-slate-600">•</span>
+                            <span class="inline-flex items-center gap-1 truncate">
+                                <i-lucide name="map-pin" class="w-3 h-3 text-secondary-500"></i-lucide>
+                                {{ lab.city || (getLabDistance(lab) + ' km') }}
+                            </span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Info -->
-                <div class="mb-4 sm:mb-6">
-                    <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white font-heading truncate tracking-tight"
-                        [ngClass]="!lab.available ? 'text-slate-600 dark:text-slate-400' : ''">{{ lab.name }}</h3>
-                    <div class="flex items-center gap-1.5 mt-0.5 sm:mt-1.5">
-                        <i-lucide name="shield-check"
-                            class="w-3 h-3 sm:w-4 sm:h-4 text-blue-500 fill-blue-500/20"></i-lucide>
-                        <span
-                            class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Certified
-                            Lab Partner</span>
-                    </div>
-                </div>
-
-                <!-- Specs Grid -->
-                <div class="flex gap-2.5 sm:gap-4 mb-5 sm:mb-8 mt-auto">
-                    <div
-                        class="flex-1 bg-slate-50 dark:bg-slate-900/50 rounded-lg sm:rounded-2xl p-2.5 sm:p-4 border border-slate-100 dark:border-slate-800">
-                        <p
-                            class="text-[8px] sm:text-[10px] text-slate-400 dark:text-slate-500 uppercase font-black mb-0.5 sm:mb-1.5 tracking-widest flex items-center gap-1.5">
-                            <i-lucide name="clock" class="w-2.5 h-2.5 sm:w-3 sm:h-3 text-primary-500/70"
-                                [ngClass]="!lab.available ? 'grayscale opacity-50' : ''"></i-lucide>
-                            Hours
-                        </p>
-                        <p class="text-[12px] sm:text-sm font-bold text-slate-800 dark:text-slate-200 tracking-tight"
-                            [ngClass]="!lab.available ? 'text-slate-500' : ''">
-                            {{ lab.experience || '24/7' }}
-                        </p>
-                    </div>
-                    <div
-                        class="flex-1 bg-slate-50 dark:bg-slate-900/50 rounded-lg sm:rounded-2xl p-2.5 sm:p-4 border border-slate-100 dark:border-slate-800">
-                        <p
-                            class="text-[8px] sm:text-[10px] text-slate-400 dark:text-slate-500 uppercase font-black mb-0.5 sm:mb-1.5 tracking-widest flex items-center gap-1.5">
-                            <i-lucide name="map-pin" class="w-2.5 h-2.5 sm:w-3 sm:h-3 text-secondary-500/70"
-                                [ngClass]="!lab.available ? 'grayscale opacity-50' : ''"></i-lucide>
-                            Distance
-                        </p>
-                        <p class="text-[12px] sm:text-sm font-bold text-slate-800 dark:text-slate-200 tracking-tight"
-                            [ngClass]="!lab.available ? 'text-slate-500' : ''">
-                            {{ (lab.id % 5) + 2 }} km
-                        </p>
-                    </div>
-                </div>
-
-                <!-- CTA Buttons -->
-                <button (click)="openPdfModal(lab.testPdfUrl)" [disabled]="!lab.available" 
-                    class="w-full mb-3 flex items-center justify-center gap-2 py-2.5 sm:py-3.5 rounded-lg sm:rounded-2xl text-primary-600 bg-primary-50 dark:bg-primary-900/20 hover:bg-primary-100 dark:hover:bg-primary-900/40 transition-colors border border-primary-200 dark:border-primary-800 font-bold text-[10px] sm:text-[12px] uppercase tracking-wider relative z-20">
-                    <i-lucide name="file-text" class="w-4 h-4"></i-lucide> Verify Tests & Pricing
-                </button>
-                <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+                <!-- Compact 1-row Action Bar -->
+                <div class="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700/60">
+                    <button (click)="openPdfModal(lab.testPdfUrl)" [disabled]="!lab.available"
+                        class="flex items-center justify-center gap-1 py-2 rounded-xl bg-primary-50 dark:bg-primary-900/25 text-primary-600 dark:text-primary-400 text-[10px] font-extrabold uppercase tracking-wider disabled:opacity-50 active:scale-95 transition-transform">
+                        <i-lucide name="file-text" class="w-3.5 h-3.5"></i-lucide>
+                        Tests
+                    </button>
                     <button (click)="callLab(lab.phone)" [disabled]="!lab.available"
-                        class="flex relative items-center justify-center gap-1.5 sm:gap-2 py-2.5 sm:py-3.5 rounded-lg sm:rounded-2xl text-slate-700 dark:text-slate-200 transition-all font-black text-[9px] sm:text-[11px] uppercase tracking-[0.15em] border-2 disabled:opacity-50 disabled:cursor-not-allowed group/btn hover:border-slate-300 dark:hover:border-slate-600 active:scale-95"
-                        [ngClass]="lab.available ? 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700' : 'bg-slate-100 dark:bg-slate-800/50 border-transparent text-slate-400 dark:text-slate-500'">
-                        <i-lucide name="phone"
-                            class="w-3 h-3 sm:w-4 sm:h-4 transition-transform group-hover/btn:-rotate-12 group-hover/btn:scale-110"></i-lucide>
+                        class="flex items-center justify-center gap-1 py-2 rounded-xl bg-slate-100 dark:bg-slate-700/60 text-slate-700 dark:text-slate-200 text-[10px] font-extrabold uppercase tracking-wider disabled:opacity-50 active:scale-95 transition-transform">
+                        <i-lucide name="phone" class="w-3.5 h-3.5"></i-lucide>
                         Call
                     </button>
                     <button (click)="chatOnWhatsapp(lab.whatsapp)" [disabled]="!lab.available"
-                        class="flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 sm:py-3.5 rounded-lg sm:rounded-2xl text-white transition-all font-black text-[9px] sm:text-[11px] uppercase tracking-[0.15em] disabled:opacity-60 disabled:cursor-not-allowed group/btn shadow-[0_4px_15px_rgba(16,185,129,0.2)] active:scale-95 border-2 border-transparent"
-                        [ngClass]="lab.available ? 'bg-emerald-500 hover:bg-emerald-600 hover:shadow-[0_8px_25px_rgba(16,185,129,0.3)]' : 'bg-slate-300 dark:bg-slate-700 text-slate-500 dark:text-slate-400 shadow-none border-transparent'">
-                        <i-lucide name="message-circle" class="w-3 h-3 sm:w-4 sm:h-4"></i-lucide>
+                        class="flex items-center justify-center gap-1 py-2 rounded-xl bg-emerald-500 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-xs disabled:opacity-50 active:scale-95 transition-transform">
+                        <i-lucide name="message-circle" class="w-3.5 h-3.5"></i-lucide>
                         Chat
                     </button>
-                    <!-- Cover overlay if disabled to ensure clear "CLOSED" state on the buttons -->
-                    <div *ngIf="!lab.available"
-                        class="absolute inset-0 z-10 flex items-center justify-center mt-[-10px] pointer-events-none">
-                        <!-- Empty, just ensures disabled state is prominent -->
+                </div>
+            </div>
+
+            <!-- DESKTOP / TABLET LAB CARD (sm+) -->
+            <div class="hidden sm:flex group bg-white dark:bg-slate-800 rounded-[2rem] border border-slate-100 dark:border-slate-700 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex-col relative"
+                [ngClass]="{'opacity-80 saturate-50 hover:-translate-y-0 hover:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border-slate-200/50 dark:border-slate-700/50 bg-slate-50/50 dark:bg-slate-800/30': !lab.available}">
+
+                <!-- Card Header Image/Banner -->
+                <div class="h-24 bg-gradient-to-r relative overflow-hidden shrink-0"
+                    [ngClass]="lab.available ? 'from-primary-50 to-secondary-50 dark:from-slate-700/50 dark:to-slate-800' : 'from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900'">
+                    <div class="absolute inset-0 opacity-10"
+                        style="background-image: radial-gradient(var(--tw-gradient-stops)); background-size: 20px 20px;"
+                        [ngClass]="lab.available ? 'from-primary-500' : 'from-slate-500'"></div>
+
+                    <div class="absolute top-3 right-3 z-10">
+                        <span
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-md border shadow-sm text-[10px] font-black uppercase tracking-wider"
+                            [ngClass]="lab.available ? 'bg-white/90 dark:bg-slate-900/90 border-green-500/20 text-green-600 dark:text-green-400' : 'bg-slate-100/90 dark:bg-slate-950/90 border-red-500/20 text-red-500 dark:text-red-400'">
+                            <span class="w-1.5 h-1.5 rounded-full mr-1 animate-pulse"
+                                [ngClass]="lab.available ? 'bg-green-500' : 'bg-red-500'"></span>
+                            {{ lab.available ? 'Open Now' : 'Closed' }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div class="px-6 pb-6 -mt-8 relative z-10 flex-1 flex flex-col">
+                    <div class="flex items-end gap-4 mb-5">
+                        <div class="w-20 h-20 rounded-2xl overflow-hidden ring-4 ring-white dark:ring-slate-800 shadow-lg bg-white dark:bg-slate-900 shrink-0 transform transition-transform group-hover:scale-105"
+                            [ngClass]="!lab.available ? 'grayscale' : ''">
+                            <img [src]="getLabImage(lab, i)" (error)="onLabImgError($event, i)" loading="lazy" decoding="async"
+                                class="w-full h-full object-cover" alt="{{ lab.name }}">
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <h3 class="text-lg font-black text-slate-900 dark:text-white font-heading truncate tracking-tight"
+                            [ngClass]="!lab.available ? 'text-slate-600 dark:text-slate-400' : ''">{{ lab.name }}</h3>
+                        <div class="flex items-center gap-1.5 mt-1.5">
+                            <i-lucide name="shield-check"
+                                class="w-4 h-4 text-blue-500 fill-blue-500/20"></i-lucide>
+                            <span
+                                class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Certified
+                                Lab Partner</span>
+                        </div>
+                    </div>
+
+                    <!-- Specs Grid -->
+                    <div class="flex gap-4 mb-8 mt-auto">
+                        <div
+                            class="flex-1 bg-slate-50 dark:bg-slate-900/50 rounded-2xl p-4 border border-slate-100 dark:border-slate-800">
+                            <p
+                                class="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-black mb-1.5 tracking-widest flex items-center gap-1.5">
+                                <i-lucide name="clock" class="w-3 h-3 text-primary-500/70"
+                                    [ngClass]="!lab.available ? 'grayscale opacity-50' : ''"></i-lucide>
+                                Hours
+                            </p>
+                            <p class="text-sm font-bold text-slate-800 dark:text-slate-200 tracking-tight"
+                                [ngClass]="!lab.available ? 'text-slate-500' : ''">
+                                {{ lab.experience || '24/7' }}
+                            </p>
+                        </div>
+                        <div
+                            class="flex-1 bg-slate-50 dark:bg-slate-900/50 rounded-2xl p-4 border border-slate-100 dark:border-slate-800">
+                            <p
+                                class="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-black mb-1.5 tracking-widest flex items-center gap-1.5">
+                                <i-lucide name="map-pin" class="w-3 h-3 text-secondary-500/70"
+                                    [ngClass]="!lab.available ? 'grayscale opacity-50' : ''"></i-lucide>
+                                {{ lab.city ? 'City' : 'Distance' }}
+                            </p>
+                            <p class="text-sm font-bold text-slate-800 dark:text-slate-200 tracking-tight"
+                                [ngClass]="!lab.available ? 'text-slate-500' : ''">
+                                {{ lab.city || (getLabDistance(lab) + ' km') }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <button (click)="openPdfModal(lab.testPdfUrl)" [disabled]="!lab.available" 
+                        class="w-full mb-3 flex items-center justify-center gap-2 py-3.5 rounded-2xl text-primary-600 bg-primary-50 dark:bg-primary-900/20 hover:bg-primary-100 dark:hover:bg-primary-900/40 transition-colors border border-primary-200 dark:border-primary-800 font-bold text-[12px] uppercase tracking-wider relative z-20">
+                        <i-lucide name="file-text" class="w-4 h-4"></i-lucide> Verify Tests &amp; Pricing
+                    </button>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button (click)="callLab(lab.phone)" [disabled]="!lab.available"
+                            class="flex relative items-center justify-center gap-2 py-3.5 rounded-2xl text-slate-700 dark:text-slate-200 transition-all font-black text-[11px] uppercase tracking-[0.15em] border-2 disabled:opacity-50 disabled:cursor-not-allowed group/btn hover:border-slate-300 dark:hover:border-slate-600 active:scale-95"
+                            [ngClass]="lab.available ? 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700' : 'bg-slate-100 dark:bg-slate-800/50 border-transparent text-slate-400 dark:text-slate-500'">
+                            <i-lucide name="phone"
+                                class="w-4 h-4 transition-transform group-hover/btn:-rotate-12 group-hover/btn:scale-110"></i-lucide>
+                            Call
+                        </button>
+                        <button (click)="chatOnWhatsapp(lab.whatsapp)" [disabled]="!lab.available"
+                            class="flex items-center justify-center gap-2 py-3.5 rounded-2xl text-white transition-all font-black text-[11px] uppercase tracking-[0.15em] disabled:opacity-60 disabled:cursor-not-allowed group/btn shadow-[0_4px_15px_rgba(16,185,129,0.2)] active:scale-95 border-2 border-transparent"
+                            [ngClass]="lab.available ? 'bg-emerald-500 hover:bg-emerald-600 hover:shadow-[0_8px_25px_rgba(16,185,129,0.3)]' : 'bg-slate-300 dark:bg-slate-700 text-slate-500 dark:text-slate-400 shadow-none border-transparent'">
+                            <i-lucide name="message-circle" class="w-4 h-4"></i-lucide>
+                            Chat
+                        </button>
                     </div>
                 </div>
             </div>
-        </div>
+        </ng-container>
     </div>
 
     <!-- Empty State -->

@@ -85,6 +85,17 @@ export class AgendaComponent implements OnInit {
     this.selectedAppointment = null;
   }
 
+  get isTodaySelected(): boolean {
+    return this.selectedDate === getLocalDateString();
+  }
+
+  goToToday() {
+    this.selectedDate = getLocalDateString();
+    this.prevDate = this.selectedDate;
+    this.filterAgenda();
+    this.selectedAppointment = null;
+  }
+
   filterAgenda() {
     const parseTime = (timeStr: string) => {
       const match = timeStr.match(/(\d+):(\d+)\s+(AM|PM)/i);

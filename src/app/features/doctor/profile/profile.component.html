@@ -236,8 +236,7 @@
         <div>
           <p class="text-[8px] text-slate-400 dark:text-slate-500 uppercase font-black mb-1.5 tracking-widest">Member
             Since</p>
-          <p class="text-[10px] sm:text-xs font-black text-slate-700 dark:text-slate-200">{{ user?.createdAt | date:'MMM
-            yyyy' }}</p>
+          <p class="text-[10px] sm:text-xs font-black text-slate-700 dark:text-slate-200">{{ (memberSinceDate | date:'MMM yyyy') || '—' }}</p>
         </div>
       </div>
     </div>

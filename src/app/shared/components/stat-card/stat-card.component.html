@@ -1,16 +1,16 @@
 <div [ngClass]="bgClass"
-    class="rounded-[1.5rem] p-6 shadow-glass hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[140px] relative overflow-hidden group">
+    class="rounded-2xl sm:rounded-[1.5rem] p-3.5 sm:p-6 shadow-glass hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[96px] sm:min-h-[140px] relative overflow-hidden group">
 
     <!-- Decorative element -->
     <div
-        class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-xl group-hover:scale-110 transition-transform duration-500">
+        class="hidden sm:block absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-xl group-hover:scale-110 transition-transform duration-500">
     </div>
 
     <div class="flex justify-between items-start z-10">
         <!-- Details -->
-        <div class="flex flex-col flex-1">
-            <span class="text-base font-semibold" [ngClass]="textClass">{{ title }}</span>
-            <div class="text-4xl font-bold mt-2 tracking-tight" [ngClass]="textClass">
+        <div class="flex flex-col flex-1 min-w-0 pr-8 sm:pr-0">
+            <span class="text-xs sm:text-base font-semibold truncate" [ngClass]="textClass">{{ title }}</span>
+            <div class="text-2xl sm:text-4xl font-bold mt-1 sm:mt-2 tracking-tight truncate" [ngClass]="textClass">
                 {{ value }}
             </div>
         </div>
@@ -23,10 +23,10 @@
     </div>
 
     <!-- Bottom right aligned Icon -->
-    <div class="absolute bottom-6 right-6 z-10">
+    <div class="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 z-10">
         <div [ngClass]="iconClass"
-            class="p-3 rounded-2xl flex items-center justify-center transition-all duration-300 backdrop-blur-sm shadow-sm">
-            <i-lucide [name]="icon" class="w-6 h-6"></i-lucide>
+            class="p-2 sm:p-3 rounded-xl sm:rounded-2xl flex items-center justify-center transition-all duration-300 sm:backdrop-blur-sm shadow-sm">
+            <i-lucide [name]="icon" class="w-4 h-4 sm:w-6 sm:h-6"></i-lucide>
         </div>
     </div>
 </div>
