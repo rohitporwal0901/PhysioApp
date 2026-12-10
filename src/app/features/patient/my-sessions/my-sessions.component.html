@@ -66,8 +66,10 @@
                             {{ session.doctorSpecialty }}</h3>
                         <span
                             class="px-2 py-0.5 text-[8px] sm:text-[9px] font-bold uppercase tracking-wider rounded-md border shadow-sm whitespace-nowrap"
-                            [ngClass]="session.status === 'confirmed' ? 'bg-green-500 text-white border-green-500' : 'bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400 border-amber-200 dark:border-amber-800'">
-                            {{ session.status }}
+                            [ngClass]="session.status === 'confirmed' ? 'bg-green-500 text-white border-green-500' :
+                            'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 border-amber-200
+                            dark:border-amber-800'">
+                            {{ session.status === 'pending' ? 'Pending Confirmation' : session.status }}
                         </span>
                     </div>
 
@@ -120,7 +122,13 @@
 
                 <div class="flex flex-wrap items-center gap-2 sm:gap-2">
                     <span
-                        class="px-2 sm:px-3 py-1 bg-green-50 text-green-600 dark:bg-green-900/20 dark:text-green-400 rounded-md sm:rounded-lg text-[9px] sm:text-[10px] font-bold uppercase tracking-wider border border-green-100 dark:border-green-800/30">
+                        class="px-2 sm:px-3 py-1 rounded-md sm:rounded-lg text-[9px] sm:text-[10px] font-bold uppercase
+                        tracking-wider border"
+                        [ngClass]="session.status === 'cancelled'
+                        ? 'bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-400 border-red-100
+                        dark:border-red-800/30'
+                        : 'bg-green-50 text-green-600 dark:bg-green-900/20 dark:text-green-400 border-green-100
+                        dark:border-green-800/30'">
                         {{ session.status }}
                     </span>
 

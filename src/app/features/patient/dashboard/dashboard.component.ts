@@ -46,8 +46,10 @@ export class DashboardComponent implements OnInit {
       this.bookingService.getPatientAppointments(user.uid)
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe(appointments => {
-        // Show only confirmed appointments in the dashboard summary
-        this.upcomingAppointments = appointments.filter(apt => apt.status === 'confirmed');
+        // Show both pending (awaiting doctor confirmation) and confirmed upcoming sessions
+        this.upcomingAppointments = appointments
+          .filter(apt => apt.status === 'pending' || apt.status === 'confirmed')
+          .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
         this.isLoading = false;
       });
     }
