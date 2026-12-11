@@ -489,4 +489,26 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     onTestImgError(event: any, name: string) {
         event.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=0d9488&color=fff`;
     }
+
+    getDisplayTestimonials(realFeedbacks: any[] | null): any[] {
+        const real = (realFeedbacks || []).slice(0, 3).map(fb => ({
+            rating: fb.feedback?.rating || 5,
+            text: fb.feedback?.comment || 'Exceptional service and care.',
+            name: fb.patientName || 'Verified Patient',
+            subtitle: fb.doctorName ? `Patient of Dr. ${fb.doctorName}` : `Treated for ${fb.type || 'Care'}`,
+            avatar: fb.patientImage || 'https://randomuser.me/api/portraits/women/32.jpg',
+            date: fb.feedback?.createdAt?.toDate ? fb.feedback.createdAt.toDate() : null
+        }));
+        if (real.length >= 3) return real;
+        const needed = 3 - real.length;
+        const fallback = this.testimonials.slice(0, needed).map(t => ({
+            rating: t.rating,
+            text: t.text,
+            name: t.name,
+            subtitle: t.role,
+            avatar: t.avatar,
+            date: null
+        }));
+        return [...real, ...fallback];
+    }
 }

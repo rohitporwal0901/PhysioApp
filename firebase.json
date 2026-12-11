@@ -16,7 +16,7 @@
         }
     ],
     "hosting": {
-        "site": "health-hub",
+        "site": "hospitalathome",
         "public": "dist/physio-app/browser",
         "ignore": [
             "firebase.json",
