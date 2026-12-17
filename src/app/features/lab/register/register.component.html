@@ -9,7 +9,8 @@
         <!-- ── TOP BAR ── -->
         <div class="top-bar">
             <a routerLink="/" class="logo-link group">
-                <img src="assets/hospital-athome-logo.jpg" alt="HospitalAthome" class="w-9 h-9 mr-2 rounded-xl object-cover shadow-sm group-hover:scale-105 transition-transform duration-300" />
+                <img src="assets/hospital-athome-logo.jpg" alt="HospitalAthome"
+                    class="w-9 h-9 mr-2 rounded-xl object-cover shadow-sm group-hover:scale-105 transition-transform duration-300" />
                 <span class="logo-text">Hospital<span class="accent">Athome</span></span>
             </a>
             <span class="top-bar-title">Lab Registration</span>
@@ -198,215 +199,207 @@
                     </div>
                 </div>
 
-                    <!-- ═══ STEP 3: CONTACT DETAILS ═══ -->
-                    <div *ngIf="currentStep === 3" class="form-card fade-in">
-                        <div class="card-header">
-                            <div class="card-icon teal">
-                                <i-lucide name="map-pin" class="w-5 h-5 text-white"></i-lucide>
-                            </div>
-                            <div>
-                                <h2 class="card-title">Contact & Location</h2>
-                                <p class="card-subtitle">Step 3 of {{ totalSteps }} — How to find you</p>
-                            </div>
+                <!-- ═══ STEP 3: CONTACT DETAILS ═══ -->
+                <div *ngIf="currentStep === 3" class="form-card fade-in">
+                    <div class="card-header">
+                        <div class="card-icon teal">
+                            <i-lucide name="map-pin" class="w-5 h-5 text-white"></i-lucide>
                         </div>
-
-                        <div class="form-grid">
-                            <div class="field">
-                                <label class="label">Phone Number <span class="req">*</span></label>
-                                <input type="tel" [(ngModel)]="phone" placeholder="+91 98765 43210" class="input"
-                                    [class.border-red-500]="submitAttempted && (!phone || !isPhoneValid)" />
-                                <p *ngIf="submitAttempted && !phone" class="text-xs text-red-500 mt-1">Phone Number is
-                                    required.</p>
-                                <p *ngIf="submitAttempted && phone && !isPhoneValid" class="text-xs text-red-500 mt-1">
-                                    Invalid phone format.</p>
-                            </div>
-                            <div class="field full">
-                                <label class="label">Email Address <span class="req">*</span></label>
-                                <input type="email" [(ngModel)]="email" placeholder="lab@example.com" class="input"
-                                    [class.border-red-500]="submitAttempted && (!email || !isEmailValid)" />
-                                <p *ngIf="submitAttempted && !email" class="text-xs text-red-500 mt-1">Email is
-                                    required.
-                                </p>
-                                <p *ngIf="submitAttempted && email && !isEmailValid" class="text-xs text-red-500 mt-1">
-                                    Invalid email format.</p>
-                            </div>
-                            <div class="field full">
-                                <label class="label">Address <span class="req">*</span></label>
-                                <textarea [(ngModel)]="address" placeholder="Full address..." class="input textarea"
-                                    rows="2" [class.border-red-500]="submitAttempted && !address"></textarea>
-                                <p *ngIf="submitAttempted && !address" class="text-xs text-red-500 mt-1">Address is
-                                    required.</p>
-                            </div>
-                            <div class="field">
-                                <label class="label">City <span class="req">*</span></label>
-                                <input type="text" [(ngModel)]="city" placeholder="Mumbai" class="input"
-                                    [class.border-red-500]="submitAttempted && !city" />
-                                <p *ngIf="submitAttempted && !city" class="text-xs text-red-500 mt-1">City is required.
-                                </p>
-                            </div>
-                            <div class="field full">
-                                <label class="label">State</label>
-                                <select [(ngModel)]="state" class="input select">
-                                    <option value="">Select state</option>
-                                    <option *ngFor="let s of states" [value]="s">{{ s }}</option>
-                                </select>
-                            </div>
+                        <div>
+                            <h2 class="card-title">Contact & Location</h2>
+                            <p class="card-subtitle">Step 3 of {{ totalSteps }} — How to find you</p>
                         </div>
                     </div>
 
-                        <!-- ═══ STEP 4: DOCUMENTS ═══ -->
-                        <div *ngIf="currentStep === 4" class="form-card fade-in">
-                            <div class="card-header">
-                                <div class="card-icon purple">
-                                    <i-lucide name="file-text" class="w-5 h-5 text-white"></i-lucide>
-                                </div>
-                                <div>
-                                    <h2 class="card-title">Credentials & Documents</h2>
-                                    <p class="card-subtitle">Step 4 of {{ totalSteps }} — Verify your lab</p>
-                                </div>
-                            </div>
-
-                            <div class="form-grid">
-                                <div class="field">
-                                    <label class="label">License / Registration Number <span
-                                            class="req">*</span></label>
-                                    <input type="text" [(ngModel)]="licenseNumber" placeholder="Reg. No." class="input"
-                                        [class.border-red-500]="submitAttempted && !licenseNumber" />
-                                    <p *ngIf="submitAttempted && !licenseNumber" class="text-xs text-red-500 mt-1">
-                                        Registration
-                                        number is required.</p>
-                                </div>
-                                <div class="field full">
-                                    <label class="label">Upload List of Tests & Prices (PDF) <span
-                                            class="req">*</span></label>
-                                    <div class="upload-box small" (click)="pdfInput.click()"
-                                        [class.opacity-50]="isUploadingDoc">
-                                        <input #pdfInput type="file" accept="application/pdf" hidden
-                                            (change)="onPdfSelected($event)" />
-                                        <i-lucide *ngIf="!isUploadingDoc" name="upload-cloud"
-                                            class="w-5 h-5 text-slate-400"></i-lucide>
-                                        <i-lucide *ngIf="isUploadingDoc" name="loader"
-                                            class="w-5 h-5 text-slate-400 animate-spin"></i-lucide>
-                                        <p class="upload-text-sm">{{ testsPdfName || 'Upload PDF Document' }}</p>
-                                    </div>
-                                    <p class="text-xs text-slate-400 mt-2">Only .pdf format, max 5MB. Must include all
-                                        tests and
-                                        pricing.</p>
-                                </div>
-                            </div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label class="label">Phone Number <span class="req">*</span></label>
+                            <input type="tel" [(ngModel)]="phone" placeholder="+91 98765 43210" class="input"
+                                [class.border-red-500]="submitAttempted && (!phone || !isPhoneValid)" />
+                            <p *ngIf="submitAttempted && !phone" class="text-xs text-red-500 mt-1">Phone Number is
+                                required.</p>
+                            <p *ngIf="submitAttempted && phone && !isPhoneValid" class="text-xs text-red-500 mt-1">
+                                Invalid phone format.</p>
                         </div>
-                            <!-- ═══ STEP 5: ACCOUNT ═══ -->
-                            <div *ngIf="currentStep === 5" class="form-card fade-in">
-                                <div class="card-header">
-                                    <div class="card-icon green">
-                                        <i-lucide name="lock" class="w-5 h-5 text-white"></i-lucide>
-                                    </div>
-                                    <div>
-                                        <h2 class="card-title">Setup Account</h2>
-                                        <p class="card-subtitle">Step 5 of {{ totalSteps }} — Secure your profile</p>
-                                    </div>
-                                </div>
-
-                                <div class="form-grid">
-                                    <div class="field">
-                                        <label class="label">Password <span class="req">*</span></label>
-                                        <div class="pw-wrap">
-                                            <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password"
-                                                placeholder="Min. 6 characters" class="input"
-                                                [class.border-red-500]="submitAttempted && (!password || password.length < 6)" />
-                                            <button type="button" (click)="togglePassword()" class="pw-toggle">
-                                                <i-lucide [name]="showPassword ? 'eye-off' : 'eye'"
-                                                    class="w-4 h-4"></i-lucide>
-                                            </button>
-                                        </div>
-                                        <p *ngIf="submitAttempted && !password" class="text-xs text-red-500 mt-1">
-                                            Password is
-                                            required.</p>
-                                        <p *ngIf="submitAttempted && password && password.length < 6"
-                                            class="text-xs text-red-500 mt-1">Password must be at least 6 characters.
-                                        </p>
-                                    </div>
-                                    <div class="field">
-                                        <label class="label">Confirm Password <span class="req">*</span></label>
-                                        <div class="pw-wrap">
-                                            <input [type]="showPassword ? 'text' : 'password'"
-                                                [(ngModel)]="confirmPassword" placeholder="Re-enter password"
-                                                class="input"
-                                                [class.border-red-500]="(confirmPassword && !passwordsMatch) || (submitAttempted && !confirmPassword)" />
-                                        </div>
-                                        <p *ngIf="submitAttempted && !confirmPassword"
-                                            class="text-xs text-red-500 mt-1">Confirm
-                                            Password is required.</p>
-                                        <p *ngIf="confirmPassword && !passwordsMatch" class="text-xs text-red-500 mt-1">
-                                            Passwords do not match
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <!-- Terms -->
-                                <label class="terms-check flex items-start gap-3 mt-6 cursor-pointer group">
-                                    <div class="relative flex items-center h-5">
-                                        <input type="checkbox" [(ngModel)]="agreeTerms"
-                                            class="w-4 h-4 rounded border-slate-300 text-primary-600 focus:ring-primary-500 transition-all cursor-pointer" />
-                                    </div>
-                                    <span
-                                        class="text-sm leading-5 font-medium text-slate-600 dark:text-slate-400 transition-colors"
-                                        [class.text-red-500]="submitAttempted && !agreeTerms">
-                                        I agree to the <a (click)="openLegalModal('terms')"
-                                            class="text-primary-600 hover:underline cursor-pointer">Terms of Service</a>
-                                        and
-                                        <a (click)="openLegalModal('privacy')"
-                                            class="text-primary-600 hover:underline cursor-pointer">Privacy Policy</a>,
-                                        and confirm that
-                                        all information provided is
-                                        accurate.
-                                    </span>
-                                </label>
-                                <p *ngIf="submitAttempted && !agreeTerms" class="text-xs text-red-500 mt-2 ml-7">You
-                                    must agree to
-                                    the terms.</p>
-                            </div>
-
-
-
-                            <!-- ── BOTTOM ACTIONS ── -->
-                            <div *ngIf="errorMessage && currentStep === totalSteps"
-                                class="flex items-start gap-3 p-4 mb-4 rounded-2xl bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800/40">
-                                <i-lucide name="alert-circle"
-                                    class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i-lucide>
-                                <p class="text-sm text-red-600 dark:text-red-400 font-medium">{{ errorMessage }}</p>
-                            </div>
-                            <div class="form-actions">
-                                <button *ngIf="currentStep > 1" (click)="prevStep()" class="btn-outline">
-                                    <i-lucide name="arrow-left" class="w-4 h-4"></i-lucide>
-                                    Previous
-                                </button>
-                                <div class="spacer" *ngIf="currentStep === 1"></div>
-
-                                <button *ngIf="currentStep < totalSteps" (click)="nextStep()" class="btn-primary">
-                                    Continue
-                                    <i-lucide name="arrow-right" class="w-4 h-4"></i-lucide>
-                                </button>
-
-                                <button *ngIf="currentStep === totalSteps" (click)="register()" class="btn-submit"
-                                    [class.disabled]="isLoading" [disabled]="isLoading">
-                                    <svg *ngIf="isLoading" class="spinner" fill="none" viewBox="0 0 24 24">
-                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
-                                            stroke-width="4">
-                                        </circle>
-                                        <path class="opacity-75" fill="currentColor"
-                                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
-                                        </path>
-                                    </svg>
-                                    <i-lucide *ngIf="!isLoading" name="credit-card" class="w-4 h-4"></i-lucide>
-                                    {{ isLoading ? 'Processing Payment...' : 'Pay & Register' }}
-                                </button>
-                            </div>
-
-                            <p class="login-hint">
-                                Already registered?
-                                <a routerLink="/login" class="link">Sign in here</a>
+                        <div class="field full">
+                            <label class="label">Email Address <span class="req">*</span></label>
+                            <input type="email" [(ngModel)]="email" placeholder="lab@example.com" class="input"
+                                [class.border-red-500]="submitAttempted && (!email || !isEmailValid)" />
+                            <p *ngIf="submitAttempted && !email" class="text-xs text-red-500 mt-1">Email is
+                                required.
                             </p>
+                            <p *ngIf="submitAttempted && email && !isEmailValid" class="text-xs text-red-500 mt-1">
+                                Invalid email format.</p>
+                        </div>
+                        <div class="field full">
+                            <label class="label">Address <span class="req">*</span></label>
+                            <textarea [(ngModel)]="address" placeholder="Full address..." class="input textarea"
+                                rows="2" [class.border-red-500]="submitAttempted && !address"></textarea>
+                            <p *ngIf="submitAttempted && !address" class="text-xs text-red-500 mt-1">Address is
+                                required.</p>
+                        </div>
+                        <div class="field">
+                            <label class="label">City <span class="req">*</span></label>
+                            <input type="text" [(ngModel)]="city" placeholder="Mumbai" class="input"
+                                [class.border-red-500]="submitAttempted && !city" />
+                            <p *ngIf="submitAttempted && !city" class="text-xs text-red-500 mt-1">City is required.
+                            </p>
+                        </div>
+                        <div class="field full">
+                            <label class="label">State</label>
+                            <select [(ngModel)]="state" class="input select">
+                                <option value="">Select state</option>
+                                <option *ngFor="let s of states" [value]="s">{{ s }}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ STEP 4: DOCUMENTS ═══ -->
+                <div *ngIf="currentStep === 4" class="form-card fade-in">
+                    <div class="card-header">
+                        <div class="card-icon purple">
+                            <i-lucide name="file-text" class="w-5 h-5 text-white"></i-lucide>
+                        </div>
+                        <div>
+                            <h2 class="card-title">Credentials & Documents</h2>
+                            <p class="card-subtitle">Step 4 of {{ totalSteps }} — Verify your lab</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label class="label">License / Registration Number <span class="req">*</span></label>
+                            <input type="text" [(ngModel)]="licenseNumber" placeholder="Reg. No." class="input"
+                                [class.border-red-500]="submitAttempted && !licenseNumber" />
+                            <p *ngIf="submitAttempted && !licenseNumber" class="text-xs text-red-500 mt-1">
+                                Registration
+                                number is required.</p>
+                        </div>
+                        <div class="field full">
+                            <label class="label">Upload List of Tests & Prices (PDF) <span class="req">*</span></label>
+                            <div class="upload-box small" (click)="pdfInput.click()"
+                                [class.opacity-50]="isUploadingDoc">
+                                <input #pdfInput type="file" accept="application/pdf" hidden
+                                    (change)="onPdfSelected($event)" />
+                                <i-lucide *ngIf="!isUploadingDoc" name="upload-cloud"
+                                    class="w-5 h-5 text-slate-400"></i-lucide>
+                                <i-lucide *ngIf="isUploadingDoc" name="loader"
+                                    class="w-5 h-5 text-slate-400 animate-spin"></i-lucide>
+                                <p class="upload-text-sm">{{ testsPdfName || 'Upload PDF Document' }}</p>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2">Only .pdf format, max 5MB. Must include all
+                                tests and
+                                pricing.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- ═══ STEP 5: ACCOUNT ═══ -->
+                <div *ngIf="currentStep === 5" class="form-card fade-in">
+                    <div class="card-header">
+                        <div class="card-icon green">
+                            <i-lucide name="lock" class="w-5 h-5 text-white"></i-lucide>
+                        </div>
+                        <div>
+                            <h2 class="card-title">Setup Account</h2>
+                            <p class="card-subtitle">Step 5 of {{ totalSteps }} — Secure your profile</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label class="label">Password <span class="req">*</span></label>
+                            <div class="pw-wrap">
+                                <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password"
+                                    placeholder="Min. 6 characters" class="input"
+                                    [class.border-red-500]="submitAttempted && (!password || password.length < 6)" />
+                                <button type="button" (click)="togglePassword()" class="pw-toggle">
+                                    <i-lucide [name]="showPassword ? 'eye-off' : 'eye'" class="w-4 h-4"></i-lucide>
+                                </button>
+                            </div>
+                            <p *ngIf="submitAttempted && !password" class="text-xs text-red-500 mt-1">
+                                Password is
+                                required.</p>
+                            <p *ngIf="submitAttempted && password && password.length < 6"
+                                class="text-xs text-red-500 mt-1">Password must be at least 6 characters.
+                            </p>
+                        </div>
+                        <div class="field">
+                            <label class="label">Confirm Password <span class="req">*</span></label>
+                            <div class="pw-wrap">
+                                <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="confirmPassword"
+                                    placeholder="Re-enter password" class="input"
+                                    [class.border-red-500]="(confirmPassword && !passwordsMatch) || (submitAttempted && !confirmPassword)" />
+                            </div>
+                            <p *ngIf="submitAttempted && !confirmPassword" class="text-xs text-red-500 mt-1">Confirm
+                                Password is required.</p>
+                            <p *ngIf="confirmPassword && !passwordsMatch" class="text-xs text-red-500 mt-1">
+                                Passwords do not match
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Terms -->
+                    <label class="terms-check flex items-start gap-3 mt-6 cursor-pointer group">
+                        <div class="relative flex items-center h-5">
+                            <input type="checkbox" [(ngModel)]="agreeTerms"
+                                class="w-4 h-4 rounded border-slate-300 text-primary-600 focus:ring-primary-500 transition-all cursor-pointer" />
+                        </div>
+                        <span class="text-sm leading-5 font-medium text-slate-600 dark:text-slate-400 transition-colors"
+                            [class.text-red-500]="submitAttempted && !agreeTerms">
+                            I agree to the <a (click)="openLegalModal('terms')"
+                                class="text-primary-600 hover:underline cursor-pointer">Terms of Service</a>
+                            and
+                            <a (click)="openLegalModal('privacy')"
+                                class="text-primary-600 hover:underline cursor-pointer">Privacy Policy</a>,
+                            and confirm that
+                            all information provided is
+                            accurate.
+                        </span>
+                    </label>
+                    <p *ngIf="submitAttempted && !agreeTerms" class="text-xs text-red-500 mt-2 ml-7">You
+                        must agree to
+                        the terms.</p>
+                </div>
+
+
+
+                <!-- ── BOTTOM ACTIONS ── -->
+                <div *ngIf="errorMessage && currentStep === totalSteps"
+                    class="flex items-start gap-3 p-4 mb-4 rounded-2xl bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800/40">
+                    <i-lucide name="alert-circle" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i-lucide>
+                    <p class="text-sm text-red-600 dark:text-red-400 font-medium">{{ errorMessage }}</p>
+                </div>
+                <div class="form-actions">
+                    <button *ngIf="currentStep > 1" (click)="prevStep()" class="btn-outline">
+                        <i-lucide name="arrow-left" class="w-4 h-4"></i-lucide>
+                        Previous
+                    </button>
+                    <div class="spacer" *ngIf="currentStep === 1"></div>
+
+                    <button *ngIf="currentStep < totalSteps" (click)="nextStep()" class="btn-primary">
+                        Continue
+                        <i-lucide name="arrow-right" class="w-4 h-4"></i-lucide>
+                    </button>
+
+                    <button *ngIf="currentStep === totalSteps" (click)="register()" class="btn-submit"
+                        [class.disabled]="isLoading" [disabled]="isLoading">
+                        <svg *ngIf="isLoading" class="spinner" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        <i-lucide *ngIf="!isLoading" name="credit-card" class="w-4 h-4"></i-lucide>
+                        {{ isLoading ? 'Processing Payment...' : 'Pay & Register' }}
+                    </button>
+                </div>
+
+                <p class="login-hint">
+                    Already registered?
+                    <a routerLink="/login" class="link">Sign in here</a>
+                </p>
 
             </main>
         </div>

@@ -86,11 +86,10 @@ export class LabRegisterComponent {
             price: 4999,
             durationMonths: 6,
             features: [
-                'All Monthly Features',
-                'Priority Support',
-                'Bulk Result Upload',
-                'Detailed Analytics',
-                '15% Savings'
+                'Diagnostic Lab Directory Listing',
+                'Test Catalog & Home Collection Info',
+                'Lab Dashboard & Activity Overview',
+                'Transaction & Payment History'
             ],
             recommended: true
         },
@@ -100,11 +99,10 @@ export class LabRegisterComponent {
             price: 8999,
             durationMonths: 12,
             features: [
-                'All Half-Yearly Features',
-                'Dedicated Account Manager',
-                'API Access',
-                'Custom Branding',
-                '2 Months FREE'
+                'Diagnostic Lab Directory Listing',
+                'Test Catalog & Home Collection Info',
+                'Lab Dashboard & Activity Overview',
+                'Transaction & Payment History'
             ],
             recommended: false
         }

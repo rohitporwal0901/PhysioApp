@@ -110,11 +110,11 @@ export class DoctorRegisterComponent implements OnInit {
             price: 10499,
             durationMonths: 6,
             features: [
-                'All Monthly Features',
-                'Priority Support',
-                'Detailed Analytics',
-                'Customized Clinic Reports',
-                '15% Discount on Yearly'
+                'Public Doctor Profile & Listing',
+                'Daily Agenda & Appointment Management',
+                'Patient & Session History',
+                'Prescription Upload & Clinical Notes',
+                'Transaction & Earnings History'
             ],
             recommended: true
         },
@@ -124,11 +124,11 @@ export class DoctorRegisterComponent implements OnInit {
             price: 21999,
             durationMonths: 12,
             features: [
-                'All Half-Yearly Features',
-                'Dedicated Account Manager',
-                'Advanced Marketing Tools',
-                'Custom Branding',
-                '2 Months FREE'
+                'Public Doctor Profile & Listing',
+                'Daily Agenda & Appointment Management',
+                'Patient & Session History',
+                'Prescription Upload & Clinical Notes',
+                'Transaction & Earnings History'
             ],
             recommended: false
         }
