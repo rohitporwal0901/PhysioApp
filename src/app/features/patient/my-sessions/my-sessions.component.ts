@@ -53,16 +53,16 @@ export class MySessionsComponent implements OnInit {
       this.bookingService.getPatientAppointments(user.uid)
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe(appointments => {
-        this.upcomingSessions = appointments
-          .filter(apt => apt.status === 'pending' || apt.status === 'confirmed')
-          .sort((a, b) => this.compareDateTime(a, b));
+          this.upcomingSessions = appointments
+            .filter(apt => apt.status === 'pending' || apt.status === 'confirmed')
+            .sort((a, b) => this.compareDateTime(a, b));
 
-        this.pastSessions = appointments
-          .filter(apt => apt.status === 'completed' || apt.status === 'cancelled')
-          .sort((a, b) => this.compareDateTime(b, a));
+          this.pastSessions = appointments
+            .filter(apt => apt.status === 'completed' || apt.status === 'cancelled')
+            .sort((a, b) => this.compareDateTime(b, a));
 
-        this.isLoading = false;
-      });
+          this.isLoading = false;
+        });
     }
   }
 
@@ -86,6 +86,23 @@ export class MySessionsComponent implements OnInit {
   getDoctorImage(session: any, index: number): string {
     if (session.doctorImage && !session.doctorImage.includes('ui-avatars.com')) return session.doctorImage;
     return this.doctorImages[index % this.doctorImages.length];
+  }
+
+  onDoctorImgError(event: Event, index: number) {
+    const img = event.target as HTMLImageElement;
+    const fallback = this.doctorImages[index % this.doctorImages.length];
+    if (img && img.src !== fallback) {
+      img.src = fallback;
+    }
+  }
+
+  formatDoctorName(name?: string): string {
+    const clean = (name || 'Doctor').trim();
+    return /^dr\.?\s/i.test(clean) ? clean : `Dr. ${clean}`;
+  }
+
+  trackBySessionId(_index: number, session: BookedAppointment): string {
+    return session.id || `${session.date}-${session.time}-${session.doctorId}`;
   }
 
   // ═══════════════════════════════════════

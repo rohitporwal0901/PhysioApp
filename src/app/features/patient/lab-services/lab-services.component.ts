@@ -1,6 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { LucideAngularModule } from 'lucide-angular';
 import { Observable, map } from 'rxjs';
 import { MockApiService } from '../../../core/services/mock-api.service';
@@ -9,7 +10,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 @Component({
     selector: 'app-lab-services',
     standalone: true,
-    imports: [CommonModule, RouterModule, LucideAngularModule],
+    imports: [CommonModule, RouterModule, FormsModule, LucideAngularModule],
     templateUrl: './lab-services.component.html',
     styleUrl: './lab-services.component.scss'
 })
@@ -20,6 +21,10 @@ export class LabServicesComponent implements OnInit {
 
     isPdfModalOpen = false;
     selectedPdfUrl: SafeResourceUrl | null = null;
+    searchQuery = '';
+    selectedCity = 'All';
+    private cachedCitiesKey = '';
+    private cachedCities: string[] = ['All'];
 
     private labImages = [
         'https://images.unsplash.com/photo-1579152276503-0852bc239270?q=80&w=400&auto=format&fit=crop',
@@ -80,6 +85,44 @@ export class LabServicesComponent implements OnInit {
             this.selectedPdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(url);
         }
         this.isPdfModalOpen = true;
+    }
+
+    getCities(labs: any[]): string[] {
+        const key = labs.map(l => l.city || '').join('|');
+        if (key === this.cachedCitiesKey) return this.cachedCities;
+        this.cachedCitiesKey = key;
+        const set = new Set<string>();
+        for (const l of labs) {
+            const c = (l.city || '').trim();
+            if (c) set.add(c);
+        }
+        this.cachedCities = ['All', ...Array.from(set)];
+        return this.cachedCities;
+    }
+
+    filterLabs(labs: any[]): any[] {
+        const q = this.searchQuery.trim().toLowerCase();
+        return labs.filter(lab => {
+            const city = (lab.city || '').trim();
+            const cityOk = this.selectedCity === 'All' || city.toLowerCase() === this.selectedCity.toLowerCase();
+            if (!cityOk) return false;
+            if (!q) return true;
+            const name = (lab.name || '').toLowerCase();
+            return name.includes(q) || city.toLowerCase().includes(q);
+        });
+    }
+
+    resetFilters() {
+        this.searchQuery = '';
+        this.selectedCity = 'All';
+    }
+
+    trackByLabId(_index: number, lab: any): string {
+        return lab.id || lab.name;
+    }
+
+    trackByCity(_index: number, city: string): string {
+        return city;
     }
 
     closePdfModal() {

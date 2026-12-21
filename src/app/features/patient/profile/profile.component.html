@@ -1,250 +1,223 @@
-<div style="padding: 0;" class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
-  <!-- Profile Header Card -->
-  <div
-    class="relative overflow-hidden bg-gradient-to-br from-slate-900 to-indigo-900 rounded-[2rem] p-6 sm:p-10 shadow-2xl">
-    <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary-500/20 rounded-full blur-3xl"></div>
-    <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary-500/20 rounded-full blur-3xl"></div>
+<div class="max-w-4xl mx-auto pb-6 space-y-4 sm:space-y-5">
 
-    <div class="relative z-10 flex flex-col items-center md:flex-row md:items-end gap-6 sm:gap-8">
-      <!-- Avatar Section -->
-      <div class="relative group">
-        <div
-          class="relative w-32 h-32 sm:w-40 sm:h-40 rounded-3xl overflow-hidden border-4 border-white/10 shadow-2xl backdrop-blur-md">
-          <img
-            [src]="user?.image || 'https://ui-avatars.com/api/?name=' + (user?.fullName || 'User') + '&background=random&size=200'"
-            class="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500"
-            [ngClass]="{'opacity-50 blur-sm': isUploadingImage}" [alt]="user?.fullName">
+    <!-- ── Emerald APK Profile Hero Card ── -->
+    <section
+        class="relative overflow-hidden rounded-[26px] p-5 sm:p-7 bg-gradient-to-br from-emerald-600 via-primary-700 to-teal-700 dark:from-[#0b4d46] dark:via-[#0d3b3e] dark:to-[#0f2933] border border-white/15 shadow-xl shadow-emerald-900/25 text-white">
+        <div class="pointer-events-none absolute -top-14 -right-12 w-48 h-48 rounded-full bg-emerald-300/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-14 -left-10 w-40 h-40 rounded-full bg-sky-300/15 blur-3xl"></div>
 
-          <!-- Loading Overlay -->
-          <div *ngIf="isUploadingImage" class="absolute inset-0 flex items-center justify-center bg-black/20">
-            <i-lucide name="loader" class="w-8 h-8 text-white animate-spin"></i-lucide>
-          </div>
-        </div>
+        <div class="relative z-10 flex flex-col sm:flex-row items-center gap-5">
+            <!-- Circular Avatar + Camera Button -->
+            <div class="relative flex-shrink-0">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-white/25 backdrop-blur-sm shadow-2xl">
+                    <img [src]="user?.image || 'https://ui-avatars.com/api/?name=' + (user?.fullName || 'User') + '&background=10b981&color=fff&size=200'"
+                        class="w-full h-full rounded-full object-cover object-top"
+                        [ngClass]="{'opacity-50 blur-sm': isUploadingImage}"
+                        [alt]="user?.fullName || 'Patient'" />
+                    <div *ngIf="isUploadingImage" class="absolute inset-0 rounded-full flex items-center justify-center bg-black/30">
+                        <i-lucide name="loader-2" class="w-6 h-6 text-white animate-spin"></i-lucide>
+                    </div>
+                </div>
 
-        <!-- Hidden File Input -->
-        <input #photoInput type="file" (change)="onFileSelected($event)" accept="image/*" class="hidden">
+                <input #photoInput type="file" (change)="onFileSelected($event)" accept="image/*" class="hidden" />
 
-        <button (click)="photoInput.click()" [disabled]="isUploadingImage"
-          class="absolute -bottom-2 -right-2 w-10 h-10 bg-primary-500 hover:bg-primary-600 text-white rounded-xl shadow-lg flex items-center justify-center transition-all hover:scale-110 active:scale-95 disabled:opacity-50">
-          <i-lucide name="camera" class="w-5 h-5"></i-lucide>
-        </button>
-      </div>
-
-      <!-- Info Section -->
-      <div class="flex-1 text-center md:text-left">
-        <div
-          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/10 text-primary-300 text-xs font-black uppercase tracking-widest mb-4">
-          <i-lucide name="heart" class="w-3 h-3 transition-pulse"></i-lucide>
-          Patient Profile
-        </div>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-2 font-heading tracking-tight">
-          {{ user?.fullName }}
-        </h1>
-        <div
-          class="flex flex-wrap justify-center md:justify-start gap-4 text-slate-300 text-sm sm:text-base font-medium">
-          <span class="flex items-center gap-1.5">
-            <i-lucide name="mail" class="w-4 h-4 opacity-70"></i-lucide>
-            {{ user?.email }}
-          </span>
-          <span class="hidden sm:inline opacity-30">|</span>
-          <span class="flex items-center gap-1.5">
-            <i-lucide name="id-card" class="w-4 h-4 opacity-70"></i-lucide>
-            ID: {{ user?.uid?.substring(0, 8) }}
-          </span>
-        </div>
-      </div>
-
-      <!-- Actions -->
-      <div class="mt-4 md:mt-0">
-        <button (click)="toggleEditModal()"
-          class="flex items-center gap-2 px-6 py-3 bg-white hover:bg-slate-100 text-slate-900 rounded-2xl font-black uppercase text-xs tracking-widest transition-all shadow-xl hover:shadow-2xl active:scale-95">
-          <i-lucide name="edit-2" class="w-4 h-4"></i-lucide>
-          Edit Profile
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Profile Details Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-    <!-- Basic Info -->
-    <div
-      class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-100 dark:border-slate-700 shadow-sm col-span-1 lg:col-span-2">
-      <h3 class="text-lg font-black text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-        <span
-          class="w-8 h-8 rounded-lg bg-primary-50 dark:bg-primary-900/30 flex items-center justify-center text-primary-500">
-          <i-lucide name="user" class="w-5 h-5"></i-lucide>
-        </span>
-        Personal Information
-      </h3>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="p-4 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-100 dark:border-slate-800">
-          <p class="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-black mb-1 tracking-widest">Gender</p>
-          <p class="text-slate-800 dark:text-slate-200 font-bold">{{ user?.gender || 'Not specified' }}</p>
-        </div>
-        <div class="p-4 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-100 dark:border-slate-800">
-          <p class="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-black mb-1 tracking-widest">Date of
-            Birth</p>
-          <p class="text-slate-800 dark:text-slate-200 font-bold">{{ user?.dob || 'Not specified' }}</p>
-        </div>
-        <div
-          class="p-4 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-100 dark:border-slate-800 col-span-full">
-          <p class="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-black mb-1 tracking-widest">Address
-          </p>
-          <p class="text-slate-800 dark:text-slate-200 font-bold">{{ user?.address || 'Not specified' }}</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Contact Info -->
-    <div
-      class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-100 dark:border-slate-700 shadow-sm col-span-1 lg:col-span-1">
-      <h3 class="text-lg font-black text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-        <span
-          class="w-8 h-8 rounded-lg bg-secondary-50 dark:bg-secondary-900/30 flex items-center justify-center text-secondary-500">
-          <i-lucide name="phone" class="w-5 h-5"></i-lucide>
-        </span>
-        Contact
-      </h3>
-      <div class="space-y-4">
-        <div class="p-4 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-100 dark:border-slate-800">
-          <p class="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-black mb-1 tracking-widest">Phone
-            Number</p>
-          <p class="text-slate-800 dark:text-slate-200 font-bold">{{ user?.phone || 'Not specified' }}</p>
-        </div>
-        <div class="p-4 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-100 dark:border-slate-800">
-          <p
-            class="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-black mb-1 tracking-widest text-red-500">
-            Emergency Contact</p>
-          <p class="text-slate-800 dark:text-slate-200 font-bold">{{ user?.emergencyContact || 'Not specified' }}</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Health Status -->
-    <div
-      class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-100 dark:border-slate-700 shadow-sm col-span-1 lg:col-span-1">
-      <h3 class="text-lg font-black text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-        <span
-          class="w-8 h-8 rounded-lg bg-accent-50 dark:bg-accent-900/30 flex items-center justify-center text-accent-500">
-          <i-lucide name="activity" class="w-5 h-5"></i-lucide>
-        </span>
-        Health Status
-      </h3>
-      <div class="space-y-4">
-        <div class="p-4 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-100 dark:border-slate-800">
-          <p class="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-black mb-1 tracking-widest">Condition
-          </p>
-          <p class="text-slate-800 dark:text-slate-200 font-bold">{{ user?.condition || 'No specific condition' }}</p>
-        </div>
-        <div class="p-4 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-100 dark:border-slate-800">
-          <p class="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-black mb-1 tracking-widest">Member
-            Since</p>
-          <p class="text-slate-800 dark:text-slate-200 font-bold">{{ (memberSinceDate | date:'MMM yyyy') || '—' }}</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Assigned Doctors -->
-    <!-- <div *ngIf="user?.assignedDoctors?.length" class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-100 dark:border-slate-700 shadow-sm col-span-1 lg:col-span-full">
-      <h3 class="text-lg font-black text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-        <span class="w-8 h-8 rounded-lg bg-green-50 dark:bg-green-900/30 flex items-center justify-center text-green-500">
-          <i-lucide name="user-check" class="w-5 h-5"></i-lucide>
-        </span>
-        Assigned Doctors
-      </h3>
-      <div class="flex flex-wrap gap-4">
-        <div *ngFor="let docId of user.assignedDoctors" class="px-4 py-2 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-800 text-sm font-bold text-slate-600 dark:text-slate-400">
-           Dr. ID: {{ docId.substring(0, 10) }}...
-        </div>
-      </div>
-    </div> -->
-  </div>
-
-  <!-- Edit Modal -->
-  <div *ngIf="isEditModalOpen" class="fixed inset-0 z-[100] flex items-center justify-center p-4">
-    <!-- Backdrop -->
-    <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-md" (click)="toggleEditModal()"></div>
-
-    <!-- Modal Content -->
-    <div
-      class="relative bg-white dark:bg-slate-900 w-full max-w-2xl max-h-[95vh] sm:max-h-[90vh] rounded-2xl sm:rounded-[2.5rem] shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 flex flex-col">
-      <!-- Header -->
-      <div
-        class="px-5 py-4 sm:px-8 sm:py-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/50 sticky top-0 z-10 backdrop-blur-md">
-        <h3 class="text-lg sm:text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Edit Profile
-        </h3>
-        <button (click)="toggleEditModal()"
-          class="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-900/20 text-slate-400 hover:text-red-500 transition-all duration-300">
-          <i-lucide name="x" class="w-5 h-5 sm:w-6 sm:h-6"></i-lucide>
-        </button>
-      </div>
-
-      <!-- Modal Body (Scrollable) -->
-      <div class="overflow-y-auto p-5 sm:p-8 custom-scrollbar">
-        <form [formGroup]="profileForm" (ngSubmit)="onUpdateProfile()" class="space-y-6 sm:space-y-8">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-            <div class="space-y-2">
-              <label class="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Full
-                Name</label>
-              <input formControlName="fullName" type="text"
-                class="w-full px-4 py-3 sm:py-4 rounded-xl bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-800 focus:border-primary-500 focus:bg-white dark:focus:bg-slate-910 outline-none transition-all text-slate-800 dark:text-white font-bold text-xs sm:text-sm">
+                <button type="button" (click)="photoInput.click()" [disabled]="isUploadingImage"
+                    aria-label="Change profile photo"
+                    class="absolute bottom-0 right-0 w-9 h-9 rounded-full bg-white text-emerald-700 hover:bg-emerald-50 border-2 border-emerald-600 shadow-lg flex items-center justify-center active:scale-95 transition-all disabled:opacity-50">
+                    <i-lucide name="camera" class="w-4 h-4"></i-lucide>
+                </button>
             </div>
-            <div class="space-y-2">
-              <label
-                class="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Phone</label>
-              <input formControlName="phone" type="tel"
-                class="w-full px-4 py-3 sm:py-4 rounded-xl bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-800 focus:border-primary-500 focus:bg-white dark:focus:bg-slate-910 outline-none transition-all text-slate-800 dark:text-white font-bold text-xs sm:text-sm">
-            </div>
-            <div class="space-y-2">
-              <label class="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Emergency
-                Contact</label>
-              <input formControlName="emergencyContact" type="tel"
-                class="w-full px-4 py-3 sm:py-4 rounded-xl bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-800 focus:border-primary-500 focus:bg-white dark:focus:bg-slate-910 outline-none transition-all text-slate-800 dark:text-white font-bold text-xs sm:text-sm">
-            </div>
-            <div class="space-y-2">
-              <label
-                class="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Gender</label>
-              <div class="relative">
-                <select formControlName="gender"
-                  class="w-full px-4 py-3 sm:py-4 pr-10 rounded-xl bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-800 focus:border-primary-500 focus:bg-white dark:focus:bg-slate-910 outline-none transition-all text-slate-800 dark:text-white font-bold text-xs sm:text-sm appearance-none cursor-pointer">
-                  <option value="Male">Male</option>
-                  <option value="Female">Female</option>
-                  <option value="Other">Other</option>
-                </select>
-                <i-lucide name="chevron-down"
-                  class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none"></i-lucide>
-              </div>
-            </div>
-            <div class="space-y-2 sm:col-span-2">
-              <label
-                class="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Address</label>
-              <textarea formControlName="address" rows="3"
-                class="w-full px-4 py-3 sm:py-4 rounded-xl bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-800 focus:border-primary-500 focus:bg-white dark:focus:bg-slate-910 outline-none transition-all text-slate-800 dark:text-white font-bold text-xs sm:text-sm resize-none"
-                placeholder="Your full address..."></textarea>
-            </div>
-          </div>
 
-          <!-- Footer Actions -->
-          <div
-            class="flex gap-3 pt-6 border-t border-slate-100 dark:border-slate-800 sticky bottom-0 bg-white dark:bg-slate-900 pb-2 z-10 transition-all">
+            <!-- Info -->
+            <div class="flex-1 text-center sm:text-left min-w-0">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/15 text-[10px] font-extrabold uppercase tracking-widest text-emerald-50">
+                    <i-lucide name="shield-check" class="w-3 h-3 text-emerald-200"></i-lucide>
+                    Patient Account
+                </span>
+
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight mt-2 truncate">
+                    {{ user?.fullName || 'Patient' }}
+                </h1>
+
+                <p class="text-xs sm:text-sm text-emerald-50/85 font-medium mt-1 truncate">
+                    {{ user?.email }}
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-3">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/20 border border-white/10 text-[10.5px] font-bold text-emerald-100">
+                        <i-lucide name="id-card" class="w-3 h-3 text-emerald-300"></i-lucide>
+                        ID: {{ user?.uid?.substring(0, 8) || '—' }}
+                    </span>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/20 border border-white/10 text-[10.5px] font-bold text-emerald-100">
+                        <i-lucide name="calendar" class="w-3 h-3 text-emerald-300"></i-lucide>
+                        Joined {{ (memberSinceDate | date:'MMM yyyy') || '—' }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Edit Button -->
             <button type="button" (click)="toggleEditModal()"
-              class="flex-1 py-3 sm:py-4 px-4 rounded-xl sm:rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-black uppercase text-[10px] tracking-widest hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
-              Cancel
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white text-primary-700 hover:bg-emerald-50 font-extrabold text-xs sm:text-sm shadow-lg shadow-black/15 active:scale-95 transition-all flex-shrink-0">
+                <i-lucide name="edit-2" class="w-4 h-4"></i-lucide>
+                <span>Edit Profile</span>
             </button>
-            <button type="submit" [disabled]="profileForm.invalid || isUpdating"
-              class="flex-[2] py-3 sm:py-4 px-4 rounded-xl sm:rounded-2xl bg-primary-500 hover:bg-primary-600 text-white font-black uppercase text-[10px] tracking-widest shadow-xl shadow-primary-500/25 active:scale-95 transition-all disabled:opacity-50 group">
-              <span *ngIf="!isUpdating" class="flex items-center justify-center gap-2">
-                <i-lucide name="save" class="w-4 h-4 group-hover:scale-110 transition-transform"></i-lucide>
-                Save Profile
-              </span>
-              <div *ngIf="isUpdating"
-                class="w-4 h-4 sm:w-5 sm:h-5 border-2 border-white/20 border-t-white rounded-full animate-spin mx-auto">
-              </div>
-            </button>
-          </div>
-        </form>
-      </div>
+        </div>
+    </section>
+
+    <!-- ── Grouped Native APK Info Cards ── -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <!-- Personal Information -->
+        <section class="rounded-[24px] p-4 sm:p-5 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm">
+            <div class="flex items-center gap-2.5 mb-3.5">
+                <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+                    <i-lucide name="user" class="w-4 h-4"></i-lucide>
+                </div>
+                <h2 class="text-[15px] font-extrabold text-slate-900 dark:text-white tracking-tight">Personal Information</h2>
+            </div>
+
+            <div class="divide-y divide-slate-100 dark:divide-slate-700/60">
+                <div class="py-3 flex items-center justify-between gap-3">
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Gender</span>
+                    <span class="text-sm font-bold text-slate-900 dark:text-white">{{ user?.gender || 'Not specified' }}</span>
+                </div>
+                <div class="py-3 flex items-center justify-between gap-3">
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Date of Birth</span>
+                    <span class="text-sm font-bold text-slate-900 dark:text-white">{{ user?.dob || 'Not specified' }}</span>
+                </div>
+                <div class="py-3 flex items-start justify-between gap-4">
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 flex-shrink-0">Address</span>
+                    <span class="text-sm font-bold text-slate-900 dark:text-white text-right break-words">{{ user?.address || 'Not specified' }}</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Health Info -->
+        <div class="space-y-4">
+            <section class="rounded-[24px] p-4 sm:p-5 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-3.5">
+                    <div class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center">
+                        <i-lucide name="phone" class="w-4 h-4"></i-lucide>
+                    </div>
+                    <h2 class="text-[15px] font-extrabold text-slate-900 dark:text-white tracking-tight">Contact Details</h2>
+                </div>
+
+                <div class="divide-y divide-slate-100 dark:divide-slate-700/60">
+                    <div class="py-3 flex items-center justify-between gap-3">
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Phone Number</span>
+                        <span class="text-sm font-bold text-slate-900 dark:text-white">{{ user?.phone || 'Not specified' }}</span>
+                    </div>
+                    <div class="py-3 flex items-center justify-between gap-3">
+                        <span class="text-xs font-semibold text-rose-500">Emergency Contact</span>
+                        <span class="text-sm font-bold text-slate-900 dark:text-white">{{ user?.emergencyContact || 'Not specified' }}</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="rounded-[24px] p-4 sm:p-5 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-3.5">
+                    <div class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+                        <i-lucide name="activity" class="w-4 h-4"></i-lucide>
+                    </div>
+                    <h2 class="text-[15px] font-extrabold text-slate-900 dark:text-white tracking-tight">Health Status</h2>
+                </div>
+
+                <div class="py-2 flex items-center justify-between gap-3">
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Condition</span>
+                    <span class="text-sm font-bold text-slate-900 dark:text-white text-right">{{ user?.condition || 'No specific condition' }}</span>
+                </div>
+            </section>
+        </div>
     </div>
-  </div>
+
+    <!-- ── Account Action (Logout for APK/Mobile) ── -->
+    <button type="button" (click)="onLogout()"
+        class="w-full rounded-[20px] p-4 bg-white dark:bg-[#1a2232] border border-rose-200/70 dark:border-rose-500/25 hover:bg-rose-50 dark:hover:bg-rose-500/10 flex items-center justify-between gap-3 text-rose-600 dark:text-rose-400 shadow-sm active:scale-[0.985] transition-all">
+        <span class="inline-flex items-center gap-3 font-extrabold text-sm">
+            <span class="w-9 h-9 rounded-xl bg-rose-500/15 flex items-center justify-center">
+                <i-lucide name="log-out" class="w-4 h-4"></i-lucide>
+            </span>
+            Log Out
+        </span>
+        <i-lucide name="chevron-right" class="w-4 h-4 opacity-70"></i-lucide>
+    </button>
+
+    <!-- ── Edit Profile Modal ── -->
+    <div *ngIf="isEditModalOpen" class="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5">
+        <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-md" (click)="toggleEditModal()"></div>
+
+        <div class="relative bg-white dark:bg-[#141c28] w-full max-w-lg max-h-[90vh] rounded-[28px] shadow-2xl border border-slate-200 dark:border-slate-700/60 overflow-hidden flex flex-col animate-in">
+            <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">Edit Profile</h3>
+                <button type="button" (click)="toggleEditModal()"
+                    class="w-9 h-9 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors">
+                    <i-lucide name="x" class="w-5 h-5"></i-lucide>
+                </button>
+            </div>
+
+            <div class="overflow-y-auto p-5">
+                <form [formGroup]="profileForm" (ngSubmit)="onUpdateProfile()" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div class="space-y-1.5">
+                            <label class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Full Name</label>
+                            <input formControlName="fullName" type="text"
+                                class="w-full px-3.5 py-3 rounded-xl bg-slate-100/80 dark:bg-[#1e2736] border border-slate-200/80 dark:border-slate-700/70 focus:border-emerald-500 outline-none text-slate-900 dark:text-white font-semibold text-sm" />
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Phone</label>
+                            <input formControlName="phone" type="tel"
+                                class="w-full px-3.5 py-3 rounded-xl bg-slate-100/80 dark:bg-[#1e2736] border border-slate-200/80 dark:border-slate-700/70 focus:border-emerald-500 outline-none text-slate-900 dark:text-white font-semibold text-sm" />
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Emergency Contact</label>
+                            <input formControlName="emergencyContact" type="tel"
+                                class="w-full px-3.5 py-3 rounded-xl bg-slate-100/80 dark:bg-[#1e2736] border border-slate-200/80 dark:border-slate-700/70 focus:border-emerald-500 outline-none text-slate-900 dark:text-white font-semibold text-sm" />
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Gender</label>
+                            <select formControlName="gender"
+                                class="w-full px-3.5 py-3 rounded-xl bg-slate-100/80 dark:bg-[#1e2736] border border-slate-200/80 dark:border-slate-700/70 focus:border-emerald-500 outline-none text-slate-900 dark:text-white font-semibold text-sm appearance-none cursor-pointer">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1.5 sm:col-span-2">
+                            <label class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Address</label>
+                            <textarea formControlName="address" rows="3" placeholder="Your full address..."
+                                class="w-full px-3.5 py-3 rounded-xl bg-slate-100/80 dark:bg-[#1e2736] border border-slate-200/80 dark:border-slate-700/70 focus:border-emerald-500 outline-none text-slate-900 dark:text-white font-semibold text-sm resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+                        <button type="button" (click)="toggleEditModal()"
+                            class="flex-1 py-3 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs active:scale-95 transition-all">
+                            Cancel
+                        </button>
+                        <button type="submit" [disabled]="profileForm.invalid || isUpdating"
+                            class="flex-[2] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs shadow-lg shadow-emerald-500/25 active:scale-95 transition-all disabled:opacity-50 flex items-center justify-center gap-2">
+                            <i-lucide *ngIf="!isUpdating" name="save" class="w-4 h-4"></i-lucide>
+                            <i-lucide *ngIf="isUpdating" name="loader-2" class="w-4 h-4 animate-spin"></i-lucide>
+                            <span>{{ isUpdating ? 'Saving...' : 'Save Changes' }}</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation -->
+    <app-confirm-dialog
+        [isOpen]="showLogoutConfirm"
+        title="Come back soon!"
+        message="Are you sure you want to log out of your HospitalAthome account?"
+        icon="log-out"
+        confirmText="Yes, Logout"
+        cancelText="Stay logged in"
+        iconBgClass="bg-red-50 dark:bg-red-900/20"
+        iconColorClass="text-red-500"
+        confirmBtnClass="bg-gradient-to-r from-red-500 to-red-600 shadow-red-500/25"
+        (confirmed)="confirmLogout()"
+        (cancelled)="showLogoutConfirm = false">
+    </app-confirm-dialog>
 </div>

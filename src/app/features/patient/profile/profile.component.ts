@@ -5,11 +5,12 @@ import { LucideAngularModule } from 'lucide-angular';
 import { AuthService, AppUser } from '../../../core/services/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { ImageUploadService } from '../../../core/services/image-upload.service';
+import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, LucideAngularModule, FormsModule, ReactiveFormsModule, ConfirmDialogComponent],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss'
 })
@@ -24,6 +25,7 @@ export class ProfileComponent implements OnInit {
   profileForm!: FormGroup;
   isUpdating = false;
   isUploadingImage = false;
+  showLogoutConfirm = false;
 
   get memberSinceDate(): Date | null {
     const val = this.user?.createdAt;
@@ -108,5 +110,14 @@ export class ProfileComponent implements OnInit {
     } finally {
       this.isUploadingImage = false;
     }
+  }
+
+  onLogout() {
+    this.showLogoutConfirm = true;
+  }
+
+  async confirmLogout() {
+    await this.authService.logout();
+    this.showLogoutConfirm = false;
   }
 }
