@@ -1,12 +1,12 @@
 import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MockApiService } from '../../../core/services/mock-api.service';
 import { BookingService, getLocalDateString } from '../../../core/services/booking.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { PaymentService } from '../../../core/services/payment.service';
-import { Observable, map } from 'rxjs';
+import { Observable, map, take } from 'rxjs';
 import { LucideAngularModule } from 'lucide-angular';
 import { ToastService } from '../../../core/services/toast.service';
 
@@ -23,6 +23,7 @@ export class BookAppointmentComponent implements OnInit {
   private authService = inject(AuthService);
   private paymentService = inject(PaymentService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private toast = inject(ToastService);
 
   doctors$: Observable<any[]> | null = null;
@@ -230,6 +231,17 @@ export class BookAppointmentComponent implements OnInit {
     );
     this.rebuildCalendarDays();
     this.rebuildMonthGrid();
+
+    // Auto-open doctor profile + month calendar when navigated from Dashboard Specialist card
+    const targetDoctorId = this.route.snapshot.queryParams['doctorId'];
+    if (targetDoctorId) {
+      this.doctors$.pipe(take(1)).subscribe(docs => {
+        const match = docs.find(d => d.id === targetDoctorId || d.uid === targetDoctorId);
+        if (match && match.available !== false) {
+          this.selectDoctor(match);
+        }
+      });
+    }
   }
 
   private rebuildMonthGrid() {

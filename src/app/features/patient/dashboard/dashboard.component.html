@@ -282,7 +282,8 @@
             <div *ngIf="filterDoctors(doctors).length > 0"
                 class="flex gap-3 overflow-x-auto no-scrollbar pb-1 lg:flex-col lg:overflow-visible">
                 <article *ngFor="let doc of filterDoctors(doctors); let i = index; trackBy: trackByDocId"
-                    [routerLink]="doc.available ? ['/doctor-profile', doc.id] : null"
+                    [routerLink]="doc.available ? ['/patient/book-appointment'] : null"
+                    [queryParams]="doc.available ? { doctorId: doc.id || doc.uid } : null"
                     class="apk-card flex-shrink-0 w-[265px] lg:w-full rounded-[24px] p-3.5 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm transition-all"
                     [ngClass]="doc.available ? 'cursor-pointer hover:border-emerald-500/50' : 'opacity-80'">
 
