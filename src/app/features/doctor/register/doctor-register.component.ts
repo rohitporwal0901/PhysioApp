@@ -110,11 +110,11 @@ export class DoctorRegisterComponent implements OnInit {
             price: 10499,
             durationMonths: 6,
             features: [
-                'All Monthly Features',
-                'Priority Support',
-                'Detailed Analytics',
-                'Customized Clinic Reports',
-                '15% Discount on Yearly'
+                'Public Doctor Profile & Listing',
+                'Daily Agenda & Appointment Management',
+                'Patient & Session History',
+                'Prescription Upload & Clinical Notes',
+                'Transaction & Earnings History'
             ],
             recommended: true
         },
@@ -124,11 +124,11 @@ export class DoctorRegisterComponent implements OnInit {
             price: 21999,
             durationMonths: 12,
             features: [
-                'All Half-Yearly Features',
-                'Dedicated Account Manager',
-                'Advanced Marketing Tools',
-                'Custom Branding',
-                '2 Months FREE'
+                'Public Doctor Profile & Listing',
+                'Daily Agenda & Appointment Management',
+                'Patient & Session History',
+                'Prescription Upload & Clinical Notes',
+                'Transaction & Earnings History'
             ],
             recommended: false
         }
@@ -283,8 +283,13 @@ export class DoctorRegisterComponent implements OnInit {
             try {
                 paymentResponse = await this.paymentService.openRazorpay({
                     amount: this.selectedPlan.price,
-                    name: 'HealthHub',
+                    name: 'HospitalAthome',
                     description: `${this.selectedPlan.name} — Doctor Subscription`,
+                    bookingType: 'subscription',
+                    metadata: {
+                        planType: this.selectedPlan.type,
+                        userType: 'doctor'
+                    },
                     prefill: {
                         name: this.fullName,
                         email: this.email,
@@ -331,18 +336,20 @@ export class DoctorRegisterComponent implements OnInit {
                 if (currentUser) {
                     const expiryDate = this.paymentService.calculateExpiryDate(this.selectedPlan.type);
 
-                    // Save to transactions collection with real Razorpay IDs
-                    await this.paymentService.saveSubscriptionTransaction({
+                    // Verify payment signature & record subscription via Cloud Function
+                    await this.paymentService.verifyAndRecordPayment({
+                        razorpay_order_id: paymentResponse.razorpay_order_id,
+                        razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                        razorpay_signature: paymentResponse.razorpay_signature,
+                        bookingType: 'subscription',
                         userId: currentUser.uid,
                         userType: 'doctor',
                         userName: this.fullName,
                         planType: this.selectedPlan.type,
-                        amount: this.selectedPlan.price,
-                        paymentResponse: paymentResponse,
-                        expiryDate: expiryDate
+                        amount: this.selectedPlan.price
                     });
 
-                    // Update User Profile with subscription info
+                    // Sync local profile subscription state
                     await this.authService.updateProfile(currentUser.uid, {
                         subscription: {
                             plan: this.selectedPlan.type,

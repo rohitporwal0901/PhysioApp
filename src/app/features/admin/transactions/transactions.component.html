@@ -1,21 +1,20 @@
-<div class="space-y-6">
+<div class="space-y-4 sm:space-y-6">
 
   <!-- ══ FILTER BAR ══ -->
-  <div class="bg-surface dark:bg-slate-800 rounded-2xl shadow-glass border border-slate-100 dark:border-slate-700 p-4 sm:p-5 transition-colors">
+  <div
+    class="bg-surface dark:bg-slate-800 rounded-2xl shadow-glass border border-slate-100 dark:border-slate-700 p-3.5 sm:p-5 transition-colors">
 
     <!-- Row 1: Date Period Pills (Available to all roles) -->
-    <div class="flex flex-wrap items-center gap-2 mb-4">
+    <div class="flex items-center gap-1.5 sm:gap-2 mb-3 sm:mb-4 overflow-x-auto sm:flex-wrap pb-1 sm:pb-0">
       <button *ngFor="let p of [
         {key:'today', label:'Today'},
         {key:'yesterday', label:'Yesterday'},
         {key:'week', label:'This Week'},
         {key:'month', label:'This Month'},
         {key:'last_month', label:'Last Month'}
-      ]"
-        (click)="setPeriod($any(p.key))"
+      ]" (click)="setPeriod($any(p.key))"
         [class.period-pill-active]="transactionPeriod() === p.key && !showCustomDateRange()"
-        [class.period-pill-inactive]="transactionPeriod() !== p.key || showCustomDateRange()"
-        class="period-pill">
+        class="period-pill flex-shrink-0 whitespace-nowrap">
         {{ p.label }}
       </button>
 
@@ -23,7 +22,7 @@
       <button (click)="setPeriod('custom')"
         [class.period-pill-active]="transactionPeriod() === 'custom' || showCustomDateRange()"
         [class.period-pill-inactive]="transactionPeriod() !== 'custom' && !showCustomDateRange()"
-        class="period-pill flex items-center gap-1">
+        class="period-pill flex-shrink-0 whitespace-nowrap flex items-center gap-1">
         <i-lucide name="calendar-range" class="w-3.5 h-3.5"></i-lucide>
         Custom
         <i-lucide [name]="showCustomDateRange() ? 'chevron-up' : 'chevron-down'" class="w-3 h-3"></i-lucide>
@@ -35,7 +34,8 @@
       class="mb-4 p-4 bg-slate-50 dark:bg-slate-700/50 rounded-xl border border-slate-200 dark:border-slate-600 flex flex-wrap items-end gap-3 transition-all">
       <div class="flex flex-col gap-1">
         <label class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">From</label>
-        <input type="date" [ngModel]="customStartDate()" (ngModelChange)="customStartDate.set($event); onCustomDateChange()"
+        <input type="date" [ngModel]="customStartDate()"
+          (ngModelChange)="customStartDate.set($event); onCustomDateChange()"
           (click)="$any($event.target).showPicker?.()"
           class="px-3 py-2 text-sm border border-slate-200 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-white focus:ring-2 focus:ring-primary-500/30 outline-none transition-all">
       </div>
@@ -64,18 +64,17 @@
           {key:'all', label:'All'},
           {key:'appointment', label:'Appointments'},
           {key:'subscription', label:'Subscriptions'}
-        ]"
-          (click)="bookingTypeFilter.set($any(f.key)); loadTransactions()"
+        ]" (click)="bookingTypeFilter.set($any(f.key)); loadTransactions()"
           [class.entity-pill-active]="bookingTypeFilter() === f.key"
-          [class.entity-pill-inactive]="bookingTypeFilter() !== f.key"
-          class="entity-pill">
+          [class.entity-pill-inactive]="bookingTypeFilter() !== f.key" class="entity-pill">
           {{ f.label }}
         </button>
       </div>
 
       <!-- Doctor dropdown -->
       <div class="relative">
-        <i-lucide name="chevron-down" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i-lucide>
+        <i-lucide name="chevron-down"
+          class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i-lucide>
         <select [ngModel]="selectedDoctorId()" (ngModelChange)="selectedDoctorId.set($event); loadTransactions()"
           class="pl-3 pr-8 py-2 text-sm border border-slate-200 dark:border-slate-600 rounded-xl bg-white dark:bg-slate-800 text-slate-800 dark:text-white appearance-none focus:ring-2 focus:ring-primary-500/30 outline-none min-w-[180px] transition-all">
           <option value="">All Doctors</option>
@@ -102,61 +101,54 @@
   </div>
 
   <!-- ══ STAT CARDS ══ -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-    <app-stat-card
-      title="Total Revenue"
-      [value]="formatCurrency(totalRevenue())"
-      icon="indian-rupee"
-      bgClass="bg-gradient-to-br from-primary-400 to-primary-600 shadow-primary-500/30"
-      textClass="text-white"
+  <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-5">
+    <app-stat-card title="Total Revenue" [value]="formatCurrency(totalRevenue())" icon="indian-rupee"
+      bgClass="bg-gradient-to-br from-primary-400 to-primary-600 shadow-primary-500/30" textClass="text-white"
       iconClass="text-white bg-white/20 border border-white/30 backdrop-blur-md">
     </app-stat-card>
 
-    <app-stat-card
-      title="Appointments"
-      [value]="appointmentCount()"
-      icon="calendar-check"
-      bgClass="bg-gradient-to-br from-secondary-400 to-secondary-600 shadow-secondary-500/30"
-      textClass="text-white"
+    <app-stat-card title="Appointments" [value]="appointmentCount()" icon="calendar-check"
+      bgClass="bg-gradient-to-br from-secondary-400 to-secondary-600 shadow-secondary-500/30" textClass="text-white"
       iconClass="text-white bg-white/20 border border-white/30 backdrop-blur-md">
     </app-stat-card>
 
-    <app-stat-card
-      title="Subscriptions"
-      [value]="subscriptionCount()"
-      icon="badge-check"
-      bgClass="bg-gradient-to-br from-indigo-400 to-indigo-600 shadow-indigo-500/30"
-      textClass="text-white"
+    <app-stat-card title="Subscriptions" [value]="subscriptionCount()" icon="badge-check"
+      bgClass="bg-gradient-to-br from-indigo-400 to-indigo-600 shadow-indigo-500/30" textClass="text-white"
       iconClass="text-white bg-white/20 border border-white/30 backdrop-blur-md">
     </app-stat-card>
 
-    <app-stat-card
-      title="Total Transactions"
-      [value]="totalCount()"
-      icon="receipt"
-      bgClass="bg-gradient-to-br from-accent-400 to-accent-600 shadow-accent-500/30"
-      textClass="text-white"
+    <app-stat-card title="Total Transactions" [value]="totalCount()" icon="receipt"
+      bgClass="bg-gradient-to-br from-accent-400 to-accent-600 shadow-accent-500/30" textClass="text-white"
       iconClass="text-white bg-white/20 border border-white/30 backdrop-blur-md">
     </app-stat-card>
   </div>
 
   <!-- ══ TRANSACTION TABLE ══ -->
-  <div class="bg-surface dark:bg-slate-800 rounded-2xl shadow-glass border border-slate-100 dark:border-slate-700 overflow-hidden transition-colors">
+  <div
+    class="bg-surface dark:bg-slate-800 rounded-2xl shadow-glass border border-slate-100 dark:border-slate-700 overflow-hidden transition-colors">
 
     <!-- Table Header -->
-    <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between transition-colors">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 bg-primary-50 dark:bg-primary-900/30 rounded-xl flex items-center justify-center">
+    <div
+      class="px-4 py-3.5 sm:px-6 sm:py-5 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between gap-3 transition-colors">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div
+          class="w-9 h-9 bg-primary-50 dark:bg-primary-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
           <i-lucide name="receipt" class="w-4.5 h-4.5 text-primary-600 dark:text-primary-400"></i-lucide>
         </div>
-        <div>
-          <h3 class="text-base font-bold text-slate-800 dark:text-white tracking-tight">Transactions & Revenue</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{{ filterAppliedLabel() }}</p>
+        <div class="min-w-0">
+          <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-white tracking-tight truncate">
+            Transactions &amp; Revenue</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">{{
+            filterAppliedLabel() }}</p>
         </div>
       </div>
-      <button (click)="exportCSV()" [disabled]="!filteredTransactions().length"
-        class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-700 hover:bg-primary-50 dark:hover:bg-primary-900/30 text-slate-700 dark:text-slate-200 hover:text-primary-700 dark:hover:text-primary-400 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-600 hover:border-primary-200 dark:hover:border-primary-800 disabled:opacity-40 disabled:cursor-not-allowed transition-all">
-        <i-lucide name="download" class="w-4 h-4"></i-lucide>
+      <button (click)="exportCSV()" [disabled]="!filteredTransactions().length" class="flex-shrink-0 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4
+                        sm:py-2 bg-slate-100 dark:bg-slate-700 hover:bg-primary-50 dark:hover:bg-primary-900/30
+                        text-slate-700 dark:text-slate-200 hover:text-primary-700 dark:hover:text-primary-400 text-xs
+                        sm:text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-600
+                        hover:border-primary-200 dark:hover:border-primary-800 disabled:opacity-40
+                        disabled:cursor-not-allowed transition-all">
+        <i-lucide name="download" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i-lucide>
         Export CSV
       </button>
     </div>
@@ -164,140 +156,223 @@
     <!-- Loading spinner -->
     <div *ngIf="isLoading()" class="py-24 flex flex-col items-center justify-center text-center">
       <div class="relative w-16 h-16 mb-4">
-        <div class="absolute inset-0 rounded-full border-4 border-slate-100 dark:border-slate-700"></div>
-        <div class="absolute inset-0 rounded-full border-4 border-primary-500 border-t-transparent animate-spin"></div>
+        <div class="absolute inset-0 rounded-full border-4 border-slate-100 dark:border-slate-700">
+        </div>
+        <div class="absolute inset-0 rounded-full border-4 border-primary-500 border-t-transparent animate-spin">
+        </div>
         <div class="absolute inset-0 flex items-center justify-center">
           <i-lucide name="receipt" class="w-6 h-6 text-primary-500/50"></i-lucide>
         </div>
       </div>
       <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Fetching Transactions...</p>
-      <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Please wait while we load the latest data.</p>
+      <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Please wait while we load the latest
+        data.</p>
     </div>
 
-    <!-- Table -->
-    <div *ngIf="!isLoading()" class="overflow-x-auto">
-      <table class="min-w-full text-left" *ngIf="filteredTransactions().length > 0; else emptyState">
-        <thead class="bg-slate-50 dark:bg-slate-700/40 border-b border-slate-100 dark:border-slate-700">
-          <tr>
-            <th class="txn-th">#</th>
-            <th class="txn-th">Type</th>
-            <th class="txn-th">Patient / User</th>
-            <th class="txn-th" *ngIf="isAdmin">Doctor</th>
-            <th class="txn-th">Amount</th>
-            <th class="txn-th">Payment ID</th>
-            <th class="txn-th">Date</th>
-            <th class="txn-th">Status</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
-          <tr *ngFor="let txn of paginatedTransactions(); let i = index; trackBy: trackByTxn"
-            class="hover:bg-slate-50/80 dark:hover:bg-slate-700/40 transition-colors group">
+        <!-- Transactions List (Mobile Cards + Desktop Table) -->
+        <div *ngIf="!isLoading()">
+          <ng-container *ngIf="filteredTransactions().length > 0; else emptyState">
 
-            <!-- # -->
-            <td class="txn-td text-slate-400 dark:text-slate-500 font-mono text-xs">{{ (currentPage() - 1) * pageSize + i + 1 }}</td>
+            <!-- MOBILE CARDS (< md) -->
+            <div class="md:hidden p-3 space-y-2.5">
+              <div *ngFor="let txn of paginatedTransactions(); let i = index; trackBy: trackByTxn"
+                class="p-3.5 rounded-2xl bg-slate-50/70 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700/70 space-y-2.5">
 
-            <!-- Type badge -->
-            <td class="txn-td">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold"
-                [ngClass]="{
+                <!-- Top Row: User + Amount -->
+                <div class="flex items-start justify-between gap-2.5">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div
+                      class="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-200 to-slate-300 dark:from-slate-700 dark:to-slate-600 flex items-center justify-center flex-shrink-0 text-xs font-black text-slate-700 dark:text-slate-200">
+                      {{ (txn.patientName || txn.userName || '?').charAt(0).toUpperCase() }}
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-sm font-bold text-slate-800 dark:text-white leading-tight truncate">
+                        {{ txn.patientName || txn.userName || '—' }}
+                      </p>
+                      <div class="flex items-center gap-1.5 mt-0.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider"
+                          [ngClass]="txn.bookingType === 'appointment' ? 'text-primary-600 dark:text-primary-400' : 'text-indigo-600 dark:text-indigo-400'">
+                          {{ txn.bookingType === 'appointment' ? 'Appointment' : 'Subscription' }}
+                        </span>
+                        <span *ngIf="isAdmin && txn.doctorName" class="text-[10px] text-slate-400 truncate">
+                          &bull; {{ txn.doctorName }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="text-right flex-shrink-0">
+                    <p class="text-sm font-black text-slate-900 dark:text-white">
+                      {{ formatCurrency(txn.amount ?? 0) }}
+                    </p>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 mt-0.5 rounded-full text-[10px] font-bold"
+                      [ngClass]="{
+                                    'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400': txn.paymentStatus === 'success',
+                                    'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400': txn.paymentStatus === 'failed',
+                                    'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400': txn.paymentStatus === 'pending'
+                                  }">
+                      <span class="w-1.5 h-1.5 rounded-full inline-block" [ngClass]="{
+                                    'bg-emerald-500': txn.paymentStatus === 'success',
+                                    'bg-red-500': txn.paymentStatus === 'failed',
+                                    'bg-amber-500': txn.paymentStatus === 'pending'
+                                  }"></span>
+                      {{ txn.paymentStatus | titlecase }}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Bottom Row: Payment ID + Date -->
+                <div
+                  class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/60 dark:border-slate-700/60 text-[11px] text-slate-500 dark:text-slate-400">
+                  <span class="font-mono truncate max-w-[55%]">
+                    {{ txn.razorpayPaymentId || txn.txnId || '—' }}
+                  </span>
+                  <span class="flex-shrink-0 font-medium">
+                    {{ formatDate(txn.createdAt) }}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- DESKTOP TABLE (md+) -->
+            <div class="hidden md:block overflow-x-auto">
+              <table class="min-w-full text-left">
+                <thead class="bg-slate-50 dark:bg-slate-700/40 border-b border-slate-100 dark:border-slate-700">
+                  <tr>
+                    <th class="txn-th">#</th>
+                    <th class="txn-th">Type</th>
+                    <th class="txn-th">Patient / User</th>
+                    <th class="txn-th" *ngIf="isAdmin">Doctor</th>
+                    <th class="txn-th">Amount</th>
+                    <th class="txn-th">Payment ID</th>
+                    <th class="txn-th">Date</th>
+                    <th class="txn-th">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+                  <tr *ngFor="let txn of paginatedTransactions(); let i = index; trackBy: trackByTxn"
+                    class="hover:bg-slate-50/80 dark:hover:bg-slate-700/40 transition-colors group">
+
+                    <!-- # -->
+                    <td class="txn-td text-slate-400 dark:text-slate-500 font-mono text-xs">{{ (currentPage() -
+                      1) * pageSize + i + 1 }}</td>
+
+                    <!-- Type badge -->
+                    <td class="txn-td">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold"
+                        [ngClass]="{
                   'bg-primary-100 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300': txn.bookingType === 'appointment',
                   'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300': txn.bookingType === 'subscription'
                 }">
-                <i-lucide [name]="txn.bookingType === 'appointment' ? 'calendar' : 'badge-check'" class="w-3 h-3"></i-lucide>
-                {{ txn.bookingType === 'appointment' ? 'Appointment' : 'Subscription' }}
-              </span>
-            </td>
+                        <i-lucide [name]="txn.bookingType === 'appointment' ? 'calendar' : 'badge-check'"
+                          class="w-3 h-3"></i-lucide>
+                        {{ txn.bookingType === 'appointment' ? 'Appointment' : 'Subscription' }}
+                      </span>
+                    </td>
 
-            <!-- Patient / User -->
-            <td class="txn-td">
-              <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-slate-200 to-slate-300 dark:from-slate-600 dark:to-slate-700 flex items-center justify-center flex-shrink-0 text-xs font-bold text-slate-600 dark:text-slate-300">
-                  {{ (txn.patientName || txn.userName || '?').charAt(0).toUpperCase() }}
-                </div>
-                <div>
-                  <p class="text-sm font-semibold text-slate-800 dark:text-white leading-tight">{{ txn.patientName || txn.userName || '—' }}</p>
-                  <p class="text-xs text-slate-400 dark:text-slate-500 mt-0.5 capitalize">{{ txn.userType }}</p>
-                </div>
-              </div>
-            </td>
+                    <!-- Patient / User -->
+                    <td class="txn-td">
+                      <div class="flex items-center gap-2.5">
+                        <div
+                          class="w-8 h-8 rounded-full bg-gradient-to-br from-slate-200 to-slate-300 dark:from-slate-600 dark:to-slate-700 flex items-center justify-center flex-shrink-0 text-xs font-bold text-slate-600 dark:text-slate-300">
+                          {{ (txn.patientName || txn.userName || '?').charAt(0).toUpperCase() }}
+                        </div>
+                        <div>
+                          <p class="text-sm font-semibold text-slate-800 dark:text-white leading-tight">{{
+                            txn.patientName || txn.userName || '—' }}</p>
+                          <p class="text-xs text-slate-400 dark:text-slate-500 mt-0.5 capitalize">{{
+                            txn.userType }}</p>
+                        </div>
+                      </div>
+                    </td>
 
-            <!-- Doctor (admin only) -->
-            <td class="txn-td" *ngIf="isAdmin">
-              <span class="text-sm text-slate-700 dark:text-slate-300 font-medium">
-                {{ txn.doctorName || '—' }}
-              </span>
-            </td>
+                    <!-- Doctor (admin only) -->
+                    <td class="txn-td" *ngIf="isAdmin">
+                      <span class="text-sm text-slate-700 dark:text-slate-300 font-medium">
+                        {{ txn.doctorName || '—' }}
+                      </span>
+                    </td>
 
-            <!-- Amount -->
-            <td class="txn-td">
-              <span class="text-sm font-bold text-slate-900 dark:text-white">{{ formatCurrency(txn.amount ?? 0) }}</span>
-            </td>
+                    <!-- Amount -->
+                    <td class="txn-td">
+                      <span class="text-sm font-bold text-slate-900 dark:text-white">{{
+                        formatCurrency(txn.amount ?? 0) }}</span>
+                    </td>
 
-            <!-- Payment ID -->
-            <td class="txn-td">
-              <span class="font-mono text-xs text-slate-500 dark:text-slate-400 truncate max-w-[120px] block"
-                [title]="txn.razorpayPaymentId || txn.txnId || '—'">
-                {{ txn.razorpayPaymentId || txn.txnId || '—' }}
-              </span>
-            </td>
+                    <!-- Payment ID -->
+                    <td class="txn-td">
+                      <span class="font-mono text-xs text-slate-500 dark:text-slate-400 truncate max-w-[120px] block"
+                        [title]="txn.razorpayPaymentId || txn.txnId || '—'">
+                        {{ txn.razorpayPaymentId || txn.txnId || '—' }}
+                      </span>
+                    </td>
 
-            <!-- Date -->
-            <td class="txn-td text-sm text-slate-600 dark:text-slate-300">{{ formatDate(txn.createdAt) }}</td>
+                    <!-- Date -->
+                    <td class="txn-td text-sm text-slate-600 dark:text-slate-300">{{ formatDate(txn.createdAt)
+                      }}</td>
 
-            <!-- Status -->
-            <td class="txn-td">
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold"
-                [ngClass]="{
+                    <!-- Status -->
+                    <td class="txn-td">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold"
+                        [ngClass]="{
                   'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400': txn.paymentStatus === 'success',
                   'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400': txn.paymentStatus === 'failed',
                   'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400': txn.paymentStatus === 'pending'
                 }">
-                <span class="w-1.5 h-1.5 rounded-full inline-block"
-                  [ngClass]="{
+                        <span class="w-1.5 h-1.5 rounded-full inline-block" [ngClass]="{
                     'bg-emerald-500': txn.paymentStatus === 'success',
                     'bg-red-500': txn.paymentStatus === 'failed',
                     'bg-amber-500': txn.paymentStatus === 'pending'
                   }"></span>
-                {{ txn.paymentStatus | titlecase }}
-              </span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+                        {{ txn.paymentStatus | titlecase }}
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </ng-container>
 
-      <!-- Empty State -->
-      <ng-template #emptyState>
-        <div class="py-20 flex flex-col items-center justify-center text-center">
-          <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center mb-4">
-            <i-lucide name="receipt" class="w-8 h-8 text-slate-300 dark:text-slate-600"></i-lucide>
+          <!-- Empty State -->
+          <ng-template #emptyState>
+            <div class="py-20 flex flex-col items-center justify-center text-center">
+              <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center mb-4">
+                <i-lucide name="receipt" class="w-8 h-8 text-slate-300 dark:text-slate-600"></i-lucide>
+              </div>
+              <p class="text-base font-semibold text-slate-500 dark:text-slate-400">No transactions found
+              </p>
+              <p class="text-sm text-slate-400 dark:text-slate-500 mt-1">Try adjusting your filters or date
+                range.</p>
+            </div>
+          </ng-template>
+
+          <!-- Pagination -->
+            <div *ngIf="filteredTransactions().length > pageSize"
+              class="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                Showing <span class="font-semibold text-slate-800 dark:text-slate-200">{{ ((currentPage() - 1)
+                  * pageSize) + 1 }}</span> to
+                <span class="font-semibold text-slate-800 dark:text-slate-200">{{ Math.min(currentPage() *
+                  pageSize, filteredTransactions().length) }}</span> of
+                <span class="font-semibold text-slate-800 dark:text-slate-200">{{
+                  filteredTransactions().length }}</span> entries
+              </p>
+              <div class="flex items-center gap-2">
+                <button (click)="prevPage()" [disabled]="currentPage() === 1"
+                  class="p-2 rounded-lg border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                  <i-lucide name="chevron-left" class="w-4 h-4"></i-lucide>
+                </button>
+                <div
+                  class="px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-700/50 rounded-lg border border-slate-200 dark:border-slate-600">
+                  Page {{ currentPage() }} of {{ totalPages() }}
+                </div>
+                <button (click)="nextPage()" [disabled]="currentPage() === totalPages()"
+                  class="p-2 rounded-lg border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                  <i-lucide name="chevron-right" class="w-4 h-4"></i-lucide>
+                </button>
+              </div>
+            </div>
+
           </div>
-          <p class="text-base font-semibold text-slate-500 dark:text-slate-400">No transactions found</p>
-          <p class="text-sm text-slate-400 dark:text-slate-500 mt-1">Try adjusting your filters or date range.</p>
         </div>
-      </ng-template>
-
-      <!-- Pagination -->
-      <div *ngIf="filteredTransactions().length > 10" class="px-6 py-4 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
-        <p class="text-sm text-slate-500 dark:text-slate-400">
-          Showing <span class="font-semibold text-slate-800 dark:text-slate-200">{{ ((currentPage() - 1) * pageSize) + 1 }}</span> to 
-          <span class="font-semibold text-slate-800 dark:text-slate-200">{{ Math.min(currentPage() * pageSize, filteredTransactions().length) }}</span> of 
-          <span class="font-semibold text-slate-800 dark:text-slate-200">{{ filteredTransactions().length }}</span> entries
-        </p>
-        <div class="flex items-center gap-2">
-          <button (click)="prevPage()" [disabled]="currentPage() === 1"
-            class="p-2 rounded-lg border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
-            <i-lucide name="chevron-left" class="w-4 h-4"></i-lucide>
-          </button>
-          <div class="px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-700/50 rounded-lg border border-slate-200 dark:border-slate-600">
-            Page {{ currentPage() }} of {{ totalPages() }}
-          </div>
-          <button (click)="nextPage()" [disabled]="currentPage() === totalPages()"
-            class="p-2 rounded-lg border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
-            <i-lucide name="chevron-right" class="w-4 h-4"></i-lucide>
-          </button>
-        </div>
-      </div>
-
     </div>
-  </div>
-</div>

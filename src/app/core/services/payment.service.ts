@@ -1,10 +1,9 @@
 import { Injectable, inject } from '@angular/core';
-import { Firestore, collection, addDoc, serverTimestamp, Timestamp } from '@angular/fire/firestore';
-import { Transaction, PlanType, UserType, BookingType } from '../models/subscription.model';
+import { Functions, httpsCallable } from '@angular/fire/functions';
+import { Firestore, doc, getDoc, setDoc, updateDoc, serverTimestamp } from '@angular/fire/firestore';
+import { PlanType, UserType, BookingType } from '../models/subscription.model';
 
 declare var Razorpay: any;
-
-const RAZORPAY_KEY_ID = 'rzp_test_T0ghGBsIrMwMjX';
 
 export interface RazorpayPaymentResult {
   razorpay_order_id: string;
@@ -13,10 +12,18 @@ export interface RazorpayPaymentResult {
 }
 
 export interface OpenRazorpayOptions {
-  amount: number;          // in INR (not paise — service will convert)
+  amount: number; // in INR (server converts to paise)
   currency?: string;
   name: string;
   description: string;
+  bookingType: BookingType;
+  metadata?: {
+    doctorId?: string;
+    date?: string;
+    time?: string;
+    planType?: PlanType;
+    userType?: UserType;
+  };
   prefill?: {
     name?: string;
     email?: string;
@@ -24,172 +31,234 @@ export interface OpenRazorpayOptions {
   };
 }
 
+export interface VerifyPaymentPayload {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+  bookingType: BookingType;
+  userId: string;
+  userType: UserType;
+  userName?: string;
+  amount: number;
+  planType?: PlanType;
+  appointmentId?: string;
+  patientId?: string;
+  patientName?: string;
+  doctorId?: string;
+  doctorName?: string;
+  appointmentDate?: string;
+  appointmentTime?: string;
+  consultationType?: string;
+}
+
+interface CreateOrderResponse {
+  orderId: string;
+  amountInPaise: number;
+  currency: string;
+  keyId: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class PaymentService {
+  private functions = inject(Functions);
   private firestore = inject(Firestore);
 
+  private readonly defaultDebugRazorpayKey = 'rzp_test_U9sEXPrHb13c2T';
+
   /**
-   * Opens the Razorpay checkout popup.
-   * Resolves with payment response on success.
-   * Rejects with error message on failure or cancellation.
+   * Reads `app_secrets/gemini` from Firestore to check whether `debugmode` is enabled.
+   * When `debugmode === true`, payments run directly on the client without Cloud Functions.
    */
-  openRazorpay(options: OpenRazorpayOptions): Promise<RazorpayPaymentResult> {
-    return new Promise((resolve, reject) => {
-      // Guard: Razorpay throws an internal alert when amount is 0
-      const amountInPaise = Math.round(options.amount * 100);
-      if (amountInPaise <= 0) {
-        reject(new Error('Invalid payment amount. Please contact support.'));
-        return;
+  private async getDebugConfig(): Promise<{ debugmode: boolean; razorpayKey?: string }> {
+    try {
+      const snap = await getDoc(doc(this.firestore, 'app_secrets', 'gemini'));
+      if (snap.exists()) {
+        const data = snap.data() as Record<string, any>;
+        return {
+          debugmode: data['debugmode'] === true,
+          razorpayKey: typeof data['razorpayKey'] === 'string' && data['razorpayKey'].trim()
+            ? data['razorpayKey'].trim()
+            : undefined
+        };
       }
+    } catch (err) {
+      console.warn('Could not read app_secrets/gemini debugmode flag, falling back to Cloud Functions:', err);
+    }
+    return { debugmode: false };
+  }
 
-      // Prevents double-resolve/reject since payment.failed fires first, then ondismiss
-      let settled = false;
-      let paymentError: string | null = null; // set by payment.failed before ondismiss
+  /**
+   * 1. Checks `app_secrets/gemini.debugmode` in Firestore.
+   *    - If `true`: opens Razorpay Checkout directly without calling Cloud Functions.
+   *    - Otherwise: creates a Razorpay order via Cloud Function and opens Checkout with `order_id`.
+   * 2. Resolves with Razorpay payment result.
+   */
+  async openRazorpay(options: OpenRazorpayOptions): Promise<RazorpayPaymentResult> {
+    if (!Number.isFinite(options.amount) || options.amount <= 0) {
+      throw new Error('Invalid payment amount. Please contact support.');
+    }
 
-      const safeResolve = (val: RazorpayPaymentResult) => {
-        if (!settled) { settled = true; resolve(val); }
-      };
-      const safeReject = (err: Error) => {
-        if (!settled) { settled = true; reject(err); }
-      };
+    const debugConfig = await this.getDebugConfig();
+    let order: CreateOrderResponse;
 
-      const rzpOptions = {
-        key: RAZORPAY_KEY_ID,
-        amount: amountInPaise,
-        currency: options.currency ?? 'INR',
-        name: 'HealthHub',
+        if(debugConfig.debugmode) {
+          order = {
+            orderId: '',
+            amountInPaise: Math.round(options.amount * 100),
+            currency: options.currency ?? 'INR',
+      keyId: debugConfig.razorpayKey || this.defaultDebugRazorpayKey
+    };
+  } else {
+  const createOrderFn = httpsCallable<
+    {
+      amount: number;
+      currency?: string;
+      bookingType: BookingType;
+      description: string;
+      metadata?: OpenRazorpayOptions['metadata'];
+    },
+    CreateOrderResponse
+  >(this.functions, 'createRazorpayOrder');
+
+  try {
+    const result = await createOrderFn({
+      amount: options.amount,
+      currency: options.currency ?? 'INR',
+      bookingType: options.bookingType,
+      description: options.description,
+      metadata: options.metadata
+    });
+    order = result.data;
+  } catch (err: any) {
+    throw new Error(err?.message || 'Could not initialize payment order. Please try again.');
+  }
+}
+
+return new Promise((resolve, reject) => {
+  let settled = false;
+  let paymentError: string | null = null;
+
+  const safeResolve = (val: RazorpayPaymentResult) => {
+    if (!settled) { settled = true; resolve(val); }
+  };
+  const safeReject = (err: Error) => {
+    if (!settled) { settled = true; reject(err); }
+  };
+
+    const rzpOptions: Record<string, any> = {
+      key: order.keyId,
+      amount: order.amountInPaise,
+      currency: order.currency,
+      name: options.name || 'HospitalAthome',
         description: options.description,
-        image: 'https://ui-avatars.com/api/?name=HealthHub&background=0d8abc&color=fff&bold=true',
-        prefill: {
-          name: options.prefill?.name ?? '',
-          email: options.prefill?.email ?? '',
-          contact: options.prefill?.contact ?? ''
-        },
-        theme: {
-          color: '#0d8abc'
-        },
-        modal: {
-          // ondismiss fires after payment.failed closes the modal — use stored error if available
-          ondismiss: () => {
-            if (paymentError) {
-              safeReject(new Error(paymentError));
-            } else {
-              safeReject(new Error('Payment cancelled. Please try again.'));
-            }
-          }
-        },
-        handler: (response: RazorpayPaymentResult) => {
-          // Payment succeeded — resolve before modal auto-dismisses
-          safeResolve(response);
-        }
-      };
-
-      try {
-        const rzp = new Razorpay(rzpOptions);
-        // Capture failure reason; ondismiss will reject with this message
-        rzp.on('payment.failed', (response: any) => {
-          paymentError = response.error?.description ?? 'Payment failed. Please try again.';
-          // Do NOT call safeReject here; let ondismiss handle it after modal closes
-        });
-        rzp.open();
-      } catch (err: any) {
-        safeReject(new Error('Could not open payment window: ' + err.message));
+          image: 'https://ui-avatars.com/api/?name=HospitalAthome&background=0d8abc&color=fff&bold=true',
+            prefill: {
+    name: options.prefill?.name ?? '',
+      email: options.prefill?.email ?? '',
+        contact: options.prefill?.contact ?? ''
+  },
+  theme: {
+    color: '#0d8abc'
+  },
+  modal: {
+    ondismiss: () => {
+      if (paymentError) {
+        safeReject(new Error(paymentError));
+      } else {
+        safeReject(new Error('Payment cancelled. Please try again.'));
       }
+    }
+  },
+  handler: (response: RazorpayPaymentResult) => {
+    safeResolve({
+      razorpay_order_id: response.razorpay_order_id || `order_debug_${Date.now()}`,
+      razorpay_payment_id: response.razorpay_payment_id || `pay_debug_${Date.now()}`,
+      razorpay_signature: response.razorpay_signature || `sig_debug_${Date.now()}`
+    });
+  }
+};
+
+if (order.orderId) {
+  rzpOptions['order_id'] = order.orderId;
+}
+
+try {
+  const rzp = new Razorpay(rzpOptions);
+  rzp.on('payment.failed', (response: any) => {
+    paymentError = response.error?.description ?? 'Payment failed. Please try again.';
+  });
+  rzp.open();
+} catch (err: any) {
+  safeReject(new Error('Could not open payment window: ' + err.message));
+}
     });
   }
 
   /**
-   * Saves a subscription transaction (Doctor / Lab registration payment).
+   * Verifies Razorpay HMAC signature via Cloud Function and records the transaction in Firestore.
+   * When `app_secrets/gemini.debugmode === true`, records the transaction directly in Firestore without Cloud Functions.
    */
-  async saveSubscriptionTransaction(data: {
-    userId: string;
-    userType: UserType;
-    userName?: string;
-    planType: PlanType;
-    amount: number;
-    paymentResponse: RazorpayPaymentResult;
-    expiryDate: Date;
-  }): Promise<Transaction> {
-    const txnRef = collection(this.firestore, 'transactions');
-    const txnId = `txn_${Date.now()}`;
+  async verifyAndRecordPayment(payload: VerifyPaymentPayload): Promise < { verified: boolean; transactionId: string } > {
+  const debugConfig = await this.getDebugConfig();
 
-    const transaction: Transaction = {
-      id: txnId,
-      bookingType: 'subscription',
-      userId: data.userId,
-      userType: data.userType,
-      userName: data.userName ?? '',
-      planType: data.planType,
-      amount: data.amount,
-      currency: 'INR',
-      paymentStatus: 'success',
-      paymentGateway: 'razorpay',
-      txnId: txnId,
-      razorpayOrderId: data.paymentResponse.razorpay_order_id ?? null,
-      razorpayPaymentId: data.paymentResponse.razorpay_payment_id ?? null,
-      razorpaySignature: data.paymentResponse.razorpay_signature ?? null,
-      expiryDate: Timestamp.fromDate(data.expiryDate),
-      createdAt: serverTimestamp()
-    };
+  if(debugConfig.debugmode) {
+  const txnId = payload.razorpay_payment_id || `pay_debug_${Date.now()}`;
+  const txnData: Record<string, any> = {
+    id: txnId,
+    txnId,
+    bookingType: payload.bookingType,
+    userId: payload.userId || '',
+    userType: payload.userType || 'patient',
+    userName: payload.userName || '',
+    amount: Number(payload.amount),
+    currency: 'INR',
+    paymentStatus: 'success',
+    paymentGateway: 'razorpay',
+    verifiedOnServer: false,
+    debugMode: true,
+    razorpayOrderId: payload.razorpay_order_id || '',
+    razorpayPaymentId: txnId,
+    razorpaySignature: payload.razorpay_signature || '',
+    createdAt: serverTimestamp()
+  };
 
-    await addDoc(txnRef, transaction);
-    return transaction;
+  if (payload.planType) txnData['planType'] = payload.planType;
+  if (payload.appointmentId) txnData['appointmentId'] = payload.appointmentId;
+  if (payload.patientId) txnData['patientId'] = payload.patientId;
+  if (payload.patientName) txnData['patientName'] = payload.patientName;
+  if (payload.doctorId) txnData['doctorId'] = payload.doctorId;
+  if (payload.doctorName) txnData['doctorName'] = payload.doctorName;
+  if (payload.appointmentDate) txnData['appointmentDate'] = payload.appointmentDate;
+  if (payload.appointmentTime) txnData['appointmentTime'] = payload.appointmentTime;
+  if (payload.consultationType) txnData['consultationType'] = payload.consultationType;
+
+  await setDoc(doc(this.firestore, 'transactions', txnId), txnData, { merge: true });
+
+  if (payload.bookingType === 'appointment' && payload.appointmentId) {
+    await updateDoc(doc(this.firestore, 'appointments', payload.appointmentId), {
+      paymentStatus: 'paid',
+      paymentId: txnId
+    });
   }
 
-  /**
-   * Saves an appointment booking transaction (Patient booking payment).
-   */
-  async saveAppointmentTransaction(data: {
-    patientId: string;
-    patientName: string;
-    doctorId: string;
-    doctorName: string;
-    appointmentId: string;
-    appointmentDate: string;
-    appointmentTime: string;
-    consultationType: string;
-    amount: number;
-    paymentResponse: RazorpayPaymentResult;
-  }): Promise<Transaction> {
-    const txnRef = collection(this.firestore, 'transactions');
-    const txnId = `txn_${Date.now()}`;
+  return { verified: true, transactionId: txnId };
+}
 
-    const transaction: Transaction = {
-      id: txnId,
-      bookingType: 'appointment',
-      userId: data.patientId,
-      userType: 'patient',
-      userName: data.patientName,
-      amount: data.amount,
-      currency: 'INR',
-      paymentStatus: 'success',
-      paymentGateway: 'razorpay',
-      txnId: txnId,
-      razorpayOrderId: data.paymentResponse.razorpay_order_id ?? null,
-      razorpayPaymentId: data.paymentResponse.razorpay_payment_id ?? null,
-      razorpaySignature: data.paymentResponse.razorpay_signature ?? null,
-      patientId: data.patientId,
-      patientName: data.patientName,
-      doctorId: data.doctorId,
-      doctorName: data.doctorName,
-      appointmentId: data.appointmentId,
-      appointmentDate: data.appointmentDate,
-      appointmentTime: data.appointmentTime,
-      consultationType: data.consultationType,
-      createdAt: serverTimestamp()
-    };
-
-    await addDoc(txnRef, transaction);
-    return transaction;
+const verifyFn = httpsCallable<VerifyPaymentPayload, { verified: boolean; transactionId: string }>(
+  this.functions,
+  'verifyRazorpayPayment'
+);
+const result = await verifyFn(payload);
+return result.data;
   }
 
-  calculateExpiryDate(plan: PlanType, startDate: Date = new Date()): Date {
-    const date = new Date(startDate);
-    if (plan === 'monthly') date.setMonth(date.getMonth() + 1);
-    else if (plan === 'halfYearly') date.setMonth(date.getMonth() + 6);
-    else if (plan === 'yearly') date.setFullYear(date.getFullYear() + 1);
-    return date;
-  }
+calculateExpiryDate(plan: PlanType, startDate: Date = new Date()): Date {
+  const date = new Date(startDate);
+  if (plan === 'monthly') date.setMonth(date.getMonth() + 1);
+  else if (plan === 'halfYearly') date.setMonth(date.getMonth() + 6);
+  else if (plan === 'yearly') date.setFullYear(date.getFullYear() + 1);
+  return date;
+}
 }

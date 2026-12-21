@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { MockApiService } from '../../../core/services/mock-api.service';
-import { BookingService } from '../../../core/services/booking.service';
+import { BookingService, getLocalDateString } from '../../../core/services/booking.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { PaymentService } from '../../../core/services/payment.service';
 import { Observable, map } from 'rxjs';
@@ -27,10 +27,18 @@ export class BookAppointmentComponent implements OnInit {
 
   doctors$: Observable<any[]> | null = null;
 
+  private doctorImages = [
+    'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=400&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=400&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1559839734-2b71f1536783?q=80&w=400&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=400&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=400&auto=format&fit=crop'
+  ];
+
   // Booking State
   currentStep = 1;
   selectedDoctor: any = null;
-  selectedDate: string = new Date().toISOString().split('T')[0];
+  selectedDate: string = getLocalDateString();
   private prevDate: string = this.selectedDate;
   selectedTimeSlot: string | null = null;
   bookedSlots: string[] = [];
@@ -57,6 +65,31 @@ export class BookAppointmentComponent implements OnInit {
     this.doctors$ = this.api.getDoctors().pipe(
       map(docs => docs.filter(doc => doc.active))
     );
+  }
+
+  getDoctorImage(doc: any, index?: number): string {
+    if (doc?.image && !doc.image.includes('ui-avatars.com')) {
+      return doc.image;
+    }
+    if (typeof index === 'number') {
+      return this.doctorImages[index % this.doctorImages.length];
+    }
+    const seed = (doc?.fullName || doc?.name || '').length;
+    return this.doctorImages[seed % this.doctorImages.length];
+  }
+
+  onDoctorImgError(event: Event, doc: any, index?: number) {
+    const img = event.target as HTMLImageElement;
+    const fallbackIdx = typeof index === 'number' ? index : (doc?.fullName || doc?.name || '').length;
+    const fallback = this.doctorImages[fallbackIdx % this.doctorImages.length];
+    if (img && img.src !== fallback) {
+      img.src = fallback;
+    }
+  }
+
+  getConsultationFee(doc: any): number {
+    const fee = parseFloat(doc?.consultationFee ?? '0');
+    return isNaN(fee) ? 0 : fee;
   }
 
   get patientName(): string {
@@ -142,6 +175,20 @@ export class BookAppointmentComponent implements OnInit {
       return;
     }
 
+    // ── Pre-check slot & doctor availability BEFORE taking payment ──
+    const slotCheck = await this.bookingService.validateSlotBeforePayment(
+      this.selectedDoctor.id,
+      this.selectedDate,
+      this.selectedTimeSlot
+    );
+    if (!slotCheck.valid) {
+      this.bookingError = slotCheck.error || 'This slot is no longer available.';
+      this.toast.error(this.bookingError, 'Slot Unavailable');
+      this.isProcessing = false;
+      this.refreshBookedSlots();
+      return;
+    }
+
     // ── Step 1: Open Razorpay Payment (skip for free consultations) ──
     let paymentResponse: any = null;
     if (this.appointmentFee > 0) {
@@ -149,8 +196,14 @@ export class BookAppointmentComponent implements OnInit {
         const currentUser = this.authService.currentUser;
         paymentResponse = await this.paymentService.openRazorpay({
           amount: this.appointmentFee,
-          name: 'HealthHub',
+          name: 'HospitalAthome',
           description: `Appointment with ${this.selectedDoctor.fullName || this.selectedDoctor.name}`,
+          bookingType: 'appointment',
+          metadata: {
+            doctorId: this.selectedDoctor.id,
+            date: this.selectedDate,
+            time: this.selectedTimeSlot
+          },
           prefill: {
             name: currentUser?.fullName ?? '',
             email: currentUser?.email ?? '',
@@ -183,37 +236,46 @@ export class BookAppointmentComponent implements OnInit {
     });
 
     if (result.success) {
-      // Save Transaction to Firestore
+      // Verify payment signature & record transaction via Cloud Function
       try {
         const currentUser = this.authService.currentUser;
-        if (currentUser) {
-          await this.paymentService.saveAppointmentTransaction({
+        if (currentUser && paymentResponse) {
+          await this.paymentService.verifyAndRecordPayment({
+            razorpay_order_id: paymentResponse.razorpay_order_id,
+            razorpay_payment_id: paymentResponse.razorpay_payment_id,
+            razorpay_signature: paymentResponse.razorpay_signature,
+            bookingType: 'appointment',
+            userId: currentUser.uid,
+            userType: 'patient',
+            userName: currentUser.fullName,
             patientId: currentUser.uid,
             patientName: currentUser.fullName,
             doctorId: this.selectedDoctor.id,
             doctorName: this.selectedDoctor.fullName || this.selectedDoctor.name,
-            appointmentId: `appt_${Date.now()}`,
+            appointmentId: result.appointmentId!,
             appointmentDate: this.selectedDate,
             appointmentTime: this.selectedTimeSlot!,
             consultationType: this.selectedConsultationType,
-            amount: this.appointmentFee,
-            paymentResponse: paymentResponse
+            amount: this.appointmentFee
           });
         }
       } catch (txnErr) {
-        // Non-blocking: don't fail the booking if txn save fails
-        console.error('Transaction save error:', txnErr);
+        console.error('Payment verification error:', txnErr);
+        this.toast.warning(
+          'Appointment booked, but payment verification could not be completed. Please contact support with your payment ID.',
+          'Verification Warning'
+        );
       }
 
       this.toast.success('Appointment booked & payment confirmed!', 'Booking Successful');
-      
+
       this.isPaymentProcessing = false;
       this.isPaymentSuccess = true;
 
       setTimeout(() => {
-          this.isPaymentSuccess = false;
-          this.isProcessing = false;
-          this.currentStep = 3;
+        this.isPaymentSuccess = false;
+        this.isProcessing = false;
+        this.currentStep = 3;
       }, 2500);
     } else {
       this.bookingError = result.error || 'Booking failed.';
@@ -250,7 +312,7 @@ export class BookAppointmentComponent implements OnInit {
   }
 
   get minDate(): string {
-    return new Date().toISOString().split('T')[0];
+    return getLocalDateString();
   }
 
   goToPatientDashboard() {

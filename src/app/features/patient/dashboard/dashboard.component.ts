@@ -1,10 +1,11 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MockApiService } from '../../../core/services/mock-api.service';
 import { BookingService, BookedAppointment } from '../../../core/services/booking.service';
 import { AuthService } from '../../../core/services/auth.service';
-import { Observable, of } from 'rxjs';
+import { Observable, combineLatest, map, of } from 'rxjs';
 import { LucideAngularModule } from 'lucide-angular';
 
 @Component({
@@ -18,6 +19,7 @@ export class DashboardComponent implements OnInit {
   private api = inject(MockApiService);
   private bookingService = inject(BookingService);
   private authService = inject(AuthService);
+  private destroyRef = inject(DestroyRef);
 
   doctors$: Observable<any[]> | null = null;
   upcomingAppointments: BookedAppointment[] = [];
@@ -34,18 +36,37 @@ export class DashboardComponent implements OnInit {
   ];
 
   ngOnInit() {
-    this.doctors$ = this.api.getDoctors();
-
     const user = this.authService.currentUser;
     if (user) {
       this.patientName = user.fullName.split(' ')[0];
 
+      const appointments$ = this.bookingService.getPatientAppointments(user.uid);
+
+      // Show only doctors with whom the patient has booked an appointment
+      this.doctors$ = combineLatest([this.api.getDoctors(), appointments$]).pipe(
+        map(([doctors, appointments]) => {
+          const bookedDoctorIds = new Set(
+            appointments
+              .map(apt => apt.doctorId)
+              .filter((id): id is string => !!id)
+          );
+          return doctors.filter(doc => bookedDoctorIds.has(doc.id) || bookedDoctorIds.has(doc.uid));
+        })
+      );
+
       // Get real-time appointments from Firestore
-      this.bookingService.getPatientAppointments(user.uid).subscribe(appointments => {
-        // Show only confirmed appointments in the dashboard summary
-        this.upcomingAppointments = appointments.filter(apt => apt.status === 'confirmed');
+      appointments$
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe(appointments => {
+        // Show both pending (awaiting doctor confirmation) and confirmed upcoming sessions
+        this.upcomingAppointments = appointments
+          .filter(apt => apt.status === 'pending' || apt.status === 'confirmed')
+          .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
         this.isLoading = false;
       });
+    } else {
+      this.doctors$ = of([]);
+      this.isLoading = false;
     }
   }
 

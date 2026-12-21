@@ -2,6 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { StatCardComponent } from '../../../shared/components/stat-card/stat-card.component';
 import { MockApiService } from '../../../core/services/mock-api.service';
+import { getLocalDateString } from '../../../core/services/booking.service';
 import { Observable, map, BehaviorSubject, combineLatest } from 'rxjs';
 import { LucideAngularModule } from 'lucide-angular';
 
@@ -25,7 +26,7 @@ export class DashboardComponent implements OnInit {
   pageSize = 10;
 
   // Today's Date String
-  todayStr = new Date().toISOString().split('T')[0];
+  todayStr = getLocalDateString();
 
   currentPage$ = new BehaviorSubject<number>(1);
   pagedAppointments$: Observable<any[]> | null = null;
@@ -82,7 +83,7 @@ export class DashboardComponent implements OnInit {
   }
 
   getWhatsAppMessage(apt: any): string {
-    const message = `Hi ${apt.patientName}, this is a reminder for your HealthHub appointment with ${apt.doctorName} today at ${apt.time}. See you there!`;
+    const message = `Hi ${apt.patientName}, this is a reminder for your HospitalAthome appointment with ${apt.doctorName} today at ${apt.time}. See you there!`;
     return encodeURIComponent(message);
   }
 

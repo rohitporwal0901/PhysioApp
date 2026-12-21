@@ -12,21 +12,27 @@ import {
   Timestamp,
   getDoc
 } from '@angular/fire/firestore';
-import { Observable } from 'rxjs';
+import { Observable, shareReplay } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MockApiService {
   private firestore = inject(Firestore);
+  private doctorsCache$?: Observable<any[]>;
 
-  /** Get all registered doctors from 'users' collection */
+  /** Get all registered doctors from 'users' collection (shared listener) */
   getDoctors(): Observable<any[]> {
-    const q = query(
-      collection(this.firestore, 'users'),
-      where('role', '==', 'doctor')
-    );
-    return this.collectionToObservable(q);
+    if (!this.doctorsCache$) {
+      const q = query(
+        collection(this.firestore, 'users'),
+        where('role', '==', 'doctor')
+      );
+      this.doctorsCache$ = this.collectionToObservable(q).pipe(
+        shareReplay({ bufferSize: 1, refCount: true })
+      );
+    }
+    return this.doctorsCache$;
   }
 
   /** Get all registered patients from 'users' collection */
@@ -175,7 +181,6 @@ export class MockApiService {
   // Generic helper for real-time collection updates
   private collectionToObservable(q: any): Observable<any[]> {
     return new Observable<any[]>(subscriber => {
-      console.log('Starting Firestore snapshot for query...', q);
       return onSnapshot(q, (snapshot: any) => {
         const data = snapshot.docs.map((d: any) => {
           const docData = d.data();
@@ -191,12 +196,11 @@ export class MockApiService {
             rating: docData.ratingScore ? Math.min(5, Math.ceil(docData.ratingScore / 20)) : (docData.rating ?? 4.5)
           };
         });
-        console.log(`Firestore snapshot received: ${data.length} items found.`, data);
         subscriber.next(data);
       }, (error: any) => {
         console.error('Firestore snapshot error:', error);
         subscriber.error(error);
       });
-    });
+  }).pipe(shareReplay({ bufferSize: 1, refCount: true }));
   }
 }

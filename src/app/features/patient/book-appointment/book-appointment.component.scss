@@ -13,7 +13,7 @@
 }
 
 .booking-inner {
-    max-width: 860px;
+    max-width: 960px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -168,12 +168,25 @@
 
 /* ── DOCTOR LIST ── */
 .doctor-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr;
     gap: 0.75rem;
+
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
 
     @media (max-width: 640px) {
         gap: 0.625rem;
+    }
+}
+
+.no-scrollbar {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
     }
 }
 
@@ -338,6 +351,7 @@
 }
 
 @media (max-width: 480px) {
+
     .stat-pill,
     .stat-pill-primary {
         font-size: 0.55rem;
@@ -469,10 +483,12 @@
 }
 
 @keyframes pulse {
+
     0%,
     100% {
         opacity: 1;
     }
+
     50% {
         opacity: 0.6;
     }
@@ -688,8 +704,14 @@
     position: relative;
 
     /* Hide native clear button */
-    &::-webkit-clear-button { display: none; -webkit-appearance: none; }
-    &::-webkit-inner-spin-button { display: none; }
+    &::-webkit-clear-button {
+        display: none;
+        -webkit-appearance: none;
+    }
+
+    &::-webkit-inner-spin-button {
+        display: none;
+    }
 
     /* Show native calendar picker indicator (choose icon on right) */
     &::-webkit-calendar-picker-indicator {
@@ -1040,6 +1062,7 @@
     }
 
     strong {
+
         :host-context(.dark) &,
         &.dark {
             color: white !important;
@@ -1106,6 +1129,7 @@
         opacity: 0;
         transform: translateY(16px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -1164,7 +1188,7 @@
 /* ── CONSULTATION TYPE SELECTION ── */
 .type-section {
     margin-bottom: 1.5rem;
-    
+
     label {
         display: block;
         font-size: 0.75rem;
@@ -1256,7 +1280,7 @@
             border-color: #0ea5e9;
             color: #38bdf8;
         }
-        
+
         i-lucide {
             color: #0ea5e9;
         }
@@ -1386,26 +1410,63 @@
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; backdrop-filter: blur(0px); }
-    to { opacity: 1; backdrop-filter: blur(8px); }
+    from {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+    }
+
+    to {
+        opacity: 1;
+        backdrop-filter: blur(8px);
+    }
 }
 
 @keyframes scaleUp {
-    from { opacity: 0; transform: scale(0.8) translateY(20px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
 
 @keyframes popIn {
-    0% { transform: scale(0); opacity: 0; }
-    70% { transform: scale(1.1); opacity: 1; }
-    100% { transform: scale(1); opacity: 1; }
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 
 @keyframes checkmark {
-    from { opacity: 0; transform: scale(0.5); }
-    to { opacity: 1; transform: scale(1); }
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 @keyframes ping-slow {
-    75%, 100% { transform: scale(1.8); opacity: 0; }
+
+    75%,
+    100% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
 }

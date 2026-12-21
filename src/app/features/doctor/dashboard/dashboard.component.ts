@@ -1,10 +1,11 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { LucideAngularModule } from 'lucide-angular';
 import { MockApiService } from '../../../core/services/mock-api.service';
-import { BookingService, BookedAppointment } from '../../../core/services/booking.service';
+import { BookingService, BookedAppointment, getLocalDateString } from '../../../core/services/booking.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -20,10 +21,11 @@ export class DashboardComponent implements OnInit {
   private api = inject(MockApiService);
   private bookingService = inject(BookingService);
   private authService = inject(AuthService);
+  private destroyRef = inject(DestroyRef);
 
   appointments: BookedAppointment[] = [];
   filteredAppointments: BookedAppointment[] = [];
-  selectedDate: string = new Date().toISOString().split('T')[0];
+  selectedDate: string = getLocalDateString();
   private prevDate: string = this.selectedDate;
   patientsCount$: Observable<number> = of(0);
   todayDate = new Date();
@@ -39,12 +41,14 @@ export class DashboardComponent implements OnInit {
   ngOnInit() {
     const user = this.authService.currentUser;
     if (user && user.role === 'doctor') {
-      this.bookingService.getDoctorAppointments(user.uid).subscribe(apts => {
-        this.appointments = apts;
-        this.updateStats(apts);
-        this.filterAppointments();
-        this.isLoading = false;
-      });
+      this.bookingService.getDoctorAppointments(user.uid)
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe(apts => {
+          this.appointments = apts;
+          this.updateStats(apts);
+          this.filterAppointments();
+          this.isLoading = false;
+        });
     }
   }
 
@@ -75,7 +79,7 @@ export class DashboardComponent implements OnInit {
   }
 
   private updateStats(apts: BookedAppointment[]) {
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = getLocalDateString();
     
     this.stats.todayPatients = apts.filter(a => a.date === todayStr && a.status === 'confirmed').length;
     this.stats.pendingConfirmations = apts.filter(a => a.status === 'pending').length;

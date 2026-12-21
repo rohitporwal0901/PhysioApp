@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.physioapp.app',
-  appName: 'Health Hub',
+  appName: 'HospitalAthome',
   webDir: 'dist/physio-app/browser'
 };
 

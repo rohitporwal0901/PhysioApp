@@ -17,14 +17,45 @@ export class LabServicesComponent implements OnInit {
     private api = inject(MockApiService);
     private sanitizer = inject(DomSanitizer);
     labs$: Observable<any[]> | undefined;
-    
+
     isPdfModalOpen = false;
     selectedPdfUrl: SafeResourceUrl | null = null;
+
+    private labImages = [
+        'https://images.unsplash.com/photo-1579152276503-0852bc239270?q=80&w=400&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?q=80&w=400&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1582719471384-894fbb16e074?q=80&w=400&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1518152006812-edab29b069ac?q=80&w=400&auto=format&fit=crop'
+    ];
 
     ngOnInit() {
         this.labs$ = this.api.getLabTechnicians().pipe(
             map(techs => techs.filter(t => t.active))
         );
+    }
+
+    getLabImage(lab: any, index: number): string {
+        if (lab?.image && !lab.image.includes('ui-avatars.com')) {
+            return lab.image;
+        }
+        return this.labImages[index % this.labImages.length];
+    }
+
+    onLabImgError(event: Event, index: number) {
+        const img = event.target as HTMLImageElement;
+        const fallback = this.labImages[index % this.labImages.length];
+        if (img && img.src !== fallback) {
+            img.src = fallback;
+        }
+    }
+
+    getLabDistance(lab: any): number {
+        const str = String(lab?.id || lab?.name || 'lab');
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+            hash = (hash * 31 + str.charCodeAt(i)) | 0;
+        }
+        return (Math.abs(hash) % 5) + 2;
     }
 
     callLab(phone: string) {

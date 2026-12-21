@@ -72,11 +72,11 @@ export const SUBSCRIPTION_PLANS = [
     price: 10499,
     durationMonths: 6,
     features: [
-      'All Monthly Features',
-      'Priority Support',
-      'Detailed Analytics',
-      'Customized Clinic Reports',
-      '15% Discount on Yearly'
+      'Public Profile & Directory Listing',
+      'Appointment & Agenda Management',
+      'Patient & Session Tracking',
+      'Prescription Upload & Clinical Notes',
+      'Transaction & Payment History'
     ],
     recommended: true
   },
@@ -86,11 +86,11 @@ export const SUBSCRIPTION_PLANS = [
     price: 21999,
     durationMonths: 12,
     features: [
-      'All Half-Yearly Features',
-      'Dedicated Account Manager',
-      'Advanced Marketing Tools',
-      'Custom Branding',
-      '2 Months FREE'
+      'Public Profile & Directory Listing',
+      'Appointment & Agenda Management',
+      'Patient & Session Tracking',
+      'Prescription Upload & Clinical Notes',
+      'Transaction & Payment History'
     ],
     recommended: false
   }

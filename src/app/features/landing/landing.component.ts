@@ -1,24 +1,24 @@
 import {
-    Component, inject, OnInit, OnDestroy, AfterViewInit,
-    HostListener, ChangeDetectorRef, ViewChild, ElementRef
+    Component, DestroyRef, inject, NgZone, OnInit, OnDestroy, AfterViewInit,
+    ChangeDetectorRef, ViewChild, ElementRef
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
-import { Observable, map } from 'rxjs';
+import { Observable, map, tap } from 'rxjs';
 import { MockApiService } from '../../core/services/mock-api.service';
 import { AuthService } from '../../core/services/auth.service';
 import { BookingService, BookedAppointment } from '../../core/services/booking.service';
 import { SettingsService, AppSettings } from '../../core/services/settings.service';
-import { SafePipe } from '../../shared/pipes/safe.pipe';
 import { SpecializationService, Specialty } from '../../core/services/specialization.service';
 import { LegalModalComponent } from '../../shared/components/legal-modal/legal-modal.component';
 
 @Component({
     selector: 'app-landing',
     standalone: true,
-    imports: [CommonModule, FormsModule, RouterModule, LucideAngularModule, SafePipe, LegalModalComponent],
+    imports: [CommonModule, FormsModule, RouterModule, LucideAngularModule, LegalModalComponent],
     templateUrl: './landing.component.html',
     styleUrl: './landing.component.scss'
 })
@@ -30,6 +30,11 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     private bookingService = inject(BookingService);
     private settingsService = inject(SettingsService);
     private specializationService = inject(SpecializationService);
+    private ngZone = inject(NgZone);
+    private destroyRef = inject(DestroyRef);
+    private scrollHandler?: () => void;
+    private counterTimers: any[] = [];
+    private scrollAnimTimeout: any;
 
     doctors$: Observable<any[]> | undefined;
     labs$: Observable<any[]> | undefined;
@@ -68,26 +73,20 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     private heroImageInterval: any;
     heroImages = [
         {
-            url: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop',
-            label: 'Expert Doctor Consultation',
-            caption: 'Personalised care by board-certified specialists'
+            url: 'assets/hero/doctor-care.jpg',
+            label: 'Expert Medical Care',
+            caption: 'Trusted doctors across all medical specialties'
         },
         {
-            url: 'https://images.unsplash.com/photo-1551190822-a9333d879b1f?q=80&w=1200&auto=format&fit=crop',
-            label: 'Advanced Diagnostics',
-            caption: 'Cutting-edge diagnostic tools for accurate results'
+            url: 'assets/hero/slide-2.jpg',
+            label: '24/7 Video Consultation',
+            caption: 'Connect with verified specialists in minutes'
         },
         {
-            url: 'https://images.unsplash.com/photo-1530026405186-ed1f139313f3?q=80&w=1200&auto=format&fit=crop',
-            label: 'Preventive Healthcare',
-            caption: 'Regular health check-ups for a healthier tomorrow'
-        },
-        {
-            url: 'https://images.unsplash.com/photo-1666214280429-8d828f79eed6?q=80&w=1200&auto=format&fit=crop',
-            label: 'Specialist Care',
-            caption: 'Access top specialists across every medical field'
-        },
-
+            url: 'assets/hero/slide-3.jpg',
+            label: 'Home Lab Diagnostics',
+            caption: 'Certified sample pickup & digital reports'
+        }
     ];
 
     private labImages = [
@@ -174,10 +173,10 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     ];
 
     testimonials = [
-        { name: 'Priya Sharma', role: 'Working Professional', rating: 5, text: 'I consulted a cardiologist on HealthHub and was diagnosed early. The doctor was thorough, explained everything clearly and my health has improved dramatically.', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop' },
+        { name: 'Priya Sharma', role: 'Working Professional', rating: 5, text: 'I consulted a cardiologist on HospitalAthome and was diagnosed early. The doctor was thorough, explained everything clearly and my health has improved dramatically.', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop' },
         { name: 'Ramesh Gupta', role: 'Business Owner', rating: 5, text: 'Booking an appointment took 2 minutes. The doctor was on time, the consultation was excellent and my diabetes is now well under control. Highly recommend!', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop' },
-        { name: 'Neha Verma', role: 'School Teacher', rating: 5, text: 'Found a top dermatologist in my city through HealthHub. The skin condition I\'d struggled with for years was resolved in just 4 weeks. Truly life-changing!', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop' },
-        { name: 'Arjun Mehta', role: 'Software Engineer', rating: 5, text: 'My mother needed a neurologist urgently. HealthHub connected us with a specialist same day. The care and follow-up were outstanding. Couldn\'t be more grateful.', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop' },
+        { name: 'Neha Verma', role: 'School Teacher', rating: 5, text: 'Found a top dermatologist in my city through HospitalAthome. The skin condition I\'d struggled with for years was resolved in just 4 weeks. Truly life-changing!', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop' },
+        { name: 'Arjun Mehta', role: 'Software Engineer', rating: 5, text: 'My mother needed a neurologist urgently. HospitalAthome connected us with a specialist same day. The care and follow-up were outstanding. Couldn\'t be more grateful.', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop' },
         { name: 'Sunita Rao', role: 'Retired Civil Servant', rating: 5, text: 'The senior citizen health programme connected me with a caring geriatrician. Regular check-ups, medication reminders and follow-ups — all managed seamlessly. 10/10.', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop' },
     ];
 
@@ -205,16 +204,11 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     ];
 
     socialLinks = [
-        { icon: 'instagram', label: 'Instagram', url: 'https://instagram.com/healthhub' },
-        { icon: 'twitter', label: 'Twitter', url: 'https://twitter.com/healthhub' },
-        { icon: 'linkedin', label: 'LinkedIn', url: 'https://linkedin.com/company/healthhub' },
-        { icon: 'youtube', label: 'YouTube', url: 'https://youtube.com/healthhub' },
+        { icon: 'instagram', label: 'Instagram', url: 'https://instagram.com/hospitalathome' },
+        { icon: 'twitter', label: 'Twitter', url: 'https://twitter.com/hospitalathome' },
+        { icon: 'linkedin', label: 'LinkedIn', url: 'https://linkedin.com/company/hospitalathome' },
+        { icon: 'youtube', label: 'YouTube', url: 'https://youtube.com/hospitalathome' },
     ];
-
-    @HostListener('window:scroll')
-    onScroll() {
-        this.navScrolled = window.scrollY > 30;
-    }
 
     ngOnInit() {
         this.doctors$ = this.api.getDoctors().pipe(
@@ -222,53 +216,75 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
                 .filter(doc => doc.active)
                 .sort((a, b) => (b.ratingScore || 0) - (a.ratingScore || 0))
                 .slice(0, 10)
-            )
+        ),
+            tap(() => this.scheduleScrollAnimations())
         );
         this.labs$ = this.api.getLabTechnicians().pipe(
-            map(labs => labs.filter(lab => lab.active))
+            map(labs => labs.filter(lab => lab.active)),
+            tap(() => this.scheduleScrollAnimations())
         );
         this.specialties$ = this.specializationService.getSpecialties();
-        // Re-trigger observer whenever doctors load
-        this.doctors$.subscribe(() => {
-            setTimeout(() => this.setupScrollAnimations(), 200);
-        });
-        this.labs$.subscribe(() => {
-            setTimeout(() => this.setupScrollAnimations(), 200);
-        });
 
-        this.feedbacks$ = this.bookingService.getLatestFeedbacks(6);
-        this.feedbacks$.subscribe(feedbacks => {
-            if (feedbacks && feedbacks.length > 0) {
-                this.feedbackCount = feedbacks.length;
-            }
-        });
+        this.feedbacks$ = this.bookingService.getLatestFeedbacks(6).pipe(
+            tap(feedbacks => {
+                if (feedbacks && feedbacks.length > 0) {
+                    this.feedbackCount = feedbacks.length;
+                }
+            })
+        );
 
-        this.settingsService.settings$.subscribe(settings => {
-            if (settings) {
-                this.heroVideoSettings = settings.heroVideo;
-            }
-        });
+        this.settingsService.settings$
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe(settings => {
+                if (settings) {
+                    this.heroVideoSettings = settings.heroVideo;
+                }
+            });
 
         this.startTestimonialRotation();
         this.startHeroImageRotation();
 
         // Manage auth checking state
-        this.authService.currentUser$.subscribe(user => {
-            if (user !== undefined) {
-                this.isAuthChecking = false;
-                this.cdr.markForCheck();
-            }
-        });
+        this.authService.currentUser$
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe(user => {
+                if (user !== undefined) {
+                    this.isAuthChecking = false;
+                    this.cdr.markForCheck();
+                }
+            });
     }
 
     ngAfterViewInit() {
         this.setupScrollAnimations();
+        this.ngZone.runOutsideAngular(() => {
+            this.scrollHandler = () => {
+                const isScrolled = window.scrollY > 30;
+                if (isScrolled !== this.navScrolled) {
+                    this.ngZone.run(() => {
+                        this.navScrolled = isScrolled;
+                        this.cdr.markForCheck();
+                    });
+                }
+            };
+            window.addEventListener('scroll', this.scrollHandler, { passive: true });
+        });
     }
 
     ngOnDestroy() {
         this.observers.forEach(o => o.disconnect());
         clearInterval(this.testimonialInterval);
         clearInterval(this.heroImageInterval);
+        clearTimeout(this.scrollAnimTimeout);
+        this.counterTimers.forEach(t => clearInterval(t));
+        if (this.scrollHandler) {
+            window.removeEventListener('scroll', this.scrollHandler);
+        }
+    }
+
+    private scheduleScrollAnimations() {
+        clearTimeout(this.scrollAnimTimeout);
+        this.scrollAnimTimeout = setTimeout(() => this.setupScrollAnimations(), 150);
     }
 
     private setupScrollAnimations() {
@@ -295,40 +311,56 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     animateCounters() {
-        this.statCounters.forEach(stat => {
-            if (stat.animated) return;
-            stat.animated = true;
-            const duration = 2000;
-            const steps = 70;
-            const stepVal = stat.numericValue / steps;
-            let current = 0;
-            const timer = setInterval(() => {
-                current = Math.min(current + stepVal, stat.numericValue);
-                stat.current = Math.floor(current);
+            this.ngZone.runOutsideAngular(() => {
+                this.statCounters.forEach(stat => {
+                    if (stat.animated) return;
+                    stat.animated = true;
+                    const duration = 1200;
+                    const steps = 30;
+                    const stepVal = stat.numericValue / steps;
+                    let current = 0;
+                    const timer = setInterval(() => {
+                        current = Math.min(current + stepVal, stat.numericValue);
+                        const nextVal = Math.floor(current);
+                        if (nextVal !== stat.current) {
+                            this.ngZone.run(() => {
+                                stat.current = nextVal;
+                                this.cdr.markForCheck();
+                            });
+                        }
+                        if (current >= stat.numericValue) clearInterval(timer);
+                    }, duration / steps);
+                    this.counterTimers.push(timer);
+                });
+            });
+        }
+
+    startTestimonialRotation() {
+            this.testimonialInterval = setInterval(() => {
+                this.activeTestimonial = (this.activeTestimonial + 1) % this.feedbackCount;
                 this.cdr.markForCheck();
-                if (current >= stat.numericValue) clearInterval(timer);
-            }, duration / steps);
+            }, 4500);
+        }
+
+    startHeroImageRotation() {
+        clearInterval(this.heroImageInterval);
+        this.ngZone.runOutsideAngular(() => {
+            this.heroImageInterval = setInterval(() => {
+                this.ngZone.run(() => {
+                    this.activeHeroImage = (this.activeHeroImage + 1) % this.heroImages.length;
+                    this.cdr.markForCheck();
+                });
+            }, 4200);
         });
     }
 
-    startTestimonialRotation() {
-        this.testimonialInterval = setInterval(() => {
-            this.activeTestimonial = (this.activeTestimonial + 1) % this.feedbackCount;
-            this.cdr.markForCheck();
-        }, 4500);
-    }
-
-    startHeroImageRotation() {
-        // Disabled since we are now using a YouTube Video iframe
-        // this.heroImageInterval = setInterval(() => {
-        //     this.activeHeroImage = (this.activeHeroImage + 1) % this.heroImages.length;
-        //     this.cdr.markForCheck();
-        // }, 3800);
+    nextHeroImage() {
+        this.goToHeroImage((this.activeHeroImage + 1) % this.heroImages.length);
     }
 
     goToHeroImage(i: number) {
-        this.activeHeroImage = i;
-        clearInterval(this.heroImageInterval);
+            this.activeHeroImage = i;
+            clearInterval(this.heroImageInterval);
         this.startHeroImageRotation();
     }
 
@@ -455,6 +487,28 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     onTestImgError(event: any, name: string) {
-        event.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=4F46E5&color=fff`;
+        event.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=0d9488&color=fff`;
+    }
+
+    getDisplayTestimonials(realFeedbacks: any[] | null): any[] {
+        const real = (realFeedbacks || []).slice(0, 3).map(fb => ({
+            rating: fb.feedback?.rating || 5,
+            text: fb.feedback?.comment || 'Exceptional service and care.',
+            name: fb.patientName || 'Verified Patient',
+            subtitle: fb.doctorName ? `Patient of Dr. ${fb.doctorName}` : `Treated for ${fb.type || 'Care'}`,
+            avatar: fb.patientImage || 'https://randomuser.me/api/portraits/women/32.jpg',
+            date: fb.feedback?.createdAt?.toDate ? fb.feedback.createdAt.toDate() : null
+        }));
+        if (real.length >= 3) return real;
+        const needed = 3 - real.length;
+        const fallback = this.testimonials.slice(0, needed).map(t => ({
+            rating: t.rating,
+            text: t.text,
+            name: t.name,
+            subtitle: t.role,
+            avatar: t.avatar,
+            date: null
+        }));
+        return [...real, ...fallback];
     }
 }
