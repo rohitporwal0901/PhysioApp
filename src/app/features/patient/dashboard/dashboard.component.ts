@@ -1,6 +1,7 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { MockApiService } from '../../../core/services/mock-api.service';
 import { BookingService, BookedAppointment } from '../../../core/services/booking.service';
@@ -11,7 +12,7 @@ import { LucideAngularModule } from 'lucide-angular';
 @Component({
   selector: 'app-patient-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterModule, LucideAngularModule],
+  imports: [CommonModule, FormsModule, RouterModule, LucideAngularModule],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })
@@ -23,8 +24,17 @@ export class DashboardComponent implements OnInit {
 
   doctors$: Observable<any[]> | null = null;
   upcomingAppointments: BookedAppointment[] = [];
+  recentAppointments: BookedAppointment[] = [];
   patientName = 'Guest';
+  userFullName = 'Guest';
+  userLocation = '';
   isLoading = true;
+
+  // Search & specialty filter state
+  searchQuery = '';
+  selectedSpecialty = 'All';
+  private cachedSpecKey = '';
+  private cachedSpecs: string[] = ['All'];
 
   // Unsplash doctor profile image collection
   private doctorImages = [
@@ -38,11 +48,13 @@ export class DashboardComponent implements OnInit {
   ngOnInit() {
     const user = this.authService.currentUser;
     if (user) {
-      this.patientName = user.fullName.split(' ')[0];
+      this.userFullName = user.fullName || 'Guest';
+      this.patientName = this.userFullName.split(' ')[0];
+      this.userLocation = (user as any)?.city || '';
 
       const appointments$ = this.bookingService.getPatientAppointments(user.uid);
 
-      // Show only doctors with whom the patient has booked an appointment
+      // Show only doctors with whom the patient has booked an appointment (same data as before)
       this.doctors$ = combineLatest([this.api.getDoctors(), appointments$]).pipe(
         map(([doctors, appointments]) => {
           const bookedDoctorIds = new Set(
@@ -58,10 +70,16 @@ export class DashboardComponent implements OnInit {
       appointments$
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe(appointments => {
-          // Show both pending (awaiting doctor confirmation) and confirmed upcoming sessions
+          // Pending & confirmed upcoming sessions
           this.upcomingAppointments = appointments
             .filter(apt => apt.status === 'pending' || apt.status === 'confirmed')
             .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+
+          // Past completed / cancelled appointments for "Recent appointment" list
+          this.recentAppointments = appointments
+            .filter(apt => apt.status === 'completed' || apt.status === 'cancelled')
+            .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
           this.isLoading = false;
         });
     } else {
@@ -95,11 +113,99 @@ export class DashboardComponent implements OnInit {
     }
   }
 
+  get userInitials(): string {
+    const parts = (this.userFullName || 'G').trim().split(' ').filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return (parts[0]?.[0] || 'G').toUpperCase();
+  }
+
+  get nextAppointment(): BookedAppointment | null {
+    return this.upcomingAppointments.length > 0 ? this.upcomingAppointments[0] : null;
+  }
+
+  get otherUpcomingAppointments(): BookedAppointment[] {
+    return this.upcomingAppointments.length > 1 ? this.upcomingAppointments.slice(1) : [];
+  }
+
   getDoctorImage(doc: any, index: number): string {
-    if (doc.image && !doc.image.includes('ui-avatars.com')) {
+    if (doc?.image && !doc.image.includes('ui-avatars.com')) {
       return doc.image;
     }
     return this.doctorImages[index % this.doctorImages.length];
+  }
+
+  getAppointmentImage(apt: any, index: number): string {
+    if (apt?.doctorImage && !apt.doctorImage.includes('ui-avatars.com')) {
+      return apt.doctorImage;
+    }
+    return this.doctorImages[index % this.doctorImages.length];
+  }
+
+  onDoctorImgError(event: Event, index: number) {
+    const img = event.target as HTMLImageElement;
+    const fallback = this.doctorImages[index % this.doctorImages.length];
+    if (img && img.src !== fallback) {
+      img.src = fallback;
+    }
+  }
+
+  getConsultationFee(doc: any): number {
+    const fee = parseFloat(doc?.consultationFee ?? '0');
+    return isNaN(fee) ? 0 : fee;
+  }
+
+  formatDoctorName(name?: string): string {
+    const clean = (name || 'Doctor').trim();
+    return /^dr\.?\s/i.test(clean) ? clean : `Dr. ${clean}`;
+  }
+
+  getRelativeDayLabel(dateStr: string): string {
+    if (!dateStr) return '';
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const target = new Date(dateStr + 'T00:00:00');
+    const diff = Math.round((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+    if (diff === 0) return 'Today';
+    if (diff === 1) return 'Tomorrow';
+    if (diff > 1) return `In ${diff} days`;
+    if (diff === -1) return 'Yesterday';
+    return '';
+  }
+
+  getUniqueSpecialties(doctors: any[]): string[] {
+    const key = doctors.map(d => (d.specialization || '').trim()).join('|');
+    if (key === this.cachedSpecKey) return this.cachedSpecs;
+    this.cachedSpecKey = key;
+    const set = new Set<string>();
+    for (const d of doctors) {
+      const s = (d.specialization || '').trim();
+      if (s) set.add(s);
+    }
+    this.cachedSpecs = ['All', ...Array.from(set)];
+    return this.cachedSpecs;
+  }
+
+  filterDoctors(doctors: any[]): any[] {
+    const q = this.searchQuery.trim().toLowerCase();
+    return doctors.filter(doc => {
+      const spec = (doc.specialization || '').trim();
+      const specOk = this.selectedSpecialty === 'All' || spec.toLowerCase() === this.selectedSpecialty.toLowerCase();
+      if (!specOk) return false;
+      if (!q) return true;
+      return (doc.fullName || '').toLowerCase().includes(q) || spec.toLowerCase().includes(q);
+    });
+  }
+
+  trackBySpec(_index: number, spec: string): string {
+    return spec;
+  }
+
+  trackByDocId(_index: number, doc: any): string {
+    return doc.id || doc.uid || doc.fullName;
+  }
+
+  trackByAptId(_index: number, apt: BookedAppointment): string {
+    return apt.id || `${apt.date}-${apt.time}-${apt.doctorId}`;
   }
 
   encodeURIComponent(str: string): string {

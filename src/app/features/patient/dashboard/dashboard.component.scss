@@ -2,13 +2,20 @@
   display: block;
 }
 
-.apk-card,
-.apk-tile {
+.apk-card {
   transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-.apk-card:active,
-.apk-tile:active {
+.apk-card:active {
   transform: scale(0.985);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

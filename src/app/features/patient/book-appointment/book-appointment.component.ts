@@ -37,9 +37,17 @@ export class BookAppointmentComponent implements OnInit {
 
   // Booking State
   currentStep = 1;
+  bookingStage: 'date' | 'slot' = 'date';
+  profileTab: 'appointment' | 'details' | 'reviews' = 'appointment';
   selectedDoctor: any = null;
   selectedDate: string = getLocalDateString();
   private prevDate: string = this.selectedDate;
+
+  // Month Calendar Grid State (for Image 1 style calendar)
+  calendarViewYear: number = new Date().getFullYear();
+  calendarViewMonth: number = new Date().getMonth();
+  monthGridDays: Array<{ dateStr: string; dayNum: number; isCurrentMonth: boolean; isPast: boolean; isToday: boolean } | null> = [];
+  readonly weekDayHeaders = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
   selectedTimeSlot: string | null = null;
   bookedSlots: string[] = [];
   bookingError = '';
@@ -221,6 +229,78 @@ export class BookAppointmentComponent implements OnInit {
       map(docs => docs.filter(doc => doc.active))
     );
     this.rebuildCalendarDays();
+    this.rebuildMonthGrid();
+  }
+
+  private rebuildMonthGrid() {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todayStr = this.formatLocalDate(today);
+
+    const firstOfMonth = new Date(this.calendarViewYear, this.calendarViewMonth, 1);
+    // Monday-first offset: Sun(0) -> 6, Mon(1) -> 0, Tue(2) -> 1 ...
+    const startOffset = (firstOfMonth.getDay() + 6) % 7;
+    const daysInMonth = new Date(this.calendarViewYear, this.calendarViewMonth + 1, 0).getDate();
+
+    const grid: Array<{ dateStr: string; dayNum: number; isCurrentMonth: boolean; isPast: boolean; isToday: boolean } | null> = [];
+    for (let i = 0; i < startOffset; i++) {
+      grid.push(null);
+    }
+    for (let day = 1; day <= daysInMonth; day++) {
+      const d = new Date(this.calendarViewYear, this.calendarViewMonth, day);
+      d.setHours(0, 0, 0, 0);
+      const dateStr = this.formatLocalDate(d);
+      grid.push({
+        dateStr,
+        dayNum: day,
+        isCurrentMonth: true,
+        isPast: d < today,
+        isToday: dateStr === todayStr
+      });
+    }
+    this.monthGridDays = grid;
+  }
+
+  get monthViewLabel(): string {
+    const d = new Date(this.calendarViewYear, this.calendarViewMonth, 1);
+    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  }
+
+  get canGoPrevMonth(): boolean {
+    const today = new Date();
+    return (
+      this.calendarViewYear > today.getFullYear() ||
+      (this.calendarViewYear === today.getFullYear() && this.calendarViewMonth > today.getMonth())
+    );
+  }
+
+  shiftMonth(delta: number) {
+    if (delta < 0 && !this.canGoPrevMonth) return;
+    const next = new Date(this.calendarViewYear, this.calendarViewMonth + delta, 1);
+    this.calendarViewYear = next.getFullYear();
+    this.calendarViewMonth = next.getMonth();
+    this.rebuildMonthGrid();
+  }
+
+  pickMonthDate(dateStr: string, isPast: boolean) {
+    if (isPast) return;
+    this.selectedDate = dateStr;
+    this.onDateChange(dateStr);
+  }
+
+  goToSlotStep() {
+    if (!this.selectedDate) return;
+    this.bookingStage = 'slot';
+    this.refreshBookedSlots();
+  }
+
+  backToDateStep() {
+    this.bookingStage = 'date';
+    this.bookingError = '';
+  }
+
+  trackByGridIndex(index: number): number {
+    return index;
   }
 
   getDoctorImage(doc: any, index?: number): string {
@@ -262,7 +342,18 @@ export class BookAppointmentComponent implements OnInit {
   selectDoctor(doc: any) {
     if (doc.available === false) return;
     this.selectedDoctor = doc;
+    this.bookingStage = 'date';
+    this.profileTab = 'appointment';
+    this.selectedTimeSlot = null;
+    this.bookingError = '';
+    this.notesError = '';
     this.setDefaultConsultationType();
+    if (this.selectedDate) {
+      const d = new Date(this.selectedDate + 'T00:00:00');
+      this.calendarViewYear = d.getFullYear();
+      this.calendarViewMonth = d.getMonth();
+    }
+    this.rebuildMonthGrid();
     this.syncCalendarToSelectedDate();
     this.currentStep = 2;
     this.refreshBookedSlots();
@@ -493,10 +584,16 @@ export class BookAppointmentComponent implements OnInit {
   }
 
   goBack() {
+    if (this.currentStep === 2 && this.bookingStage === 'slot') {
+      this.bookingStage = 'date';
+      this.bookingError = '';
+      return;
+    }
     if (this.currentStep > 1) {
       if (this.currentStep === 2) {
         this.selectedDoctor = null;
         this.selectedTimeSlot = null;
+        this.bookingStage = 'date';
       }
       this.currentStep--;
     }
