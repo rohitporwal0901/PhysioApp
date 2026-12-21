@@ -32,11 +32,31 @@ export class AdminLayoutComponent implements OnInit {
   isMobileMenuOpen = false;
   currentRole = 'Admin';
   pageTitle = 'Dashboard';
+  mobileBottomTabs: Array<{ label: string; icon: string; path: string }> = [];
+
+  private readonly patientTabs = [
+    { label: 'Home', icon: 'home', path: '/patient/dashboard' },
+    { label: 'Book', icon: 'calendar-plus', path: '/patient/book-appointment' },
+    { label: 'Sessions', icon: 'activity', path: '/patient/sessions' },
+    { label: 'Labs', icon: 'flask-conical', path: '/patient/lab-services' },
+    { label: 'Profile', icon: 'user', path: '/patient/profile' },
+  ];
+
+  private readonly doctorTabs = [
+    { label: 'Home', icon: 'home', path: '/doctor/dashboard' },
+    { label: 'Agenda', icon: 'calendar', path: '/doctor/agenda' },
+    { label: 'Patients', icon: 'users', path: '/doctor/patients' },
+    { label: 'Earnings', icon: 'receipt', path: '/doctor/transactions' },
+    { label: 'Profile', icon: 'user', path: '/doctor/profile' },
+  ];
 
   ngOnInit() {
     this.authService.currentUser$.subscribe(user => {
       if (user) {
         this.currentRole = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+        this.updateBottomTabs(user.role);
+      } else {
+        this.mobileBottomTabs = [];
       }
     });
 
@@ -68,6 +88,20 @@ export class AdminLayoutComponent implements OnInit {
 
   get userRole() {
     return this.authService.currentUser?.role;
+  }
+
+  private updateBottomTabs(role: string) {
+    if (role === 'patient') {
+      this.mobileBottomTabs = this.patientTabs;
+    } else if (role === 'doctor') {
+      this.mobileBottomTabs = this.doctorTabs;
+    } else {
+      this.mobileBottomTabs = [];
+    }
+  }
+
+  trackByTabPath(_index: number, tab: { path: string }): string {
+    return tab.path;
   }
 
   get daysRemaining(): number {
@@ -107,76 +141,76 @@ export class AdminLayoutComponent implements OnInit {
     this.isLoading = true;
 
     try {
-        const currentUser = this.authService.currentUser;
-        if (!currentUser) return;
+      const currentUser = this.authService.currentUser;
+      if (!currentUser) return;
 
-        // 1. Open Razorpay popup
-        let paymentResponse: any;
-        try {
-            paymentResponse = await this.paymentService.openRazorpay({
-                amount: this.selectedPlan.price,
-                name: 'HospitalAthome',
-                description: `${this.selectedPlan.name} — Subscription Renewal`,
-                bookingType: 'subscription',
-                metadata: {
-                    planType: this.selectedPlan.type,
-                    userType: currentUser.role as any
-                },
-                prefill: {
-                    name: currentUser.fullName,
-                    email: currentUser.email
-                }
-            });
-        } catch (payErr: any) {
-            // User cancelled — exit silently
-            this.isLoading = false;
-            return;
-        }
-
-        // --- PAYMENT SUCCESSFUL, SHOW PROCESSING OVERLAY ---
-        this.isLoading = false;
-        this.isPaymentProcessing = true;
-
-        const expiryDate = this.paymentService.calculateExpiryDate(this.selectedPlan.type);
-
-        await this.paymentService.verifyAndRecordPayment({
-            razorpay_order_id: paymentResponse.razorpay_order_id,
-            razorpay_payment_id: paymentResponse.razorpay_payment_id,
-            razorpay_signature: paymentResponse.razorpay_signature,
-            bookingType: 'subscription',
-            userId: currentUser.uid,
-            userType: currentUser.role as any,
-            userName: currentUser.fullName,
+      // 1. Open Razorpay popup
+      let paymentResponse: any;
+      try {
+        paymentResponse = await this.paymentService.openRazorpay({
+          amount: this.selectedPlan.price,
+          name: 'HospitalAthome',
+          description: `${this.selectedPlan.name} — Subscription Renewal`,
+          bookingType: 'subscription',
+          metadata: {
             planType: this.selectedPlan.type,
-            amount: this.selectedPlan.price
+            userType: currentUser.role as any
+          },
+          prefill: {
+            name: currentUser.fullName,
+            email: currentUser.email
+          }
         });
+      } catch (payErr: any) {
+        // User cancelled — exit silently
+        this.isLoading = false;
+        return;
+      }
 
-        await this.authService.updateProfile(currentUser.uid, {
-            subscription: {
-                plan: this.selectedPlan.type,
-                startDate: new Date(),
-                expiryDate: expiryDate,
-                status: 'active'
-            }
-        });
+      // --- PAYMENT SUCCESSFUL, SHOW PROCESSING OVERLAY ---
+      this.isLoading = false;
+      this.isPaymentProcessing = true;
 
-        // --- SHOW SUCCESS ANIMATION ---
-        this.isPaymentProcessing = false;
-        this.isPaymentSuccess = true;
-        
-        setTimeout(() => {
-            this.isRenewing = false;
-            this.isPaymentSuccess = false;
-            this.selectedPlan = null;
-        }, 2500);
+      const expiryDate = this.paymentService.calculateExpiryDate(this.selectedPlan.type);
+
+      await this.paymentService.verifyAndRecordPayment({
+        razorpay_order_id: paymentResponse.razorpay_order_id,
+        razorpay_payment_id: paymentResponse.razorpay_payment_id,
+        razorpay_signature: paymentResponse.razorpay_signature,
+        bookingType: 'subscription',
+        userId: currentUser.uid,
+        userType: currentUser.role as any,
+        userName: currentUser.fullName,
+        planType: this.selectedPlan.type,
+        amount: this.selectedPlan.price
+      });
+
+      await this.authService.updateProfile(currentUser.uid, {
+        subscription: {
+          plan: this.selectedPlan.type,
+          startDate: new Date(),
+          expiryDate: expiryDate,
+          status: 'active'
+        }
+      });
+
+      // --- SHOW SUCCESS ANIMATION ---
+      this.isPaymentProcessing = false;
+      this.isPaymentSuccess = true;
+
+      setTimeout(() => {
+        this.isRenewing = false;
+        this.isPaymentSuccess = false;
+        this.selectedPlan = null;
+      }, 2500);
 
     } catch (err) {
-        console.error('Renewal failed', err);
-        this.isPaymentProcessing = false;
+      console.error('Renewal failed', err);
+      this.isPaymentProcessing = false;
     } finally {
-        if (this.isLoading) {
-            this.isLoading = false;
-        }
+      if (this.isLoading) {
+        this.isLoading = false;
+      }
     }
   }
 }

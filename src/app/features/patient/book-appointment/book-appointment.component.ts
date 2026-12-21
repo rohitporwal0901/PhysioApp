@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -43,6 +43,9 @@ export class BookAppointmentComponent implements OnInit {
   selectedTimeSlot: string | null = null;
   bookedSlots: string[] = [];
   bookingError = '';
+  notesError = '';
+  @ViewChild('notesInput') notesInput?: ElementRef<HTMLTextAreaElement>;
+  @ViewChild('specialtyScroll') specialtyScroll?: ElementRef<HTMLDivElement>;
   isProcessing = false;
   isPaymentProcessing = false;
   isPaymentSuccess = false;
@@ -57,6 +60,157 @@ export class BookAppointmentComponent implements OnInit {
 
   selectedConsultationType = '';
 
+  // UI Filter & Calendar State
+  searchQuery = '';
+  selectedSpecialty = 'All';
+  calendarOffsetDays = 0;
+  calendarDays: Array<{ dateStr: string; dayShort: string; dayNum: number; monthShort: string; isToday: boolean }> = [];
+  private _lastOffsetForCalendar = -1;
+
+  private rebuildCalendarDays() {
+    if (this._lastOffsetForCalendar === this.calendarOffsetDays && this.calendarDays.length > 0) {
+      return;
+    }
+    this._lastOffsetForCalendar = this.calendarOffsetDays;
+    const days: Array<{ dateStr: string; dayShort: string; dayNum: number; monthShort: string; isToday: boolean }> = [];
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todayStr = this.formatLocalDate(today);
+
+    for (let i = 0; i < 14; i++) {
+      const d = new Date(today);
+      d.setDate(today.getDate() + this.calendarOffsetDays + i);
+      const dateStr = this.formatLocalDate(d);
+      days.push({
+        dateStr,
+        dayShort: d.toLocaleDateString('en-US', { weekday: 'short' }),
+        dayNum: d.getDate(),
+        monthShort: d.toLocaleDateString('en-US', { month: 'short' }),
+        isToday: dateStr === todayStr
+      });
+    }
+    this.calendarDays = days;
+  }
+
+  trackByDateStr(_index: number, item: { dateStr: string }): string {
+    return item.dateStr;
+  }
+
+  trackBySpecName(_index: number, item: { name: string }): string {
+    return item.name;
+  }
+
+  trackByDoctorId(_index: number, doc: any): string {
+    return doc.id || doc.uid || doc.fullName;
+  }
+
+  private specialtyIconMap: Record<string, { icon: string; colorClass: string; bgClass: string }> = {
+    cardiology: { icon: 'heart-pulse', colorClass: 'text-rose-500 dark:text-rose-400', bgClass: 'bg-rose-500/10 border-rose-500/20' },
+    neurology: { icon: 'brain', colorClass: 'text-amber-500 dark:text-amber-400', bgClass: 'bg-amber-500/10 border-amber-500/20' },
+    orthopedics: { icon: 'bone', colorClass: 'text-sky-500 dark:text-sky-400', bgClass: 'bg-sky-500/10 border-sky-500/20' },
+    physiotherapy: { icon: 'accessibility', colorClass: 'text-emerald-500 dark:text-emerald-400', bgClass: 'bg-emerald-500/10 border-emerald-500/20' },
+    dermatology: { icon: 'sparkles', colorClass: 'text-violet-500 dark:text-violet-400', bgClass: 'bg-violet-500/10 border-violet-500/20' },
+    pediatrics: { icon: 'baby', colorClass: 'text-pink-500 dark:text-pink-400', bgClass: 'bg-pink-500/10 border-pink-500/20' },
+    dental: { icon: 'smile', colorClass: 'text-cyan-500 dark:text-cyan-400', bgClass: 'bg-cyan-500/10 border-cyan-500/20' },
+    gynecology: { icon: 'heart', colorClass: 'text-fuchsia-500 dark:text-fuchsia-400', bgClass: 'bg-fuchsia-500/10 border-fuchsia-500/20' },
+  };
+
+  get calendarMonthLabel(): string {
+    if (!this.selectedDate) return '';
+    const d = new Date(this.selectedDate + 'T00:00:00');
+    return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  }
+
+  get patientFirstName(): string {
+    return (this.patientName || 'Guest').split(' ')[0];
+  }
+
+  get userInitials(): string {
+    const parts = (this.patientName || 'P').trim().split(' ').filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return (parts[0]?.[0] || 'P').toUpperCase();
+  }
+
+  private formatLocalDate(d: Date): string {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  selectCalendarDay(dateStr: string) {
+    if (dateStr < this.minDate) return;
+    this.selectedDate = dateStr;
+    this.onDateChange();
+  }
+
+  shiftCalendarWeek(delta: number) {
+    const next = this.calendarOffsetDays + delta;
+    this.calendarOffsetDays = Math.max(0, next);
+    this.rebuildCalendarDays();
+  }
+
+  getUniqueSpecialties(doctors: any[]): Array<{ name: string; icon: string; colorClass: string; bgClass: string }> {
+    const seen = new Set<string>();
+    const list: Array<{ name: string; icon: string; colorClass: string; bgClass: string }> = [
+      {
+        name: 'All',
+        icon: 'layout-grid',
+        colorClass: 'text-emerald-600 dark:text-emerald-400',
+        bgClass: 'bg-emerald-500/10 border-emerald-500/25'
+      }
+    ];
+
+    for (const doc of doctors) {
+      const raw = (doc.specialization || doc.specialty || '').trim();
+      if (!raw) continue;
+      const key = raw.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      const matched = Object.entries(this.specialtyIconMap).find(([k]) => key.includes(k))?.[1] || {
+        icon: 'stethoscope',
+        colorClass: 'text-primary-600 dark:text-primary-400',
+        bgClass: 'bg-primary-500/10 border-primary-500/20'
+      };
+      list.push({ name: raw, ...matched });
+    }
+    return list;
+  }
+
+  filterDoctors(doctors: any[]): any[] {
+    const q = this.searchQuery.trim().toLowerCase();
+    return doctors.filter(doc => {
+      const spec = (doc.specialization || doc.specialty || '').trim();
+      const specMatch = this.selectedSpecialty === 'All' || spec.toLowerCase() === this.selectedSpecialty.toLowerCase();
+      if (!specMatch) return false;
+      if (!q) return true;
+      const name = (doc.fullName || doc.name || '').toLowerCase();
+      return name.includes(q) || spec.toLowerCase().includes(q);
+    });
+  }
+
+  resetFilters() {
+    this.searchQuery = '';
+    this.selectedSpecialty = 'All';
+  }
+
+  scrollSpecialties(direction: 'left' | 'right') {
+    const el = this.specialtyScroll?.nativeElement;
+    if (!el) return;
+    const step = 280;
+    el.scrollBy({ left: direction === 'right' ? step : -step, behavior: 'smooth' });
+  }
+
+  onCategoryWheel(event: WheelEvent) {
+    const el = this.specialtyScroll?.nativeElement;
+    if (!el || el.scrollWidth <= el.clientWidth) return;
+    if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+      event.preventDefault();
+      el.scrollLeft += event.deltaY;
+    }
+  }
+
   ngOnInit() {
     if (!this.authService.isLoggedIn || this.authService.userRole !== 'patient') {
       this.router.navigate(['/login']);
@@ -65,6 +219,7 @@ export class BookAppointmentComponent implements OnInit {
     this.doctors$ = this.api.getDoctors().pipe(
       map(docs => docs.filter(doc => doc.active))
     );
+    this.rebuildCalendarDays();
   }
 
   getDoctorImage(doc: any, index?: number): string {
@@ -157,6 +312,12 @@ export class BookAppointmentComponent implements OnInit {
     }
   }
 
+  onNotesChange() {
+    if (this.notesError && this.patientNotes.trim().length >= 10) {
+      this.notesError = '';
+    }
+  }
+
   async confirmBooking() {
     if (!this.selectedTimeSlot || !this.selectedDoctor) return;
 
@@ -170,10 +331,20 @@ export class BookAppointmentComponent implements OnInit {
     }
 
     if (!this.patientNotes || this.patientNotes.trim().length < 10) {
-      this.bookingError = 'Please provide a brief description of your problem (at least 10 characters).';
+      this.notesError = 'Please describe your problem in at least 10 characters.';
+      this.bookingError = '';
+      this.toast.warning(this.notesError, 'Note Required');
       this.isProcessing = false;
+      setTimeout(() => {
+        const el = this.notesInput?.nativeElement;
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.focus({ preventScroll: true });
+        }
+      }, 60);
       return;
     }
+    this.notesError = '';
 
     // ── Pre-check slot & doctor availability BEFORE taking payment ──
     const slotCheck = await this.bookingService.validateSlotBeforePayment(

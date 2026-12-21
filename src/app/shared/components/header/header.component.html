@@ -3,8 +3,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="relative flex items-center justify-between xl:grid xl:grid-cols-12 lg:gap-8 h-16 gap-2">
 
-            <!-- Mobile menu button -->
-            <div class="flex items-center lg:hidden">
+            <!-- Mobile menu button (hidden when bottom nav is active) -->
+            <div *ngIf="showMenuButton" class="flex items-center lg:hidden">
                 <button (click)="toggleMenu.emit()" type="button"
                     class="inline-flex items-center justify-center p-2 rounded-md text-slate-400 dark:text-slate-500 hover:text-slate-500 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
                     aria-expanded="false">
@@ -20,7 +20,7 @@
             </div>
 
             <!-- Page Title (Mobile) -->
-            <div class="flex items-center lg:hidden flex-1 justify-start ml-2 min-w-0">
+            <div class="flex items-center lg:hidden flex-1 justify-start min-w-0" [class.ml-2]="showMenuButton">
                 <span class="text-base sm:text-lg font-bold text-slate-800 dark:text-white transition-colors truncate">{{ pageTitle }}</span>
             </div>
 

@@ -20,6 +20,7 @@ export class HeaderComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
 
   @Input() pageTitle: string = 'Dashboard';
+  @Input() showMenuButton: boolean = true;
   @Output() toggleMenu = new EventEmitter<void>();
 
   isDarkMode: boolean = true;

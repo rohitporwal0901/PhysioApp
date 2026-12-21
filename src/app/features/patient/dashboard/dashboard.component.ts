@@ -58,25 +58,40 @@ export class DashboardComponent implements OnInit {
       appointments$
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe(appointments => {
-        // Show both pending (awaiting doctor confirmation) and confirmed upcoming sessions
-        this.upcomingAppointments = appointments
-          .filter(apt => apt.status === 'pending' || apt.status === 'confirmed')
-          .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-        this.isLoading = false;
-      });
+          // Show both pending (awaiting doctor confirmation) and confirmed upcoming sessions
+          this.upcomingAppointments = appointments
+            .filter(apt => apt.status === 'pending' || apt.status === 'confirmed')
+            .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+          this.isLoading = false;
+        });
     } else {
       this.doctors$ = of([]);
       this.isLoading = false;
     }
   }
 
+  get greeting(): string {
+    const hour = new Date().getHours();
+    if (hour < 12) return 'Good Morning';
+    if (hour < 17) return 'Good Afternoon';
+    return 'Good Evening';
+  }
+
+  get confirmedCount(): number {
+    return this.upcomingAppointments.filter(apt => apt.status === 'confirmed').length;
+  }
+
+  get pendingCount(): number {
+    return this.upcomingAppointments.filter(apt => apt.status === 'pending').length;
+  }
+
   getStatusClass(status: string): string {
     switch (status) {
-      case 'confirmed': return 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400';
-      case 'pending': return 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400';
-      case 'cancelled': return 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400';
-      case 'completed': return 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400';
-      default: return 'bg-slate-100 text-slate-700 dark:bg-slate-900/30 dark:text-slate-400';
+      case 'confirmed': return 'bg-emerald-500/15 text-emerald-700 border border-emerald-500/25 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25';
+      case 'pending': return 'bg-amber-500/15 text-amber-700 border border-amber-500/25 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25';
+      case 'cancelled': return 'bg-red-500/15 text-red-700 border border-red-500/25 dark:bg-red-500/15 dark:text-red-300 dark:border-red-400/25';
+      case 'completed': return 'bg-sky-500/15 text-sky-700 border border-sky-500/25 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-400/25';
+      default: return 'bg-slate-500/15 text-slate-700 border border-slate-500/20 dark:bg-slate-500/20 dark:text-slate-300 dark:border-slate-500/25';
     }
   }
 
