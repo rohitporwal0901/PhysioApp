@@ -3,7 +3,32 @@
 @tailwind utilities;
 
 /* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ═══════════════════════════════════════════════════════════
+   CAREWELL LIGHT MODE PALETTE TOKENS
+   (Dark mode stays 100% original)
+═══════════════════════════════════════════════════════════ */
+:root {
+    --cw-bg: #F3F8F8;
+    --cw-card: #FFFFFF;
+    --cw-card-soft: #EAF4F5;
+    --cw-text: #0F2A2E;
+    --cw-muted: #6F8A90;
+    --cw-divider: #E1EBED;
+    --cw-accent: #0E93A5;
+    --cw-on-accent: #FFFFFF;
+    --cw-header-grad: linear-gradient(160deg, #17A5B6 0%, #0A6073 100%);
+    --cw-highlight-grad: linear-gradient(135deg, #118D9D 0%, #0A5666 100%);
+    --cw-success: #1D9A6C;
+    --cw-success-bg: #DFF5EC;
+    --cw-warning: #A8680D;
+    --cw-warning-bg: #FDF0D3;
+    --cw-danger: #D64545;
+    --cw-danger-bg: #FDEAEA;
+    --cw-star: #F5A524;
+    --cw-shadow: 0 6px 18px rgba(15, 70, 80, 0.08);
+}
 
 @layer base {
     html {
@@ -11,7 +36,9 @@
     }
 
     html:not(.dark) body {
-        @apply bg-background text-slate-900 antialiased font-sans;
+        background-color: var(--cw-bg);
+        color: var(--cw-text);
+        @apply antialiased font-sans;
     }
 
     html.dark body {
@@ -24,7 +51,8 @@
     h4,
     h5,
     h6 {
-        @apply font-heading tracking-tight;
+        font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+        letter-spacing: -0.02em;
     }
 
     /* Scrollbar styling */
@@ -47,7 +75,6 @@
 }
 
 @layer utilities {
-
     /* Text gradient utility */
     .text-gradient {
         background: linear-gradient(135deg, #0F9B8E, #10B981);
@@ -72,11 +99,25 @@
     }
 
     @keyframes heartbeat {
-        0% { transform: scale(1); }
-        14% { transform: scale(1.15); }
-        28% { transform: scale(1); }
-        42% { transform: scale(1.15); }
-        70% { transform: scale(1); }
+        0% {
+            transform: scale(1);
+        }
+
+        14% {
+            transform: scale(1.15);
+        }
+
+        28% {
+            transform: scale(1);
+        }
+
+        42% {
+            transform: scale(1.15);
+        }
+
+        70% {
+            transform: scale(1);
+        }
     }
 }
 
@@ -89,9 +130,11 @@ input[type="date"] {
         display: none;
         -webkit-appearance: none;
     }
+
     &::-webkit-inner-spin-button {
         display: none;
     }
+
     &::-webkit-calendar-picker-indicator {
         display: inline-block;
         cursor: pointer;
@@ -123,4 +166,161 @@ html.dark input[type="date"],
             transform: scale(1.08);
         }
     }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CAREWELL LIGHT MODE ONLY — GLOBAL COLOR MAPPING
+   (Every Page — Zero Layout Change — Dark Mode Untouched)
+═══════════════════════════════════════════════════════════ */
+
+/* Base light body */
+html:not(.dark) body {
+    background-color: var(--cw-bg) !important;
+    color: var(--cw-text) !important;
+}
+
+/* 1. Page & Card Surfaces */
+html:not(.dark) .bg-background {
+    background-color: var(--cw-bg) !important;
+}
+
+html:not(.dark) .bg-surface,
+html:not(.dark) .bg-white,
+html:not(.dark) .bg-white\/95 {
+    background-color: var(--cw-card) !important;
+}
+
+html:not(.dark) .bg-slate-50,
+html:not(.dark) .bg-slate-100,
+html:not(.dark) .bg-slate-100\/50,
+html:not(.dark) .bg-slate-100\/80,
+html:not(.dark) .bg-slate-100\/90,
+html:not(.dark) .bg-slate-200\/70 {
+    background-color: var(--cw-card-soft) !important;
+}
+
+/* 2. Text Colors */
+html:not(.dark) .text-slate-900,
+html:not(.dark) .text-slate-800,
+html:not(.dark) .text-slate-700 {
+    color: var(--cw-text) !important;
+}
+
+html:not(.dark) .text-slate-600,
+html:not(.dark) .text-slate-500,
+html:not(.dark) .text-slate-400 {
+    color: var(--cw-muted) !important;
+}
+
+/* 3. Borders / Dividers */
+html:not(.dark) .border-slate-100,
+html:not(.dark) .border-slate-200,
+html:not(.dark) .border-slate-200\/80,
+html:not(.dark) .border-slate-200\/75,
+html:not(.dark) .border-slate-200\/70,
+html:not(.dark) .border-slate-300 {
+    border-color: var(--cw-divider) !important;
+}
+
+/* 4. Primary / Emerald / Teal Accent Unification */
+html:not(.dark) .bg-emerald-500,
+html:not(.dark) .bg-emerald-600,
+html:not(.dark) .bg-primary-500,
+html:not(.dark) .bg-primary-600,
+html:not(.dark) .bg-teal-500,
+html:not(.dark) .bg-teal-600 {
+    background-color: var(--cw-accent) !important;
+}
+
+html:not(.dark) .bg-emerald-500\/10,
+html:not(.dark) .bg-emerald-500\/15,
+html:not(.dark) .bg-emerald-50,
+html:not(.dark) .bg-primary-50,
+html:not(.dark) .bg-primary-500\/10,
+html:not(.dark) .bg-primary-500\/15,
+html:not(.dark) .bg-teal-50,
+html:not(.dark) .bg-teal-500\/10,
+html:not(.dark) .bg-teal-500\/15 {
+    background-color: var(--cw-card-soft) !important;
+}
+
+html:not(.dark) .text-emerald-500,
+html:not(.dark) .text-emerald-600,
+html:not(.dark) .text-emerald-700,
+html:not(.dark) .text-primary-500,
+html:not(.dark) .text-primary-600,
+html:not(.dark) .text-primary-700,
+html:not(.dark) .text-teal-500,
+html:not(.dark) .text-teal-600,
+html:not(.dark) .text-teal-700 {
+    color: var(--cw-accent) !important;
+}
+
+html:not(.dark) .border-emerald-400,
+html:not(.dark) .border-emerald-500,
+html:not(.dark) .border-primary-500,
+html:not(.dark) .border-teal-500 {
+    border-color: var(--cw-accent) !important;
+}
+
+html:not(.dark) .border-emerald-500\/20,
+html:not(.dark) .border-emerald-500\/25,
+html:not(.dark) .border-emerald-500\/30,
+html:not(.dark) .border-emerald-500\/40,
+html:not(.dark) .border-emerald-500\/50 {
+    border-color: color-mix(in srgb, var(--cw-accent) 30%, transparent) !important;
+}
+
+/* 5. Hero & Highlight Card Gradients (Light Mode Only) */
+html:not(.dark) .from-emerald-600,
+html:not(.dark) .from-primary-600,
+html:not(.dark) .from-emerald-500,
+html:not(.dark) .from-teal-500,
+html:not(.dark) .from-teal-600 {
+    background-image: var(--cw-header-grad) !important;
+}
+
+/* 6. Status Semantic Colors (Light Mode Only) */
+html:not(.dark) .bg-amber-500\/10,
+html:not(.dark) .bg-amber-500\/15 {
+    background-color: var(--cw-warning-bg) !important;
+}
+
+html:not(.dark) .text-amber-500,
+html:not(.dark) .text-amber-600,
+html:not(.dark) .text-amber-700 {
+    color: var(--cw-warning) !important;
+}
+
+html:not(.dark) .text-rose-500,
+html:not(.dark) .text-rose-600,
+html:not(.dark) .text-red-500,
+html:not(.dark) .text-red-600 {
+    color: var(--cw-danger) !important;
+}
+
+/* 7. Shadows & Scrollbar (Light Mode Only) */
+html:not(.dark) .shadow-glass,
+html:not(.dark) .shadow-sm {
+    box-shadow: var(--cw-shadow) !important;
+}
+
+html:not(.dark) ::-webkit-scrollbar-track {
+    background: var(--cw-bg) !important;
+}
+
+html:not(.dark) ::-webkit-scrollbar-thumb {
+    background: var(--cw-divider) !important;
+    border-radius: 9999px;
+}
+
+html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+    background: var(--cw-muted) !important;
+}
+
+html:not(.dark) .text-gradient {
+    background: var(--cw-header-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }

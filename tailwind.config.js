@@ -12,37 +12,37 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          50: '#edfaf8',
-          100: '#d1f4ef',
-          200: '#a8e9de',
-          300: '#6fd8ca',
-          400: '#3cc0b0',
-          500: '#0F9B8E', // Core teal — updated from design
-          600: '#0d8679',
-          700: '#0b6e64',
-          800: '#0a5750',
-          900: '#09413c',
-          950: '#071f1c',
+          50: '#EAF4F5',
+          100: '#D4ECEF',
+          200: '#A6DAE1',
+          300: '#6BC5D2',
+          400: '#2FC0D2', // Carewell Dark Accent
+          500: '#0E93A5', // Carewell Light Primary Accent
+          600: '#118D9D',
+          700: '#0A6073',
+          800: '#0A5666',
+          900: '#0F5C68',
+          950: '#072E37',
         },
         secondary: {
-          400: '#34D399',
-          500: '#10B981', // Emerald green
-          600: '#059669',
+          400: '#2FC0D2',
+          500: '#0E93A5',
+          600: '#0A6073',
         },
         accent: {
-          400: '#38bdf8',
-          500: '#0ea5e9', // Sky blue
-          600: '#0284c7',
+          400: '#2FC0D2',
+          500: '#0E93A5',
+          600: '#0A6073',
         },
-        surface: '#ffffff',
-        background: '#f0faf9',     // light teal tint
-        darkbg: '#0d1f1e',     // very dark teal
-        darkcard: '#152928',
+        surface: '#FFFFFF',
+        background: '#F3F8F8', // Carewell Light BG
+        darkbg: '#0d1f1e',     // Original Dark BG
+        darkcard: '#152928',   // Original Dark Card
         status: {
-          success: '#10B981',
-          warning: '#f59e0b',
-          danger: '#ef4444',
-          info: '#0ea5e9',
+          success: '#1D9A6C',
+          warning: '#A8680D',
+          danger: '#D64545',
+          info: '#0E93A5',
         }
       },
       boxShadow: {

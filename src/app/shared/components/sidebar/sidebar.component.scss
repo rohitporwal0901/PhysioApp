@@ -2,7 +2,7 @@
   @media (max-width: 1023px) {
     border-radius: 0 2rem 2rem 0;
     height: 100%;
-    
+
     .logo-container {
       height: calc(4rem + env(safe-area-inset-top, 0px));
       padding-top: env(safe-area-inset-top, 0px);
@@ -21,7 +21,7 @@
 nav a {
   &.active-link {
     background: linear-gradient(to right, rgba(15, 155, 142, 0.08), transparent);
-    
+
     &::before {
       content: '';
       position: absolute;
@@ -32,5 +32,14 @@ nav a {
       background: #0F9B8E;
       border-radius: 0 4px 4px 0;
     }
+  }
+}
+
+:host-context(html:not(.dark)) nav a.active-link {
+  background: color-mix(in srgb, var(--cw-accent) 12%, transparent);
+  color: var(--cw-accent) !important;
+
+  &::before {
+    background: var(--cw-accent);
   }
 }

@@ -65,10 +65,10 @@ export class SidebarComponent {
 
   get roleColorClasses(): string {
     switch (this.effectiveRole.toLowerCase()) {
-      case 'doctor': return 'from-secondary-500 to-secondary-600';
-      case 'patient': return 'from-accent-500 to-accent-600';
-      case 'lab': return 'from-indigo-500 to-indigo-600';
-      default: return 'from-primary-500 to-primary-600';
+      case 'doctor': return 'from-primary-600 to-primary-700';
+      case 'patient': return 'from-primary-600 to-primary-700';
+      case 'lab': return 'from-primary-600 to-primary-700';
+      default: return 'from-primary-600 to-primary-700';
     }
   }
 
