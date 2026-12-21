@@ -10,7 +10,8 @@
                 <!-- Greeting Header -->
                 <div class="flex items-center justify-between gap-3 pt-1">
                     <div>
-                        <h2 class="text-2xl sm:text-[26px] font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+                        <h2
+                            class="text-2xl sm:text-[26px] font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
                             Hello {{ patientFirstName }}
                         </h2>
                         <p class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-0.5">
@@ -27,11 +28,9 @@
                 <div class="relative flex items-center">
                     <i-lucide name="search"
                         class="w-4 h-4 text-slate-400 absolute left-4 pointer-events-none z-10"></i-lucide>
-                    <input type="text" [(ngModel)]="searchQuery"
-                        placeholder="Search doctor or specialty..."
+                    <input type="text" [(ngModel)]="searchQuery" placeholder="Search doctor or specialty..."
                         class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-sm transition-all" />
-                    <button *ngIf="searchQuery" (click)="searchQuery = ''"
-                        type="button"
+                    <button *ngIf="searchQuery" (click)="searchQuery = ''" type="button"
                         class="absolute right-3.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-slate-300 dark:hover:bg-slate-600">
                         <i-lucide name="x" class="w-3.5 h-3.5"></i-lucide>
                     </button>
@@ -40,19 +39,15 @@
                 <!-- Horizontal Specialty Category Cards (with Web Arrows & Wheel Scroll) -->
                 <div class="relative group/cat">
                     <!-- Left Scroll Arrow (Desktop/Web) -->
-                    <button type="button"
-                        (click)="scrollSpecialties('left')"
-                        aria-label="Scroll specialties left"
+                    <button type="button" (click)="scrollSpecialties('left')" aria-label="Scroll specialties left"
                         class="hidden sm:flex items-center justify-center w-9 h-9 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-lg absolute -left-3 top-1/2 -translate-y-1/2 z-10 hover:border-emerald-500 hover:text-emerald-500 active:scale-95 transition-all">
                         <i-lucide name="chevron-left" class="w-4 h-4"></i-lucide>
                     </button>
 
-                    <div #specialtyScroll
-                        (wheel)="onCategoryWheel($event)"
+                    <div #specialtyScroll (wheel)="onCategoryWheel($event)"
                         class="flex gap-3 overflow-x-auto no-scrollbar scroll-smooth pb-1 px-1">
                         <button *ngFor="let spec of getUniqueSpecialties(doctors); trackBy: trackBySpecName"
-                            type="button"
-                            (click)="selectedSpecialty = spec.name"
+                            type="button" (click)="selectedSpecialty = spec.name"
                             class="specialty-tile flex-shrink-0 w-[104px] sm:w-[116px] rounded-[22px] p-3.5 flex flex-col items-center justify-center gap-2.5 border transition-all active:scale-95"
                             [ngClass]="selectedSpecialty === spec.name
                                 ? 'bg-emerald-500/15 border-emerald-500 shadow-lg shadow-emerald-500/15 dark:bg-emerald-500/15'
@@ -69,9 +64,7 @@
                     </div>
 
                     <!-- Right Scroll Arrow (Desktop/Web) -->
-                    <button type="button"
-                        (click)="scrollSpecialties('right')"
-                        aria-label="Scroll specialties right"
+                    <button type="button" (click)="scrollSpecialties('right')" aria-label="Scroll specialties right"
                         class="hidden sm:flex items-center justify-center w-9 h-9 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-lg absolute -right-3 top-1/2 -translate-y-1/2 z-10 hover:border-emerald-500 hover:text-emerald-500 active:scale-95 transition-all">
                         <i-lucide name="chevron-right" class="w-4 h-4"></i-lucide>
                     </button>
@@ -83,13 +76,12 @@
                         <h3 class="text-[17px] sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
                             Top Doctors
                         </h3>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                        <span
+                            class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
                             {{ filterDoctors(doctors).length }}
                         </span>
                     </div>
-                    <button *ngIf="searchQuery || selectedSpecialty !== 'All'"
-                        type="button"
-                        (click)="resetFilters()"
+                    <button *ngIf="searchQuery || selectedSpecialty !== 'All'" type="button" (click)="resetFilters()"
                         class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
                         View All
                     </button>
@@ -107,13 +99,12 @@
                         <div class="flex items-center gap-3.5">
                             <!-- Circular Doctor Avatar -->
                             <div class="relative w-16 h-16 flex-shrink-0">
-                                <img [src]="getDoctorImage(doc, i)"
-                                    (error)="onDoctorImgError($event, doc, i)"
-                                    loading="lazy"
-                                    decoding="async"
+                                <img [src]="getDoctorImage(doc, i)" (error)="onDoctorImgError($event, doc, i)"
+                                    loading="lazy" decoding="async"
                                     class="w-16 h-16 rounded-full object-cover object-top bg-emerald-500/15 ring-2 ring-emerald-500/30 shadow-md"
                                     [alt]="doc.fullName" />
-                                <span class="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-[#1a2232]"
+                                <span
+                                    class="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-[#1a2232]"
                                     [ngClass]="doc.available !== false ? 'bg-emerald-500' : 'bg-slate-400'">
                                 </span>
                             </div>
@@ -121,10 +112,12 @@
                             <!-- Info Column -->
                             <div class="flex-1 min-w-0">
                                 <div class="flex items-center gap-1.5">
-                                    <h4 class="text-[15.5px] font-extrabold text-slate-900 dark:text-white truncate leading-snug">
+                                    <h4
+                                        class="text-[15.5px] font-extrabold text-slate-900 dark:text-white truncate leading-snug">
                                         {{ doc.fullName }}
                                     </h4>
-                                    <i-lucide name="badge-check" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i-lucide>
+                                    <i-lucide name="badge-check"
+                                        class="w-4 h-4 text-emerald-500 flex-shrink-0"></i-lucide>
                                 </div>
                                 <p class="text-xs font-medium text-slate-500 dark:text-slate-400 truncate mt-0.5">
                                     {{ doc.specialization || doc.specialty }}
@@ -132,7 +125,8 @@
 
                                 <!-- Bottom Meta Row (like Dribbble reference) -->
                                 <div class="flex items-center justify-between gap-2 mt-2.5">
-                                    <div class="flex items-center gap-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                                    <div
+                                        class="flex items-center gap-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                                         <span class="inline-flex items-center gap-1">
                                             <i-lucide name="award" class="w-3.5 h-3.5 text-slate-400"></i-lucide>
                                             {{ doc.experience ?? '8+' }} Yrs
@@ -143,8 +137,10 @@
                                         </span>
                                     </div>
 
-                                    <span class="inline-flex items-center gap-1 text-xs font-extrabold text-slate-800 dark:text-slate-100">
-                                        <i-lucide name="star" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i-lucide>
+                                    <span
+                                        class="inline-flex items-center gap-1 text-xs font-extrabold text-slate-800 dark:text-slate-100">
+                                        <i-lucide name="star"
+                                            class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i-lucide>
                                         {{ doc.rating || 4.9 }}
                                     </span>
                                 </div>
@@ -163,7 +159,8 @@
                 <!-- Empty filtered state -->
                 <div *ngIf="filterDoctors(doctors).length === 0"
                     class="py-14 px-6 text-center bg-white dark:bg-[#1a2232] rounded-[24px] border border-dashed border-slate-300 dark:border-slate-700">
-                    <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                    <div
+                        class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                         <i-lucide name="search-x" class="w-7 h-7 text-slate-400"></i-lucide>
                     </div>
                     <h4 class="text-base font-extrabold text-slate-800 dark:text-white">No specialists found</h4>
@@ -182,7 +179,8 @@
                 <div class="space-y-4 animate-pulse">
                     <div class="h-12 rounded-2xl bg-slate-200 dark:bg-slate-800"></div>
                     <div class="flex gap-3 overflow-hidden">
-                        <div *ngFor="let i of [1,2,3]" class="w-28 h-24 rounded-[22px] bg-slate-200 dark:bg-slate-800 flex-shrink-0"></div>
+                        <div *ngFor="let i of [1,2,3]"
+                            class="w-28 h-24 rounded-[22px] bg-slate-200 dark:bg-slate-800 flex-shrink-0"></div>
                     </div>
                     <div class="space-y-3">
                         <div *ngFor="let i of [1,2,3]" class="h-24 rounded-[22px] bg-slate-200 dark:bg-slate-800"></div>
@@ -198,16 +196,20 @@
             <div class="step2-apk-shell fade-in-up">
 
                 <!-- Top Full-Bleed Doctor Hero Banner -->
-                <div class="doc-hero-banner relative overflow-hidden rounded-t-[28px] h-64 sm:h-72 bg-gradient-to-br from-emerald-500 to-teal-700 shadow-xl shadow-emerald-900/25">
+                <div
+                    class="doc-hero-banner relative overflow-hidden rounded-t-[28px] h-64 sm:h-72 bg-gradient-to-br from-emerald-500 to-teal-700 shadow-xl shadow-emerald-900/25">
                     <!-- Full-width crisp portrait -->
-                    <img [src]="getDoctorImage(selectedDoctor)"
-                        (error)="onDoctorImgError($event, selectedDoctor)"
+                    <img [src]="getDoctorImage(selectedDoctor)" (error)="onDoctorImgError($event, selectedDoctor)"
                         class="absolute inset-0 w-full h-full object-cover object-top"
                         [alt]="selectedDoctor.fullName" />
 
                     <!-- Subtle top & bottom gradient scrims for crisp contrast -->
-                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-slate-950/75"></div>
-                    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-emerald-950/60 to-transparent"></div>
+                    <div
+                        class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-slate-950/75">
+                    </div>
+                    <div
+                        class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-emerald-950/60 to-transparent">
+                    </div>
 
                     <!-- Floating Top Controls -->
                     <div class="relative z-10 flex items-center justify-between p-4">
@@ -224,7 +226,8 @@
 
                     <!-- Availability pill at bottom-left above sheet overlap -->
                     <div class="absolute bottom-10 left-4 z-10">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-[10.5px] font-bold text-white">
+                        <span
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-[10.5px] font-bold text-white">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                             Verified Specialist
                         </span>
@@ -232,35 +235,42 @@
                 </div>
 
                 <!-- Overlapping Dark Sleek Booking Sheet -->
-                <div class="booking-sheet -mt-7 relative z-20 rounded-[28px] bg-white dark:bg-[#141c28] border border-slate-200/80 dark:border-slate-700/70 p-5 sm:p-6 shadow-2xl">
+                <div
+                    class="booking-sheet -mt-7 relative z-20 rounded-[28px] bg-white dark:bg-[#141c28] border border-slate-200/80 dark:border-slate-700/70 p-5 sm:p-6 shadow-2xl">
 
                     <!-- Doctor Title & Rating -->
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0">
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+                            <h2
+                                class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
                                 {{ selectedDoctor.fullName }}
                             </h2>
                             <p class="text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
                                 {{ selectedDoctor.specialization || selectedDoctor.specialty }}
                             </p>
                         </div>
-                        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/25 flex-shrink-0">
+                        <div
+                            class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/25 flex-shrink-0">
                             <i-lucide name="star" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i-lucide>
-                            <span class="text-xs font-black text-amber-600 dark:text-amber-300">{{ selectedDoctor.rating || 4.9 }}</span>
+                            <span class="text-xs font-black text-amber-600 dark:text-amber-300">{{ selectedDoctor.rating
+                                || 4.9 }}</span>
                         </div>
                     </div>
 
                     <!-- Quick Metadata Chips -->
                     <div class="flex flex-wrap items-center gap-2 mt-3">
-                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <span
+                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                             <i-lucide name="clock" class="w-3 h-3 text-emerald-500"></i-lucide>
                             45 Min
                         </span>
-                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <span
+                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                             <i-lucide name="award" class="w-3 h-3 text-sky-500"></i-lucide>
                             {{ selectedDoctor.experience ?? '8+' }} Yrs Exp
                         </span>
-                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+                        <span
+                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
                             <i-lucide name="user-check" class="w-3 h-3"></i-lucide>
                             {{ patientName }}
                         </span>
@@ -273,17 +283,16 @@
                                 Appointment
                             </h3>
                             <div class="flex items-center gap-1.5">
-                                <button type="button"
-                                    (click)="shiftCalendarWeek(-7)"
+                                <button type="button" (click)="shiftCalendarWeek(-7)"
                                     [disabled]="calendarOffsetDays === 0"
                                     class="w-7 h-7 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 disabled:opacity-35 active:scale-95 transition-all">
                                     <i-lucide name="chevron-left" class="w-4 h-4"></i-lucide>
                                 </button>
-                                <span class="text-xs font-bold text-slate-700 dark:text-slate-200 min-w-[92px] text-center">
+                                <span
+                                    class="text-xs font-bold text-slate-700 dark:text-slate-200 min-w-[92px] text-center">
                                     {{ calendarMonthLabel }}
                                 </span>
-                                <button type="button"
-                                    (click)="shiftCalendarWeek(7)"
+                                <button type="button" (click)="shiftCalendarWeek(7)"
                                     class="w-7 h-7 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 active:scale-95 transition-all">
                                     <i-lucide name="chevron-right" class="w-4 h-4"></i-lucide>
                                 </button>
@@ -292,8 +301,7 @@
 
                         <!-- Scrollable Pill Dates (matching Screen 2 reference) -->
                         <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
-                            <button *ngFor="let day of calendarDays; trackBy: trackByDateStr"
-                                type="button"
+                            <button *ngFor="let day of calendarDays; trackBy: trackByDateStr" type="button"
                                 (click)="selectCalendarDay(day.dateStr)"
                                 class="flex-shrink-0 w-[54px] h-[72px] rounded-full flex flex-col items-center justify-center gap-1 transition-all active:scale-95 border"
                                 [ngClass]="selectedDate === day.dateStr
@@ -309,152 +317,167 @@
                             </button>
                         </div>
 
-                        <!-- Optional Jump-to-date native input -->
-                        <div class="mt-2.5 flex items-center justify-end">
-                            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 hover:text-emerald-500 cursor-pointer relative">
-                                <i-lucide name="calendar-range" class="w-3.5 h-3.5"></i-lucide>
-                                <span>Pick custom date</span>
-                                <input type="date" [(ngModel)]="selectedDate" [min]="minDate"
-                                    (ngModelChange)="onDateChange()"
-                                    class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Consultation Type Toggle -->
-                    <div class="mt-4" *ngIf="selectedDoctor">
-                        <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-2 uppercase tracking-wider">
-                            Consultation Type
-                        </label>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <ng-container *ngIf="(selectedDoctor.consultationType || '').toLowerCase() === 'both'; else singleType">
-                                <button type="button" (click)="selectedConsultationType = 'In Person'"
-                                    class="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl text-xs font-extrabold border transition-all active:scale-95"
-                                    [ngClass]="selectedConsultationType === 'In Person'
-                                        ? 'bg-emerald-500 text-white border-emerald-400 shadow-md shadow-emerald-500/25'
-                                        : 'bg-slate-100 dark:bg-[#1e2736] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'">
-                                    <i-lucide name="user" class="w-4 h-4"></i-lucide>
-                                    In Person
-                                </button>
-                                <button type="button" (click)="selectedConsultationType = 'Online'"
-                                    class="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl text-xs font-extrabold border transition-all active:scale-95"
-                                    [ngClass]="selectedConsultationType === 'Online'
-                                        ? 'bg-emerald-500 text-white border-emerald-400 shadow-md shadow-emerald-500/25'
-                                        : 'bg-slate-100 dark:bg-[#1e2736] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'">
-                                    <i-lucide name="video" class="w-4 h-4"></i-lucide>
-                                    Online
-                                </button>
-                            </ng-container>
-                            <ng-template #singleType>
-                                <div class="col-span-2 flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">
-                                    <i-lucide [name]="(selectedDoctor.consultationType || '').toLowerCase().includes('online') ? 'video' : 'user'"
-                                        class="w-4 h-4"></i-lucide>
-                                    <span>{{ selectedDoctor.consultationType || 'In Person' }} Consultation (Recommended)</span>
+                                <!-- Selected Date Display + Jump-to-date native input -->
+                                <div class="mt-2.5 flex items-center justify-between gap-2 relative">
+                                    <span
+                                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-[#1e2736] border border-slate-200/80 dark:border-slate-700/70 text-[11px] font-bold text-slate-700 dark:text-slate-200">
+                                        <i-lucide name="calendar-check" class="w-3.5 h-3.5 text-emerald-500"></i-lucide>
+                                        <span>{{ formattedDate }}</span>
+                                    </span>
+                                    <button type="button" (click)="openCustomDatePicker()"
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-[11.5px] font-bold text-emerald-600 dark:text-emerald-400 active:scale-95 transition-all">
+                                        <i-lucide name="calendar-range" class="w-3.5 h-3.5"></i-lucide>
+                                        <span>Pick custom date</span>
+                                    </button>
+                                    <input #customDateInput type="date" [(ngModel)]="selectedDate" [min]="minDate"
+                                        class="absolute right-0 bottom-0 w-px h-px opacity-0 pointer-events-none"
+                                        tabindex="-1" aria-hidden="true" />
                                 </div>
-                            </ng-template>
                         </div>
-                    </div>
 
-                    <!-- Available Time Slots -->
-                    <div class="mt-5">
-                        <div class="flex items-center justify-between mb-2.5">
-                            <label class="text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-                                Time Slots
+                        <!-- Consultation Type Toggle -->
+                        <div class="mt-4" *ngIf="selectedDoctor">
+                            <label
+                                class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-2 uppercase tracking-wider">
+                                Consultation Type
                             </label>
-                            <span *ngIf="selectedTimeSlot" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
-                                Selected: {{ selectedTimeSlot }}
-                            </span>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <ng-container
+                                    *ngIf="(selectedDoctor.consultationType || '').toLowerCase() === 'both'; else singleType">
+                                    <button type="button" (click)="selectedConsultationType = 'In Person'"
+                                        class="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl text-xs font-extrabold border transition-all active:scale-95"
+                                        [ngClass]="selectedConsultationType === 'In Person'
+                                        ? 'bg-emerald-500 text-white border-emerald-400 shadow-md shadow-emerald-500/25'
+                                        : 'bg-slate-100 dark:bg-[#1e2736] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'">
+                                        <i-lucide name="user" class="w-4 h-4"></i-lucide>
+                                        In Person
+                                    </button>
+                                    <button type="button" (click)="selectedConsultationType = 'Online'"
+                                        class="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl text-xs font-extrabold border transition-all active:scale-95"
+                                        [ngClass]="selectedConsultationType === 'Online'
+                                        ? 'bg-emerald-500 text-white border-emerald-400 shadow-md shadow-emerald-500/25'
+                                        : 'bg-slate-100 dark:bg-[#1e2736] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'">
+                                        <i-lucide name="video" class="w-4 h-4"></i-lucide>
+                                        Online
+                                    </button>
+                                </ng-container>
+                                <ng-template #singleType>
+                                    <div
+                                        class="col-span-2 flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">
+                                        <i-lucide
+                                            [name]="(selectedDoctor.consultationType || '').toLowerCase().includes('online') ? 'video' : 'user'"
+                                            class="w-4 h-4"></i-lucide>
+                                        <span>{{ selectedDoctor.consultationType || 'In Person' }} Consultation
+                                            (Recommended)</span>
+                                    </div>
+                                </ng-template>
+                            </div>
                         </div>
-                        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
-                            <button *ngFor="let slot of availableTimeSlots"
-                                type="button"
-                                (click)="selectTimeSlot(slot)"
-                                [disabled]="isSlotBooked(slot)"
-                                class="py-2.5 px-2 rounded-2xl text-[12px] font-bold border transition-all active:scale-95 flex flex-col items-center justify-center leading-tight"
-                                [ngClass]="isSlotBooked(slot)
+
+                        <!-- Available Time Slots -->
+                        <div class="mt-5">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <label
+                                    class="text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                    Time Slots
+                                </label>
+                                <span *ngIf="selectedTimeSlot"
+                                    class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                                    Selected: {{ selectedTimeSlot }}
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                                <button *ngFor="let slot of availableTimeSlots" type="button"
+                                    (click)="selectTimeSlot(slot)" [disabled]="isSlotBooked(slot)"
+                                    class="py-2.5 px-2 rounded-2xl text-[12px] font-bold border transition-all active:scale-95 flex flex-col items-center justify-center leading-tight"
+                                    [ngClass]="isSlotBooked(slot)
                                     ? 'bg-slate-100/60 dark:bg-[#1a202c] border-slate-200/60 dark:border-slate-800 text-slate-400 dark:text-slate-600 line-through cursor-not-allowed'
                                     : (selectedTimeSlot === slot
                                         ? 'bg-emerald-500 border-emerald-400 text-white shadow-lg shadow-emerald-500/30'
                                         : 'bg-slate-100/90 dark:bg-[#1e2736] border-slate-200/80 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 hover:border-emerald-500/50')">
-                                <span>{{ slot }}</span>
-                                <span *ngIf="isSlotBooked(slot)" class="text-[9px] font-bold no-underline mt-0.5 text-slate-400 dark:text-slate-600"
-                                    style="text-decoration: none;">
-                                    Booked
-                                </span>
-                            </button>
+                                    <span>{{ slot }}</span>
+                                    <span *ngIf="isSlotBooked(slot)"
+                                        class="text-[9px] font-bold no-underline mt-0.5 text-slate-400 dark:text-slate-600"
+                                        style="text-decoration: none;">
+                                        Booked
+                                    </span>
+                                </button>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- About / Complaint Note -->
-                    <div class="mt-5">
-                        <div class="flex items-center justify-between mb-2">
-                            <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-                                About / Symptoms
-                            </label>
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full transition-colors"
-                                [ngClass]="patientNotes.trim().length >= 10
+                        <!-- About / Complaint Note -->
+                        <div class="mt-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <label
+                                    class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                    About / Symptoms
+                                </label>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full transition-colors"
+                                    [ngClass]="patientNotes.trim().length >= 10
                                     ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
                                     : (notesError ? 'bg-red-500/15 text-red-500 dark:text-red-400' : 'bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400')">
-                                {{ patientNotes.trim().length }}/10 min
-                            </span>
-                        </div>
-                        <textarea #notesInput [(ngModel)]="patientNotes" (ngModelChange)="onNotesChange()"
-                            placeholder="Briefly describe your pain, symptoms, or recovery goal..."
-                            [ngClass]="notesError
+                                    {{ patientNotes.trim().length }}/10 min
+                                </span>
+                            </div>
+                            <textarea #notesInput [(ngModel)]="patientNotes" (ngModelChange)="onNotesChange()"
+                                placeholder="Briefly describe your pain, symptoms, or recovery goal..."
+                                [ngClass]="notesError
                                 ? 'border-red-500 ring-2 ring-red-500/25 focus:border-red-500 focus:ring-red-500/25'
                                 : 'border-slate-200/80 dark:border-slate-700/70 focus:border-emerald-500 focus:ring-emerald-500/20'"
-                            class="w-full h-24 p-3.5 rounded-2xl bg-slate-100/80 dark:bg-[#1e2736] border text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:ring-2 outline-none resize-none transition-all"></textarea>
-                        <p *ngIf="notesError"
-                            class="mt-1.5 flex items-center gap-1.5 text-[11.5px] font-bold text-red-500 dark:text-red-400">
-                            <i-lucide name="alert-circle" class="w-3.5 h-3.5 flex-shrink-0"></i-lucide>
-                            <span>{{ notesError }}</span>
-                        </p>
-                    </div>
-
-                    <!-- Fee Summary Strip -->
-                    <div class="mt-4 flex items-center justify-between px-4 py-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
-                        <div class="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
-                            <i-lucide name="credit-card" class="w-4 h-4 text-emerald-500"></i-lucide>
-                            <span>{{ appointmentFee > 0 ? 'Consultation Fee' : 'Free Consultation' }}</span>
+                                class="w-full h-24 p-3.5 rounded-2xl bg-slate-100/80 dark:bg-[#1e2736] border text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:ring-2 outline-none resize-none transition-all"></textarea>
+                            <p *ngIf="notesError"
+                                class="mt-1.5 flex items-center gap-1.5 text-[11.5px] font-bold text-red-500 dark:text-red-400">
+                                <i-lucide name="alert-circle" class="w-3.5 h-3.5 flex-shrink-0"></i-lucide>
+                                <span>{{ notesError }}</span>
+                            </p>
                         </div>
-                        <span class="text-base font-black text-emerald-600 dark:text-emerald-400">
-                            {{ appointmentFee > 0 ? ('₹' + appointmentFee) : '₹0' }}
-                        </span>
-                    </div>
 
-                    <!-- General Error Banner (right above CTA) -->
-                    <div *ngIf="bookingError"
-                        class="mt-3 flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-red-500/10 border border-red-500/25 text-red-600 dark:text-red-300 text-xs font-bold">
-                        <i-lucide name="alert-circle" class="w-4 h-4 flex-shrink-0"></i-lucide>
-                        <span class="flex-1">{{ bookingError }}</span>
-                    </div>
+                        <!-- Fee Summary Strip -->
+                        <div
+                            class="mt-4 flex items-center justify-between px-4 py-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
+                            <div class="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
+                                <i-lucide name="credit-card" class="w-4 h-4 text-emerald-500"></i-lucide>
+                                <span>{{ appointmentFee > 0 ? 'Consultation Fee' : 'Free Consultation' }}</span>
+                            </div>
+                            <span class="text-base font-black text-emerald-600 dark:text-emerald-400">
+                                {{ appointmentFee > 0 ? ('₹' + appointmentFee) : '₹0' }}
+                            </span>
+                        </div>
 
-                    <!-- Primary Green CTA Button (matching Screen 2 reference) -->
-                    <button type="button"
-                        [disabled]="!selectedTimeSlot || !selectedConsultationType || isProcessing"
-                        (click)="confirmBooking()"
-                        class="mt-4 w-full py-4 rounded-2xl text-sm font-extrabold tracking-wide flex items-center justify-center gap-2 transition-all active:scale-[0.985]"
-                        [ngClass]="selectedTimeSlot && selectedConsultationType && !isProcessing
+                        <!-- General Error Banner (right above CTA) -->
+                        <div *ngIf="bookingError"
+                            class="mt-3 flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-red-500/10 border border-red-500/25 text-red-600 dark:text-red-300 text-xs font-bold">
+                            <i-lucide name="alert-circle" class="w-4 h-4 flex-shrink-0"></i-lucide>
+                            <span class="flex-1">{{ bookingError }}</span>
+                        </div>
+
+                        <!-- Primary Green CTA Button (matching Screen 2 reference) -->
+                        <button type="button"
+                            [disabled]="!selectedTimeSlot || !selectedConsultationType || isProcessing"
+                            (click)="confirmBooking()"
+                            class="mt-4 w-full py-4 rounded-2xl text-sm font-extrabold tracking-wide flex items-center justify-center gap-2 transition-all active:scale-[0.985]"
+                            [ngClass]="selectedTimeSlot && selectedConsultationType && !isProcessing
                             ? 'bg-emerald-500 hover:bg-emerald-400 text-white shadow-xl shadow-emerald-500/30 cursor-pointer'
                             : 'bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed'">
-                        <i-lucide name="loader-2" class="w-4 h-4 animate-spin" *ngIf="isProcessing"></i-lucide>
-                        <i-lucide name="credit-card" class="w-4 h-4"
-                            *ngIf="selectedTimeSlot && selectedConsultationType && !isProcessing && appointmentFee > 0"></i-lucide>
-                        <i-lucide name="calendar-check" class="w-4 h-4"
-                            *ngIf="selectedTimeSlot && selectedConsultationType && !isProcessing && appointmentFee === 0"></i-lucide>
-                        <ng-container *ngIf="!isProcessing">
-                            <span *ngIf="selectedTimeSlot && selectedConsultationType">
-                                {{ appointmentFee > 0 ? 'Book Appointment • ₹' + appointmentFee : 'Book Appointment (Free)' }}
-                            </span>
-                            <span *ngIf="!selectedTimeSlot || !selectedConsultationType">
-                                Select a Time Slot to Continue
-                            </span>
-                        </ng-container>
-                        <span *ngIf="isProcessing">Processing Payment...</span>
-                    </button>
+                            <i-lucide name="loader-2" class="w-4 h-4 animate-spin" *ngIf="isProcessing"></i-lucide>
+                            <i-lucide name="credit-card" class="w-4 h-4"
+                                *ngIf="selectedTimeSlot && selectedConsultationType && !isProcessing && appointmentFee > 0"></i-lucide>
+                            <i-lucide name="calendar-check" class="w-4 h-4"
+                                *ngIf="selectedTimeSlot && selectedConsultationType && !isProcessing && appointmentFee === 0"></i-lucide>
+                            <ng-container *ngIf="!isProcessing">
+                                <span *ngIf="selectedTimeSlot && selectedConsultationType">
+                                    {{ appointmentFee > 0 ? 'Book Appointment • ₹' + appointmentFee : 'Book Appointment
+                                    (Free)' }}
+                                </span>
+                                <span *ngIf="!selectedTimeSlot || !selectedConsultationType">
+                                    Select a Time Slot to Continue
+                                </span>
+                            </ng-container>
+                            <span *ngIf="isProcessing">Processing Payment...</span>
+                        </button>
 
+                    </div>
                 </div>
-            </div>
         </ng-container>
 
         <!-- ══════════════════════════════════════════ -->
@@ -462,29 +485,37 @@
         <!-- ══════════════════════════════════════════ -->
         <ng-container *ngIf="currentStep === 3">
             <div class="fade-in-up py-4">
-                <div class="relative overflow-hidden rounded-[28px] bg-white dark:bg-[#141c28] border border-slate-200/80 dark:border-slate-700/70 p-6 sm:p-8 text-center shadow-2xl">
-                    <div class="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-emerald-500/15 blur-3xl"></div>
+                <div
+                    class="relative overflow-hidden rounded-[28px] bg-white dark:bg-[#141c28] border border-slate-200/80 dark:border-slate-700/70 p-6 sm:p-8 text-center shadow-2xl">
+                    <div
+                        class="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-emerald-500/15 blur-3xl">
+                    </div>
 
-                    <div class="relative z-10 w-20 h-20 mx-auto mb-5 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-xl shadow-emerald-500/35">
+                    <div
+                        class="relative z-10 w-20 h-20 mx-auto mb-5 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-xl shadow-emerald-500/35">
                         <i-lucide name="check" class="w-10 h-10 text-white"></i-lucide>
                     </div>
 
                     <h2 class="relative z-10 text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                         Booking Requested!
                     </h2>
-                    <p class="relative z-10 text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-sm mx-auto leading-relaxed">
+                    <p
+                        class="relative z-10 text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-sm mx-auto leading-relaxed">
                         Your appointment request with
                         <strong class="text-slate-800 dark:text-white">{{ selectedDoctor?.fullName }}</strong>
                         has been sent. You'll be notified once confirmed.
                     </p>
 
                     <!-- Summary Ticket -->
-                    <div class="relative z-10 mt-6 rounded-2xl bg-slate-100/80 dark:bg-[#1e2736] border border-slate-200/80 dark:border-slate-700/70 p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-                        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 dark:text-white">
+                    <div
+                        class="relative z-10 mt-6 rounded-2xl bg-slate-100/80 dark:bg-[#1e2736] border border-slate-200/80 dark:border-slate-700/70 p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div
+                            class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 dark:text-white">
                             <i-lucide name="calendar" class="w-4 h-4 text-emerald-500"></i-lucide>
                             <span>{{ formattedDate }}</span>
                         </div>
-                        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 dark:text-white">
+                        <div
+                            class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 dark:text-white">
                             <i-lucide name="clock" class="w-4 h-4 text-emerald-500"></i-lucide>
                             <span>{{ selectedTimeSlot }} &bull; {{ selectedConsultationType }}</span>
                         </div>
@@ -513,7 +544,8 @@
                 <svg class="spinner-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                    </path>
                 </svg>
                 <div class="loader-icon">
                     <i-lucide name="shield-check" class="w-8 h-8"></i-lucide>
@@ -531,7 +563,8 @@
                 {{ isPaymentSuccess ? 'Payment Successful!' : 'Processing Payment' }}
             </h3>
             <p class="status-desc">
-                {{ isPaymentSuccess ? 'Confirming your appointment...' : 'Please do not close this window or press back.' }}
+                {{ isPaymentSuccess ? 'Confirming your appointment...' : 'Please do not close this window or press
+                back.' }}
             </p>
         </div>
     </div>

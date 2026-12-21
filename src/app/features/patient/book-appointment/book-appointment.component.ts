@@ -46,6 +46,7 @@ export class BookAppointmentComponent implements OnInit {
   notesError = '';
   @ViewChild('notesInput') notesInput?: ElementRef<HTMLTextAreaElement>;
   @ViewChild('specialtyScroll') specialtyScroll?: ElementRef<HTMLDivElement>;
+  @ViewChild('customDateInput') customDateInput?: ElementRef<HTMLInputElement>;
   isProcessing = false;
   isPaymentProcessing = false;
   isPaymentSuccess = false;
@@ -262,20 +263,54 @@ export class BookAppointmentComponent implements OnInit {
     if (doc.available === false) return;
     this.selectedDoctor = doc;
     this.setDefaultConsultationType();
+    this.syncCalendarToSelectedDate();
     this.currentStep = 2;
     this.refreshBookedSlots();
   }
 
-  onDateChange() {
+  openCustomDatePicker() {
+    const el = this.customDateInput?.nativeElement;
+    if (!el) return;
+    if (typeof (el as any).showPicker === 'function') {
+      try {
+        (el as any).showPicker();
+        return;
+      } catch {
+        // Fallback below if browser blocks showPicker
+      }
+    }
+    el.focus();
+    el.click();
+  }
+
+  onDateChange(newDate?: string) {
+    if (typeof newDate === 'string' && newDate) {
+      this.selectedDate = newDate;
+    }
     // Prevent clearing: if value is emptied (Clear button clicked), restore on next tick
     if (!this.selectedDate) {
       setTimeout(() => { this.selectedDate = this.prevDate; }, 10);
       return;
     }
     this.prevDate = this.selectedDate;
+    this.syncCalendarToSelectedDate();
     this.refreshBookedSlots();
     if (this.selectedTimeSlot && this.bookedSlots.includes(this.selectedTimeSlot)) {
       this.selectedTimeSlot = null;
+    }
+  }
+
+  private syncCalendarToSelectedDate() {
+    if (!this.selectedDate) return;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const picked = new Date(this.selectedDate + 'T00:00:00');
+    const diffDays = Math.round((picked.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+    if (diffDays >= 0) {
+      if (diffDays < this.calendarOffsetDays || diffDays >= this.calendarOffsetDays + 14) {
+        this.calendarOffsetDays = diffDays;
+        this.rebuildCalendarDays();
+      }
     }
   }
 
