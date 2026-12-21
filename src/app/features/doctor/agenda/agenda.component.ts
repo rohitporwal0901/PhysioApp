@@ -283,13 +283,25 @@ export class AgendaComponent implements OnInit {
     }
   }
 
+  trackByAptId(_index: number, apt: BookedAppointment): string {
+    return apt.id || `${apt.date}-${apt.time}-${apt.patientId}`;
+  }
+
+  onPatientImgError(event: Event, index: number) {
+    const img = event.target as HTMLImageElement;
+    const fallback = this.patientImages[index % this.patientImages.length];
+    if (img && img.src !== fallback) {
+      img.src = fallback;
+    }
+  }
+
   getStatusClass(status: string): string {
     switch (status) {
-      case 'confirmed': return 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400';
-      case 'pending': return 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400';
-      case 'cancelled': return 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400';
-      case 'completed': return 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400';
-      default: return 'bg-slate-100 text-slate-700 dark:bg-slate-900/30 dark:text-slate-400';
+      case 'confirmed': return 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25';
+      case 'pending': return 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/25';
+      case 'cancelled': return 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/25';
+      case 'completed': return 'bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-500/25';
+      default: return 'bg-slate-500/15 text-slate-600 dark:text-slate-300 border border-slate-500/20';
     }
   }
 

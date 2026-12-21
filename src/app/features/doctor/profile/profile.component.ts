@@ -5,11 +5,12 @@ import { LucideAngularModule } from 'lucide-angular';
 import { AuthService } from '../../../core/services/auth.service';
 import { MockApiService } from '../../../core/services/mock-api.service';
 import { ImageUploadService } from '../../../core/services/image-upload.service';
+import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 
 @Component({
   selector: 'app-doctor-profile',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, LucideAngularModule],
+  imports: [CommonModule, ReactiveFormsModule, LucideAngularModule, ConfirmDialogComponent],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss'
 })
@@ -23,6 +24,7 @@ export class ProfileComponent implements OnInit {
   isEditModalOpen = false;
   isUpdating = false;
   isUploadingImage = false;
+  showLogoutConfirm = false;
   profileForm!: FormGroup;
 
   get memberSinceDate(): Date | null {
@@ -112,5 +114,14 @@ export class ProfileComponent implements OnInit {
     } finally {
       this.isUploadingImage = false;
     }
+  }
+
+  onLogout() {
+    this.showLogoutConfirm = true;
+  }
+
+  async confirmLogout() {
+    await this.auth.logout();
+    this.showLogoutConfirm = false;
   }
 }

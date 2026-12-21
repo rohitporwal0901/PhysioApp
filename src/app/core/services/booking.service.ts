@@ -315,6 +315,11 @@ export class BookingService {
         throw new Error(`Cannot change appointment from "${aptData.status}" to "${status}".`);
       }
 
+      // Firestore requires ALL reads before ALL writes inside a transaction
+      const lockId = this.buildSlotLockId(aptData.doctorId, aptData.date, aptData.time);
+      const lockRef = doc(this.firestore, 'slotLocks', lockId);
+      const lockSnap = await transaction.get(lockRef);
+
       const now = Timestamp.now();
       const updates: Record<string, any> = { status };
       if (status === 'confirmed') updates['confirmedAt'] = now;
@@ -327,9 +332,6 @@ export class BookingService {
       transaction.update(docRef, updates);
 
       // Keep slot lock in sync so cancelled/completed slots don't stay locked
-      const lockId = this.buildSlotLockId(aptData.doctorId, aptData.date, aptData.time);
-      const lockRef = doc(this.firestore, 'slotLocks', lockId);
-      const lockSnap = await transaction.get(lockRef);
       if (lockSnap.exists()) {
         transaction.update(lockRef, { status, updatedAt: now });
       }
@@ -358,6 +360,11 @@ export class BookingService {
         throw new Error(`Cannot complete an appointment with status "${aptData.status}".`);
       }
 
+      // Firestore requires ALL reads before ALL writes inside a transaction
+      const lockId = this.buildSlotLockId(aptData.doctorId, aptData.date, aptData.time);
+      const lockRef = doc(this.firestore, 'slotLocks', lockId);
+      const lockSnap = await transaction.get(lockRef);
+
       const now = Timestamp.now();
       const updates: Record<string, any> = {
         status: 'completed',
@@ -376,9 +383,6 @@ export class BookingService {
 
       transaction.update(docRef, updates);
 
-      const lockId = this.buildSlotLockId(aptData.doctorId, aptData.date, aptData.time);
-      const lockRef = doc(this.firestore, 'slotLocks', lockId);
-      const lockSnap = await transaction.get(lockRef);
       if (lockSnap.exists()) {
         transaction.update(lockRef, { status: 'completed', updatedAt: now });
       }
