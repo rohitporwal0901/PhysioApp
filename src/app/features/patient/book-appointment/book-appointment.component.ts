@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -17,7 +17,7 @@ import { ToastService } from '../../../core/services/toast.service';
   templateUrl: './book-appointment.component.html',
   styleUrl: './book-appointment.component.scss'
 })
-export class BookAppointmentComponent implements OnInit {
+export class BookAppointmentComponent implements OnInit, OnDestroy {
   private api = inject(MockApiService);
   private bookingService = inject(BookingService);
   private authService = inject(AuthService);
@@ -368,6 +368,7 @@ export class BookAppointmentComponent implements OnInit {
     this.rebuildMonthGrid();
     this.syncCalendarToSelectedDate();
     this.currentStep = 2;
+    this.syncBottomNav();
     this.refreshBookedSlots();
   }
 
@@ -585,6 +586,7 @@ export class BookAppointmentComponent implements OnInit {
         this.isPaymentSuccess = false;
         this.isProcessing = false;
         this.currentStep = 3;
+        this.syncBottomNav();
       }, 2500);
     } else {
       this.bookingError = result.error || 'Booking failed.';
@@ -608,16 +610,26 @@ export class BookAppointmentComponent implements OnInit {
         this.bookingStage = 'date';
       }
       this.currentStep--;
+      this.syncBottomNav();
     }
   }
 
 
   bookAnotherSlot() {
     this.currentStep = 1;
+    this.syncBottomNav();
     this.selectedDoctor = null;
     this.selectedTimeSlot = null;
     this.bookingError = '';
     this.isProcessing = false;
+  }
+
+  private syncBottomNav() {
+    document.body.classList.toggle('hide-bottom-nav', this.currentStep >= 2);
+  }
+
+  ngOnDestroy() {
+    document.body.classList.remove('hide-bottom-nav');
   }
 
   get formattedDate(): string {
@@ -656,5 +668,13 @@ export class BookAppointmentComponent implements OnInit {
       // Fallback for missing or other types
       this.selectedConsultationType = 'In Person';
     }
+  }
+
+  get isDarkMode(): boolean {
+    return document.documentElement.classList.contains('dark');
+  }
+
+  toggleDarkMode() {
+    document.documentElement.classList.toggle('dark');
   }
 }

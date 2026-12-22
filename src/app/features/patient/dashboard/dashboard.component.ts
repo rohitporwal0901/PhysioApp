@@ -143,72 +143,86 @@ export class DashboardComponent implements OnInit {
 
   onDoctorImgError(event: Event, index: number) {
     const img = event.target as HTMLImageElement;
+    if (!img) return;
     const fallback = this.doctorImages[index % this.doctorImages.length];
-    if (img && img.src !== fallback) {
-      img.src = fallback;
+      if (img.src !== fallback && !img.dataset['triedFallback']) {
+        img.dataset['triedFallback'] = '1';
+        img.src = fallback;
+      } else if (!img.dataset['triedAvatar']) {
+        img.dataset['triedAvatar'] = '1';
+        const label = encodeURIComponent(img.alt || 'Doctor');
+        img.src = `https://ui-avatars.com/api/?name=${label}&background=0E93A5&color=fff&size=256`;
+      }
+    }
+
+    getConsultationFee(doc: any): number {
+      const fee = parseFloat(doc?.consultationFee ?? '0');
+      return isNaN(fee) ? 0 : fee;
+    }
+
+    formatDoctorName(name ?: string): string {
+      const clean = (name || 'Doctor').trim();
+      return /^dr\.?\s/i.test(clean) ? clean : `Dr. ${clean}`;
+    }
+
+    getRelativeDayLabel(dateStr: string): string {
+      if (!dateStr) return '';
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(dateStr + 'T00:00:00');
+      const diff = Math.round((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+      if (diff === 0) return 'Today';
+      if (diff === 1) return 'Tomorrow';
+      if (diff > 1) return `In ${diff} days`;
+      if (diff === -1) return 'Yesterday';
+      return '';
+    }
+
+    getUniqueSpecialties(doctors: any[]): string[] {
+      const key = doctors.map(d => (d.specialization || '').trim()).join('|');
+      if (key === this.cachedSpecKey) return this.cachedSpecs;
+      this.cachedSpecKey = key;
+      const set = new Set<string>();
+      for (const d of doctors) {
+        const s = (d.specialization || '').trim();
+        if (s) set.add(s);
+      }
+      this.cachedSpecs = ['All', ...Array.from(set)];
+      return this.cachedSpecs;
+    }
+
+    filterDoctors(doctors: any[]): any[] {
+      const q = this.searchQuery.trim().toLowerCase();
+      return doctors.filter(doc => {
+        const spec = (doc.specialization || '').trim();
+        const specOk = this.selectedSpecialty === 'All' || spec.toLowerCase() === this.selectedSpecialty.toLowerCase();
+        if (!specOk) return false;
+        if (!q) return true;
+        return (doc.fullName || '').toLowerCase().includes(q) || spec.toLowerCase().includes(q);
+      });
+    }
+
+    trackBySpec(_index: number, spec: string): string {
+      return spec;
+    }
+
+    trackByDocId(_index: number, doc: any): string {
+      return doc.id || doc.uid || doc.fullName;
+    }
+
+    trackByAptId(_index: number, apt: BookedAppointment): string {
+      return apt.id || `${apt.date}-${apt.time}-${apt.doctorId}`;
+    }
+
+    encodeURIComponent(str: string): string {
+      return encodeURIComponent(str);
+    }
+
+  get isDarkMode(): boolean {
+      return document.documentElement.classList.contains('dark');
+    }
+
+    toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
     }
   }
-
-  getConsultationFee(doc: any): number {
-    const fee = parseFloat(doc?.consultationFee ?? '0');
-    return isNaN(fee) ? 0 : fee;
-  }
-
-  formatDoctorName(name?: string): string {
-    const clean = (name || 'Doctor').trim();
-    return /^dr\.?\s/i.test(clean) ? clean : `Dr. ${clean}`;
-  }
-
-  getRelativeDayLabel(dateStr: string): string {
-    if (!dateStr) return '';
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const target = new Date(dateStr + 'T00:00:00');
-    const diff = Math.round((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-    if (diff === 0) return 'Today';
-    if (diff === 1) return 'Tomorrow';
-    if (diff > 1) return `In ${diff} days`;
-    if (diff === -1) return 'Yesterday';
-    return '';
-  }
-
-  getUniqueSpecialties(doctors: any[]): string[] {
-    const key = doctors.map(d => (d.specialization || '').trim()).join('|');
-    if (key === this.cachedSpecKey) return this.cachedSpecs;
-    this.cachedSpecKey = key;
-    const set = new Set<string>();
-    for (const d of doctors) {
-      const s = (d.specialization || '').trim();
-      if (s) set.add(s);
-    }
-    this.cachedSpecs = ['All', ...Array.from(set)];
-    return this.cachedSpecs;
-  }
-
-  filterDoctors(doctors: any[]): any[] {
-    const q = this.searchQuery.trim().toLowerCase();
-    return doctors.filter(doc => {
-      const spec = (doc.specialization || '').trim();
-      const specOk = this.selectedSpecialty === 'All' || spec.toLowerCase() === this.selectedSpecialty.toLowerCase();
-      if (!specOk) return false;
-      if (!q) return true;
-      return (doc.fullName || '').toLowerCase().includes(q) || spec.toLowerCase().includes(q);
-    });
-  }
-
-  trackBySpec(_index: number, spec: string): string {
-    return spec;
-  }
-
-  trackByDocId(_index: number, doc: any): string {
-    return doc.id || doc.uid || doc.fullName;
-  }
-
-  trackByAptId(_index: number, apt: BookedAppointment): string {
-    return apt.id || `${apt.date}-${apt.time}-${apt.doctorId}`;
-  }
-
-  encodeURIComponent(str: string): string {
-    return encodeURIComponent(str);
-  }
-}

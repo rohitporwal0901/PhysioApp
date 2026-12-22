@@ -186,4 +186,12 @@ export class MySessionsComponent implements OnInit {
       window.open(file.url, '_blank');
     }
   }
+
+  get isDarkMode(): boolean {
+    return document.documentElement.classList.contains('dark');
+  }
+
+  toggleDarkMode() {
+    document.documentElement.classList.toggle('dark');
+  }
 }

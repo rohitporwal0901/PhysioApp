@@ -120,4 +120,12 @@ export class ProfileComponent implements OnInit {
     await this.authService.logout();
     this.showLogoutConfirm = false;
   }
+
+  get isDarkMode(): boolean {
+    return document.documentElement.classList.contains('dark');
+  }
+
+  toggleDarkMode() {
+    document.documentElement.classList.toggle('dark');
+  }
 }

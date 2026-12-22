@@ -129,4 +129,12 @@ export class LabServicesComponent implements OnInit {
         this.isPdfModalOpen = false;
         this.selectedPdfUrl = null;
     }
+
+    get isDarkMode(): boolean {
+        return document.documentElement.classList.contains('dark');
+    }
+
+    toggleDarkMode() {
+        document.documentElement.classList.toggle('dark');
+    }
 }

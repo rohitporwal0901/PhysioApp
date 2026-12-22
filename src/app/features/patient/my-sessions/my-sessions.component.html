@@ -1,25 +1,38 @@
 <div class="h-full flex flex-col gap-4 sm:gap-5 max-w-5xl mx-auto pb-6 animate-fade-in-up">
 
-    <!-- ── Compact APK Summary & Book CTA Strip ── -->
+    <!-- ── Compact APK Summary & Book CTA Strip (Full-bleed Carewell Header on Mobile) ── -->
     <section
-        class="relative overflow-hidden rounded-[24px] p-4 sm:p-5 bg-gradient-to-br from-emerald-600 via-primary-700 to-teal-700 dark:from-[#0b4d46] dark:via-[#0d3b3e] dark:to-[#0f2933] border border-white/15 shadow-lg shadow-emerald-900/20 text-white">
-        <div class="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full bg-emerald-300/20 blur-3xl"></div>
+        class="relative overflow-hidden -mx-3 lg:mx-0 rounded-b-[30px] lg:rounded-[24px] px-5 pt-5 pb-7 lg:p-5 bg-gradient-to-br from-[#17A5B6] to-[#0A6073] dark:from-[#0b4d46] dark:via-[#0d3b3e] dark:to-[#0f2933] border-b lg:border border-white/15 shadow-lg shadow-emerald-900/20 text-white"
+        style="padding-top: max(1.25rem, env(safe-area-inset-top, 0px));">
+        <div class="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full bg-white/10 blur-3xl"></div>
+
+        <!-- Mobile Page Title Row -->
+        <div class="lg:hidden relative z-10 flex items-center justify-between gap-3 mb-4">
+            <div>
+                <h1 class="text-[24px] font-extrabold tracking-tight leading-tight">My sessions</h1>
+                <p class="text-xs font-medium text-white/85 mt-0.5">Track your appointments</p>
+            </div>
+            <button type="button" (click)="toggleDarkMode()" aria-label="Toggle dark mode"
+                class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center backdrop-blur-md active:scale-95 transition-all flex-shrink-0">
+                <i-lucide [name]="isDarkMode ? 'sun' : 'moon'" class="w-[18px] h-[18px]"></i-lucide>
+            </button>
+        </div>
 
         <div class="relative z-10 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 sm:gap-5">
+            <div class="flex items-center gap-4 sm:gap-5">
                 <div class="flex flex-col">
                     <span class="text-2xl font-black leading-none">{{ upcomingSessions.length }}</span>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-100/80 mt-1">Upcoming</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 mt-1">Upcoming</span>
                 </div>
-                <div class="w-px h-8 bg-white/20"></div>
+                <div class="w-px h-8 bg-white/25"></div>
                 <div class="flex flex-col">
                     <span class="text-2xl font-black leading-none text-emerald-200">{{ pastSessions.length }}</span>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-100/80 mt-1">Completed</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 mt-1">Completed</span>
                 </div>
             </div>
 
             <button [routerLink]="['/patient/book-appointment']"
-                class="inline-flex items-center gap-1.5 bg-white text-primary-700 hover:bg-emerald-50 font-extrabold py-2.5 px-4 sm:px-5 rounded-2xl text-xs sm:text-sm shadow-lg shadow-black/15 active:scale-95 transition-all flex-shrink-0">
+                class="inline-flex items-center gap-1.5 bg-white text-[#0A6073] dark:text-primary-700 hover:bg-emerald-50 font-extrabold py-2.5 px-4 sm:px-5 rounded-full lg:rounded-2xl text-xs sm:text-sm shadow-lg shadow-black/15 active:scale-95 transition-all flex-shrink-0">
                 <i-lucide name="plus" class="w-4 h-4"></i-lucide>
                 <span>Book New</span>
             </button>

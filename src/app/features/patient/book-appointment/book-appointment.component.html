@@ -7,8 +7,40 @@
         <ng-container *ngIf="currentStep === 1">
             <ng-container *ngIf="doctors$ | async as doctors; else loadingDocs">
 
-                <!-- Greeting Header -->
-                <div class="flex items-center justify-between gap-3 pt-1">
+                <!-- Mobile Carewell Teal Header (hidden on desktop) -->
+                <section
+                    class="lg:hidden relative overflow-hidden -mx-3 px-5 pt-5 pb-7 rounded-b-[30px] text-white bg-gradient-to-br from-[#17A5B6] to-[#0A6073] dark:from-[#0b4d46] dark:via-[#0d3b3e] dark:to-[#0f2933] shadow-lg"
+                    style="padding-top: max(1.25rem, env(safe-area-inset-top, 0px));">
+                    <div class="pointer-events-none absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/10 blur-3xl"></div>
+                    <div class="relative z-10 flex flex-col gap-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <h2 class="text-[24px] font-extrabold tracking-tight leading-tight">Find a doctor</h2>
+                                <p class="text-xs font-medium text-white/85 mt-0.5">{{ doctors.length }} verified specialists</p>
+                            </div>
+                            <button type="button" (click)="toggleDarkMode()" aria-label="Toggle dark mode"
+                                class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center backdrop-blur-md active:scale-95 transition-all flex-shrink-0">
+                                <i-lucide [name]="isDarkMode ? 'sun' : 'moon'" class="w-[18px] h-[18px]"></i-lucide>
+                            </button>
+                        </div>
+
+                        <!-- Mobile Search Bar -->
+                        <div class="relative flex items-center">
+                            <i-lucide name="search"
+                                class="w-4 h-4 text-slate-400 absolute left-4 pointer-events-none z-10"></i-lucide>
+                            <input type="text" [(ngModel)]="searchQuery" placeholder="Search doctor or specialty"
+                                class="w-full h-12 pr-10 rounded-full bg-white dark:bg-[#111827]/85 text-sm font-semibold text-slate-800 dark:text-white placeholder:text-slate-400 border border-white/40 dark:border-white/10 shadow-lg shadow-black/10 outline-none focus:ring-2 focus:ring-white/50 transition-all"
+                                style="padding-left: 3rem;" />
+                            <button *ngIf="searchQuery" (click)="searchQuery = ''" type="button"
+                                class="absolute right-3.5 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center">
+                                <i-lucide name="x" class="w-3.5 h-3.5"></i-lucide>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Desktop Original Greeting Header -->
+                <div class="hidden lg:flex items-center justify-between gap-3 pt-1">
                     <div>
                         <h2
                             class="text-2xl sm:text-[26px] font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
@@ -24,8 +56,8 @@
                     </div>
                 </div>
 
-                <!-- Rounded Search Bar -->
-                <div class="relative flex items-center">
+                <!-- Desktop Rounded Search Bar -->
+                <div class="hidden lg:flex relative items-center">
                     <i-lucide name="search"
                         class="w-4 h-4 text-slate-400 absolute left-4 pointer-events-none z-10"></i-lucide>
                     <input type="text" [(ngModel)]="searchQuery" placeholder="Search doctor or specialty..."
@@ -229,7 +261,8 @@
         <!-- STEP 2: DOCTOR PROFILE + FULL MONTH CALENDAR -> TIME SLOT FLOW -->
         <!-- ══════════════════════════════════════════════════════════════ -->
         <ng-container *ngIf="currentStep === 2 && selectedDoctor">
-            <div class="step2-apk-shell fade-in-up space-y-4">
+            <div class="step2-apk-shell fade-in-up space-y-5 px-0.5 pt-3 pb-4 lg:pt-0 lg:px-0"
+                style="padding-top: max(0.85rem, env(safe-area-inset-top, 0px));">
 
                 <!-- ──────────────────────────────────────── -->
                 <!-- SUB-STEP A: DOCTOR PROFILE & MONTH DATE -->
@@ -238,7 +271,7 @@
 
                     <!-- Top Hero Info Card (Exact Image 1 Layered Depth Style, Existing Colors) -->
                     <section
-                        class="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-emerald-500/20 via-slate-50 to-white dark:from-[#0f3d38] dark:via-[#141c28] dark:to-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-xl min-h-[255px] flex flex-col justify-between p-4 sm:p-6 pb-4">
+                        class="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-emerald-500/20 via-slate-50 to-white dark:from-[#0f3d38] dark:via-[#141c28] dark:to-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-xl min-h-[268px] flex flex-col justify-between p-5 sm:p-6">
 
                         <!-- Large Right-Aligned Portrait with Soft Seamless Fade (Works in Dark & Light) -->
                         <div class="pointer-events-none absolute right-0 bottom-0 top-0 w-[56%] sm:w-[48%] overflow-hidden"
@@ -346,7 +379,7 @@
 
                     <!-- TAB 1: FULL MONTH CALENDAR (Image 1 Exact Grid) -->
                     <section *ngIf="profileTab === 'appointment'"
-                        class="rounded-[26px] p-4 sm:p-5 bg-white dark:bg-[#141c28] border border-slate-200/80 dark:border-slate-700/70 shadow-sm space-y-4">
+                        class="rounded-[26px] p-5 sm:p-6 bg-white dark:bg-[#141c28] border border-slate-200/80 dark:border-slate-700/70 shadow-sm space-y-5">
 
                         <!-- Header: Choose date | < Dec 2026 > -->
                         <div class="flex items-center justify-between">

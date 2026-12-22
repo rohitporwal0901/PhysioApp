@@ -324,3 +324,12 @@ html:not(.dark) .text-gradient {
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
+
+/* Hide mobile bottom nav on full-focus booking detail / slot steps */
+body.hide-bottom-nav .mobile-bottom-nav {
+    display: none !important;
+}
+
+body.hide-bottom-nav .mobile-bottom-pad {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px)) !important;
+}

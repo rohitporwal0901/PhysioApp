@@ -1,34 +1,47 @@
 <div class="max-w-6xl mx-auto pb-6 space-y-4 sm:space-y-5">
 
-    <!-- ── Compact Emerald APK Hero Banner ── -->
+    <!-- ── Compact Emerald APK Hero Banner (Full-bleed Carewell Header on Mobile) ── -->
     <section
-        class="relative overflow-hidden rounded-[24px] p-4 sm:p-6 bg-gradient-to-br from-emerald-600 via-primary-700 to-teal-700 dark:from-[#0b4d46] dark:via-[#0d3b3e] dark:to-[#0f2933] border border-white/15 shadow-lg shadow-emerald-900/20 text-white">
-        <div class="pointer-events-none absolute -top-12 -right-10 w-40 h-40 rounded-full bg-emerald-300/20 blur-3xl"></div>
+        class="relative overflow-hidden -mx-3 lg:mx-0 rounded-b-[30px] lg:rounded-[24px] px-5 pt-5 pb-7 lg:p-6 bg-gradient-to-br from-[#17A5B6] to-[#0A6073] dark:from-[#0b4d46] dark:via-[#0d3b3e] dark:to-[#0f2933] border-b lg:border border-white/15 shadow-lg shadow-emerald-900/20 text-white"
+        style="padding-top: max(1.25rem, env(safe-area-inset-top, 0px));">
+        <div class="pointer-events-none absolute -top-12 -right-10 w-40 h-40 rounded-full bg-white/10 blur-3xl"></div>
         <div class="pointer-events-none absolute -bottom-10 -left-8 w-36 h-36 rounded-full bg-sky-300/15 blur-3xl"></div>
+
+        <!-- Mobile Page Title Row -->
+        <div class="lg:hidden relative z-10 flex items-center justify-between gap-3 mb-3">
+            <div>
+                <h1 class="text-[24px] font-extrabold tracking-tight leading-tight">Lab tests</h1>
+                <p class="text-xs font-medium text-white/85 mt-0.5">Safe home sample pickup</p>
+            </div>
+            <button type="button" (click)="toggleDarkMode()" aria-label="Toggle dark mode"
+                class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center backdrop-blur-md active:scale-95 transition-all flex-shrink-0">
+                <i-lucide [name]="isDarkMode ? 'sun' : 'moon'" class="w-[18px] h-[18px]"></i-lucide>
+            </button>
+        </div>
 
         <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div class="min-w-0">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/15 text-[10px] font-extrabold uppercase tracking-widest text-emerald-50">
+                <span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/15 text-[10px] font-extrabold uppercase tracking-widest text-emerald-50">
                     <i-lucide name="sparkles" class="w-3 h-3 text-emerald-200"></i-lucide>
                     Home Sample Collection
                 </span>
-                <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-tight mt-2">
+                <h1 class="hidden lg:block text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-tight mt-2">
                     Verified Diagnostic <span class="text-emerald-200">Labs</span>
                 </h1>
-                <p class="text-xs sm:text-sm text-emerald-50/85 mt-1 max-w-md leading-relaxed">
+                <p class="hidden lg:block text-xs sm:text-sm text-emerald-50/85 mt-1 max-w-md leading-relaxed">
                     Safe sample pickup from your home with fast digital lab reports.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-2 mt-3">
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/20 border border-white/10 text-[10px] font-bold text-emerald-50">
+                <div class="flex flex-wrap items-center gap-2 lg:mt-3">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/20 border border-white/10 text-[10px] font-bold text-white">
                         <i-lucide name="shield-check" class="w-3 h-3 text-emerald-300"></i-lucide>
                         Hygienic
                     </span>
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/20 border border-white/10 text-[10px] font-bold text-emerald-50">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/20 border border-white/10 text-[10px] font-bold text-white">
                         <i-lucide name="zap" class="w-3 h-3 text-amber-300"></i-lucide>
                         Fast Reports
                     </span>
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/20 border border-white/10 text-[10px] font-bold text-emerald-50">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/20 border border-white/10 text-[10px] font-bold text-white">
                         <i-lucide name="award" class="w-3 h-3 text-sky-300"></i-lucide>
                         Certified
                     </span>
