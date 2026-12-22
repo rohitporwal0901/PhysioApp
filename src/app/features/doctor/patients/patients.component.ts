@@ -94,4 +94,12 @@ export class PatientsComponent implements OnInit {
         const url = `https://wa.me/${cleanedPhone}?text=${encodeURIComponent(message)}`;
         window.open(url, '_blank');
     }
+
+    get isDarkMode(): boolean {
+        return document.documentElement.classList.contains('dark');
+    }
+
+    toggleDarkMode() {
+        document.documentElement.classList.toggle('dark');
+    }
 }

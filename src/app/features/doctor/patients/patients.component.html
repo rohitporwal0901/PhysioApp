@@ -1,7 +1,23 @@
-<div class="h-full flex flex-col gap-4 sm:gap-6 max-w-7xl mx-auto px-1 sm:px-0">
-    <!-- Header Controls -->
+<div class="h-full flex flex-col gap-4 sm:gap-6 max-w-7xl mx-auto">
+    <!-- Mobile Carewell Teal Header (hidden on desktop) -->
+    <section
+        class="lg:hidden relative overflow-hidden -mx-3 px-5 pt-5 pb-6 rounded-b-[30px] text-white bg-gradient-to-br from-[#17A5B6] to-[#0A6073] dark:from-[#0b4d46] dark:via-[#0d3b3e] dark:to-[#0f2933] shadow-lg"
+        style="padding-top: max(1.25rem, env(safe-area-inset-top, 0px));">
+        <div class="relative z-10 flex items-center justify-between gap-3">
+            <div>
+                <h2 class="text-[24px] font-extrabold tracking-tight leading-tight">My Patients</h2>
+                <p class="text-xs font-medium text-white/85 mt-0.5">Active patient records</p>
+            </div>
+            <button type="button" (click)="toggleDarkMode()" aria-label="Toggle dark mode"
+                class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center backdrop-blur-md active:scale-95 transition-all flex-shrink-0">
+                <i-lucide [name]="isDarkMode ? 'sun' : 'moon'" class="w-[18px] h-[18px]"></i-lucide>
+            </button>
+        </div>
+    </section>
+
+    <!-- Desktop Header Controls -->
     <div
-        class="flex items-center justify-between gap-3 p-4 sm:p-6 bg-surface dark:bg-slate-800 rounded-2xl sm:rounded-3xl border border-slate-100 dark:border-slate-700 shadow-glass transition-colors">
+        class="hidden lg:flex items-center justify-between gap-3 p-4 sm:p-6 bg-surface dark:bg-slate-800 rounded-2xl sm:rounded-3xl border border-slate-100 dark:border-slate-700 shadow-glass transition-colors">
         <div>
             <h2 class="text-lg sm:text-2xl font-black text-slate-800 dark:text-white tracking-tight leading-none mb-1 sm:mb-1.5">My Patients</h2>
             <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-medium">View and manage your active patient records.</p>

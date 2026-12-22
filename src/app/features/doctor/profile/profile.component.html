@@ -1,10 +1,20 @@
 <div class="max-w-5xl mx-auto pb-6 space-y-4 sm:space-y-5">
 
-    <!-- ── Emerald APK Doctor Hero Card ── -->
+    <!-- ── Emerald APK Doctor Hero Card (Full-bleed Curved Carewell Header on Mobile) ── -->
     <section
-        class="relative overflow-hidden rounded-[26px] p-5 sm:p-7 bg-gradient-to-br from-emerald-600 via-primary-700 to-teal-700 dark:from-[#0b4d46] dark:via-[#0d3b3e] dark:to-[#0f2933] border border-white/15 shadow-xl shadow-emerald-900/25 text-white">
-        <div class="pointer-events-none absolute -top-14 -right-12 w-48 h-48 rounded-full bg-emerald-300/20 blur-3xl"></div>
+        class="relative overflow-hidden -mx-3 lg:mx-0 rounded-b-[30px] lg:rounded-[26px] px-5 pt-5 pb-7 lg:p-7 bg-gradient-to-br from-[#17A5B6] to-[#0A6073] dark:from-[#0b4d46] dark:via-[#0d3b3e] dark:to-[#0f2933] border-b lg:border border-white/15 shadow-xl shadow-emerald-900/25 text-white"
+        style="padding-top: max(1.25rem, env(safe-area-inset-top, 0px));">
+        <div class="pointer-events-none absolute -top-14 -right-12 w-48 h-48 rounded-full bg-white/10 blur-3xl"></div>
         <div class="pointer-events-none absolute -bottom-14 -left-10 w-40 h-40 rounded-full bg-sky-300/15 blur-3xl"></div>
+
+        <!-- Mobile Top Bar (Title + Dark Mode Toggle) -->
+        <div class="lg:hidden relative z-10 flex items-center justify-between gap-3 mb-4">
+            <h1 class="text-[20px] font-extrabold tracking-tight leading-tight">My profile</h1>
+            <button type="button" (click)="toggleDarkMode()" aria-label="Toggle dark mode"
+                class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center backdrop-blur-md active:scale-95 transition-all flex-shrink-0">
+                <i-lucide [name]="isDarkMode ? 'sun' : 'moon'" class="w-[18px] h-[18px]"></i-lucide>
+            </button>
+        </div>
 
         <div class="relative z-10 flex flex-col sm:flex-row items-center gap-5">
             <!-- Circular Avatar + Camera Button -->

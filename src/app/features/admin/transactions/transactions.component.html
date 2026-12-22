@@ -1,11 +1,28 @@
-<div class="space-y-4 sm:space-y-6">
+<div class="space-y-4 sm:space-y-6 pb-4 lg:pb-0">
+
+  <!-- Mobile Carewell Teal Header (hidden on desktop) -->
+  <section
+    class="lg:hidden relative overflow-hidden -mx-3 px-5 pt-5 pb-6 rounded-b-[30px] text-white bg-gradient-to-br from-[#17A5B6] to-[#0A6073] dark:from-[#0b4d46] dark:via-[#0d3b3e] dark:to-[#0f2933] shadow-lg"
+    style="padding-top: max(1.25rem, env(safe-area-inset-top, 0px));">
+    <div class="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full bg-white/10 blur-3xl"></div>
+    <div class="relative z-10 flex items-center justify-between gap-3">
+      <div>
+        <h1 class="text-[24px] font-extrabold tracking-tight leading-tight">Earnings</h1>
+        <p class="text-xs font-medium text-white/85 mt-0.5">Transactions &amp; revenue summary</p>
+      </div>
+      <button type="button" (click)="toggleDarkMode()" aria-label="Toggle dark mode"
+        class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center backdrop-blur-md active:scale-95 transition-all flex-shrink-0">
+        <i-lucide [name]="isDarkMode ? 'sun' : 'moon'" class="w-[18px] h-[18px]"></i-lucide>
+      </button>
+    </div>
+  </section>
 
   <!-- ══ FILTER BAR ══ -->
   <div
     class="bg-surface dark:bg-slate-800 rounded-2xl shadow-glass border border-slate-100 dark:border-slate-700 p-3.5 sm:p-5 transition-colors">
 
     <!-- Row 1: Date Period Pills (Available to all roles) -->
-    <div class="flex items-center gap-1.5 sm:gap-2 mb-3 sm:mb-4 overflow-x-auto sm:flex-wrap pb-1 sm:pb-0">
+    <div class="flex items-center gap-1.5 sm:gap-2 mb-3 sm:mb-4 overflow-x-auto no-scrollbar sm:flex-wrap pb-1 sm:pb-0">
       <button *ngFor="let p of [
         {key:'today', label:'Today'},
         {key:'yesterday', label:'Yesterday'},

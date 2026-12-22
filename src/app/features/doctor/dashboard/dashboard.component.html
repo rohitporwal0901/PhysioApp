@@ -1,35 +1,57 @@
 <div class="max-w-7xl mx-auto pb-6 space-y-5 lg:space-y-6">
 
-    <!-- ── Emerald Hero Greeting Card ── -->
+    <!-- ── Emerald Hero Greeting Card (Full-bleed Curved Carewell Header on Mobile) ── -->
     <section
-        class="relative overflow-hidden rounded-[26px] p-5 sm:p-6 lg:p-7 bg-gradient-to-br from-emerald-600 via-primary-700 to-teal-700 dark:from-[#0b4d46] dark:via-[#0d3b3e] dark:to-[#0f2933] border border-white/15 shadow-xl shadow-emerald-900/25 text-white">
-        <div class="pointer-events-none absolute -top-14 -right-12 w-52 h-52 rounded-full bg-emerald-300/20 blur-3xl"></div>
+        class="relative overflow-hidden -mx-3 lg:mx-0 rounded-b-[30px] lg:rounded-[26px] px-5 pt-5 pb-7 lg:p-7 bg-gradient-to-br from-[#17A5B6] to-[#0A6073] dark:from-[#0b4d46] dark:via-[#0d3b3e] dark:to-[#0f2933] border-b lg:border border-white/15 shadow-xl shadow-emerald-900/25 text-white"
+        style="padding-top: max(1.25rem, env(safe-area-inset-top, 0px));">
+        <div class="pointer-events-none absolute -top-14 -right-12 w-52 h-52 rounded-full bg-white/10 blur-3xl"></div>
         <div class="pointer-events-none absolute -bottom-14 -left-10 w-44 h-44 rounded-full bg-sky-300/15 blur-3xl"></div>
 
         <div class="relative z-10 flex flex-col gap-4">
             <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/15 text-[11px] font-semibold text-emerald-50">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/15 text-[11px] font-semibold text-white">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
                     {{ greeting }}
                 </span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/20 border border-white/10 text-[11px] font-bold text-emerald-100">
-                    <i-lucide name="calendar" class="w-3.5 h-3.5 text-emerald-300"></i-lucide>
-                    {{ todayDate | date:'EEE, MMM d, y' }}
-                </span>
+                <div class="flex items-center gap-2">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/20 border border-white/10 text-[11px] font-bold text-white">
+                        <i-lucide name="calendar" class="w-3.5 h-3.5 text-emerald-300"></i-lucide>
+                        {{ todayDate | date:'EEE, MMM d, y' }}
+                    </span>
+                    <!-- Compact Top Online / Offline Toggle (Mobile) -->
+                    <button (click)="toggleAvailability()" [disabled]="isTogglingAvailability" type="button"
+                        [attr.aria-label]="isAvailable ? 'Set status Offline' : 'Set status Online'"
+                        class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-[11px] font-bold transition-all active:scale-95 disabled:opacity-60 backdrop-blur-md"
+                        [ngClass]="isAvailable
+                          ? 'bg-emerald-400/20 border-emerald-300/40 text-white'
+                          : 'bg-black/25 border-white/20 text-white/80'">
+                        <span class="w-2 h-2 rounded-full"
+                            [ngClass]="isAvailable ? 'bg-emerald-300 shadow-[0_0_6px_rgba(110,231,183,0.9)]' : 'bg-slate-400'"></span>
+                        <span>{{ isAvailable ? 'Online' : 'Offline' }}</span>
+                        <span class="w-6 h-3.5 rounded-full p-0.5 transition-colors flex items-center"
+                            [ngClass]="isAvailable ? 'bg-emerald-400 justify-end' : 'bg-white/25 justify-start'">
+                            <span class="w-2.5 h-2.5 rounded-full bg-white shadow-xs"></span>
+                        </span>
+                    </button>
+                    <button type="button" (click)="toggleDarkMode()" aria-label="Toggle dark mode"
+                        class="lg:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center backdrop-blur-md active:scale-95 transition-all flex-shrink-0">
+                        <i-lucide [name]="isDarkMode ? 'sun' : 'moon'" class="w-[17px] h-[17px]"></i-lucide>
+                    </button>
+                </div>
             </div>
 
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h1 class="text-[22px] sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-tight">
+                    <h1 class="text-[24px] lg:text-3xl font-extrabold tracking-tight leading-tight">
                         Dr. {{ doctorFirstName }}
                     </h1>
-                    <p class="text-[12.5px] sm:text-sm text-emerald-50/85 mt-1 max-w-xl">
+                    <p class="text-[12.5px] sm:text-sm text-white/85 mt-1 max-w-xl">
                         Track today's patients, approve pending slots, and manage your clinic schedule in real time.
                     </p>
                 </div>
 
                 <button routerLink="/doctor/agenda"
-                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-primary-700 hover:bg-emerald-50 font-extrabold text-xs sm:text-sm py-3 px-5 rounded-2xl shadow-lg shadow-black/15 active:scale-95 transition-all flex-shrink-0">
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-[#0A6073] dark:text-primary-700 hover:bg-emerald-50 font-extrabold text-xs sm:text-sm py-3 px-5 rounded-full lg:rounded-2xl shadow-lg shadow-black/15 active:scale-95 transition-all flex-shrink-0">
                     <i-lucide name="calendar-check" class="w-4 h-4"></i-lucide>
                     <span>Open Agenda</span>
                     <i-lucide name="arrow-right" class="w-4 h-4"></i-lucide>

@@ -7,6 +7,7 @@ import { LucideAngularModule } from 'lucide-angular';
 import { MockApiService } from '../../../core/services/mock-api.service';
 import { BookingService, BookedAppointment, getLocalDateString } from '../../../core/services/booking.service';
 import { AuthService } from '../../../core/services/auth.service';
+import { ToastService } from '../../../core/services/toast.service';
 import { Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -21,7 +22,12 @@ export class DashboardComponent implements OnInit {
   private api = inject(MockApiService);
   private bookingService = inject(BookingService);
   private authService = inject(AuthService);
+  private toast = inject(ToastService);
   private destroyRef = inject(DestroyRef);
+
+  isAvailable = true;
+  isTogglingAvailability = false;
+  private doctorUid = '';
 
   appointments: BookedAppointment[] = [];
   filteredAppointments: BookedAppointment[] = [];
@@ -39,6 +45,15 @@ export class DashboardComponent implements OnInit {
   };
 
   ngOnInit() {
+    this.authService.currentUser$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(u => {
+        if (u && u.role === 'doctor') {
+          this.doctorUid = u.uid;
+          this.isAvailable = u.available ?? (u as any).isAvailable ?? true;
+        }
+      });
+
     const user = this.authService.currentUser;
     if (user && user.role === 'doctor') {
       this.bookingService.getDoctorAppointments(user.uid)
@@ -113,6 +128,36 @@ export class DashboardComponent implements OnInit {
       case 'cancelled': return 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/25';
       case 'completed': return 'bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-500/25';
       default: return 'bg-slate-500/15 text-slate-600 dark:text-slate-300 border border-slate-500/20';
+    }
+  }
+
+  get isDarkMode(): boolean {
+    return document.documentElement.classList.contains('dark');
+  }
+
+  toggleDarkMode() {
+    document.documentElement.classList.toggle('dark');
+  }
+
+  async toggleAvailability() {
+    if (!this.doctorUid || this.isTogglingAvailability) return;
+    const prev = this.isAvailable;
+    this.isAvailable = !prev;
+    this.isTogglingAvailability = true;
+
+    try {
+      await this.api.toggleDoctorAvailability(this.doctorUid);
+      this.toast.success(
+        this.isAvailable
+          ? 'You are now Online and available for bookings.'
+          : 'You are now Offline. New bookings are paused.',
+        this.isAvailable ? 'Online' : 'Offline'
+      );
+    } catch {
+      this.isAvailable = prev;
+      this.toast.error('Failed to update availability. Please try again.');
+    } finally {
+      this.isTogglingAvailability = false;
     }
   }
 }

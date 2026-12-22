@@ -276,4 +276,12 @@ export class TransactionsComponent implements OnInit {
   }
 
   trackByTxn(_: number, t: any) { return t.id; }
+
+  get isDarkMode(): boolean {
+    return document.documentElement.classList.contains('dark');
+  }
+
+  toggleDarkMode() {
+    document.documentElement.classList.toggle('dark');
+  }
 }
