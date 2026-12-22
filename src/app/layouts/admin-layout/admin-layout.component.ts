@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { filter } from 'rxjs/operators';
@@ -21,6 +21,8 @@ export class AdminLayoutComponent implements OnInit {
   private router = inject(Router);
   private authService = inject(AuthService);
   private paymentService = inject(PaymentService);
+
+  @ViewChild('mainScroll') mainScroll?: ElementRef<HTMLElement>;
 
   isRenewing = false;
   isLoading = false;
@@ -66,7 +68,16 @@ export class AdminLayoutComponent implements OnInit {
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: any) => {
       this.updateLayoutState(event.urlAfterRedirects);
+      this.scrollToTop();
     });
+  }
+
+  private scrollToTop() {
+    if (this.mainScroll?.nativeElement) {
+      this.mainScroll.nativeElement.scrollTo({ top: 0, behavior: 'auto' });
+      this.mainScroll.nativeElement.scrollTop = 0;
+    }
+    window.scrollTo(0, 0);
   }
 
   updateLayoutState(url: string) {

@@ -190,7 +190,7 @@
         </app-header>
 
         <!-- Content Area -->
-        <main class="flex-1 relative overflow-y-auto focus:outline-none scroll-smooth">
+        <main #mainScroll class="flex-1 relative overflow-y-auto focus:outline-none scroll-smooth">
             <div class="py-3 sm:py-4 lg:py-6" [ngClass]="mobileBottomTabs.length > 0 ? 'pb-24 lg:pb-6' : ''">
                 <div class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8">
                     <router-outlet></router-outlet>
