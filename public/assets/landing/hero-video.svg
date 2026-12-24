@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="vbg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6F7F7"/>
+      <stop offset="100%" stop-color="#DFF1FA"/>
+    </linearGradient>
+    <linearGradient id="vteal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17A5B6"/>
+      <stop offset="100%" stop-color="#0A6073"/>
+    </linearGradient>
+    <filter id="vshadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#0A6073" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" rx="28" fill="url(#vbg)"/>
+  <circle cx="130" cy="400" r="95" fill="#A7E8DC" fill-opacity="0.38"/>
+  <circle cx="670" cy="110" r="82" fill="#BAE6FD" fill-opacity="0.5"/>
+
+  <!-- Main Tablet Screen -->
+  <g filter="url(#vshadow)" transform="translate(150, 74)">
+    <rect width="500" height="334" rx="28" fill="#0F172A"/>
+    <rect x="14" y="14" width="472" height="306" rx="18" fill="#F0FAFA"/>
+    <!-- Top bar inside screen -->
+    <circle cx="42" cy="40" r="7" fill="#10B981"/>
+    <rect x="58" y="35" width="96" height="10" rx="5" fill="#0A6073" fill-opacity="0.22"/>
+    <rect x="388" y="28" width="76" height="24" rx="12" fill="#10B981" fill-opacity="0.18"/>
+    <circle cx="404" cy="40" r="4" fill="#10B981"/>
+    <rect x="415" y="36" width="38" height="8" rx="4" fill="#0A6073"/>
+
+    <!-- Doctor cartoon inside video call -->
+    <g transform="translate(150, 62)">
+      <circle cx="100" cy="84" r="76" fill="#D5EFF2"/>
+      <!-- Coat -->
+      <path d="M40 198c0-30 24-48 60-48s60 18 60 48v34H40v-34z" fill="#FFFFFF" stroke="#CBE5E8" stroke-width="3"/>
+      <path d="M80 150h40l-20 52-20-52z" fill="url(#vteal)"/>
+      <!-- Stethoscope -->
+      <path d="M74 156c-8 16-6 36 8 44" stroke="#0E93A5" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="84" cy="202" r="7" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>
+      <!-- Head -->
+      <circle cx="100" cy="96" r="40" fill="#F4C7A1"/>
+      <path d="M58 96c-4-34 18-56 44-56 26 0 46 22 42 58-8-14-16-24-42-26-22 0-34 8-44 24z" fill="#1E293B"/>
+      <circle cx="85" cy="94" r="3" fill="#0F172A"/>
+      <circle cx="115" cy="94" r="3" fill="#0F172A"/>
+      <path d="M88 112c6 7 18 7 24 0" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="74" cy="106" rx="6" ry="3.5" fill="#FB7185" fill-opacity="0.35"/>
+      <ellipse cx="126" cy="106" rx="6" ry="3.5" fill="#FB7185" fill-opacity="0.35"/>
+    </g>
+
+    <!-- Call Controls Bar -->
+    <g transform="translate(154, 258)">
+      <rect width="192" height="46" rx="23" fill="#FFFFFF" opacity="0.96"/>
+      <circle cx="38" cy="23" r="15" fill="#EAF4F5"/>
+      <rect x="33" y="16" width="10" height="11" rx="5" fill="#0E93A5"/>
+      <circle cx="96" cy="23" r="17" fill="#EF4444"/>
+      <path d="M87 24c5-4 13-4 18 0" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="154" cy="23" r="15" fill="#EAF4F5"/>
+      <rect x="147" y="18" width="14" height="10" rx="2.5" fill="#0E93A5"/>
+    </g>
+
+    <!-- Mini Patient PiP Window -->
+    <g transform="translate(362, 198)">
+      <rect width="104" height="92" rx="16" fill="#0A6073"/>
+      <circle cx="52" cy="40" r="19" fill="#F1C29B"/>
+      <path d="M32 38c2-16 12-22 22-22 10 0 18 8 18 24-6-8-14-12-22-12-8 0-12 4-18 10z" fill="#334155"/>
+      <circle cx="46" cy="40" r="2" fill="#0F172A"/>
+      <circle cx="58" cy="40" r="2" fill="#0F172A"/>
+      <path d="M47 48c3 3 7 3 10 0" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 84c2-16 12-24 26-24s24 8 26 24H26z" fill="#17A5B6"/>
+    </g>
+  </g>
+
+  <!-- Floating Chat Bubble Left -->
+  <g filter="url(#vshadow)" transform="translate(52, 168)">
+    <rect width="150" height="72" rx="18" fill="#FFFFFF"/>
+    <circle cx="32" cy="36" r="16" fill="#EAF4F5"/>
+    <path d="M25 34h14v9h-8l-4 3v-3h-2v-9z" fill="#0E93A5"/>
+    <rect x="58" y="25" width="70" height="8" rx="4" fill="#0A6073" fill-opacity="0.75"/>
+    <rect x="58" y="40" width="52" height="6" rx="3" fill="#94A3B8"/>
+  </g>
+
+  <!-- Floating Prescription Card Right -->
+  <g filter="url(#vshadow)" transform="translate(598, 224)">
+    <rect width="152" height="94" rx="20" fill="#FFFFFF"/>
+    <rect x="18" y="18" width="32" height="32" rx="10" fill="#ECFDF5"/>
+    <path d="M27 34l5 5 10-10" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="60" y="22" width="72" height="8" rx="4" fill="#0F172A" fill-opacity="0.75"/>
+    <rect x="60" y="36" width="50" height="6" rx="3" fill="#10B981"/>
+    <rect x="18" y="64" width="116" height="6" rx="3" fill="#EAF4F5"/>
+    <rect x="18" y="76" width="82" height="6" rx="3" fill="#EAF4F5"/>
+  </g>
+</svg>

@@ -10,24 +10,24 @@ import { SpecializationService, Specialty } from '../../../core/services/special
   standalone: true,
   imports: [CommonModule, RouterModule, LucideAngularModule],
   template: `
-    <div class="min-h-screen bg-slate-50 pb-12 overflow-hidden">
+    <div class="min-h-screen bg-[#F4FAFA] pb-12 overflow-hidden">
       <!-- Sticky App Header -->
-      <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-slate-100">
+      <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-[#D4EBEF]">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <a routerLink="/" aria-label="Back to Home"
-               class="w-9 h-9 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-emerald-600 hover:border-emerald-200 transition-colors">
+               class="w-9 h-9 rounded-xl bg-[#EAF4F5] border border-[#C6E6EB] flex items-center justify-center text-[#0A6073] hover:bg-[#0E93A5] hover:text-white transition-colors">
               <i-lucide name="arrow-left" class="w-4 h-4"></i-lucide>
             </a>
             <a routerLink="/" class="flex items-center gap-2">
               <img src="assets/hospital-athome-logo.jpg" alt="HospitalAthome" class="w-8 h-8 rounded-lg object-cover shadow-xs" />
-              <span class="text-lg font-bold text-slate-800 font-heading tracking-tight">
-                Hospital<span class="text-emerald-600">Athome</span>
+              <span class="text-lg font-extrabold text-slate-900 font-heading tracking-tight">
+                Hospital<span class="text-[#0E93A5]">Athome</span>
               </span>
             </a>
           </div>
-          <a routerLink="/specialties/doctors"
-             class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-bold transition-colors flex items-center gap-1.5">
+          <a routerLink="/doctors"
+             class="px-4 py-2 rounded-full bg-[#EAF4F5] text-[#0A6073] hover:bg-[#D5ECEF] text-xs font-extrabold transition-colors flex items-center gap-1.5">
             <i-lucide name="users" class="w-3.5 h-3.5"></i-lucide>
             <span>All Doctors</span>
           </a>
@@ -39,9 +39,9 @@ import { SpecializationService, Specialty } from '../../../core/services/special
         <!-- Title -->
         <div class="text-center mb-6 md:mb-14 reveal-header">
           <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-2 md:mb-4 font-heading tracking-tight leading-tight">
-            Browse by <span class="bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 to-teal-500">Specialty</span>
+            Browse by <span class="bg-clip-text text-transparent bg-gradient-to-r from-[#0E93A5] to-[#10B981]">Specialty</span>
           </h1>
-          <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base md:text-xl font-light">
+          <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base md:text-xl font-normal">
             Select a specialty to view our certified medical experts and book your consultation.
           </p>
         </div>
@@ -114,7 +114,7 @@ import { SpecializationService, Specialty } from '../../../core/services/special
 
     .card-bg-gradient {
       @apply absolute inset-0 opacity-100 transition-all duration-500;
-      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #eaf4f5 100%);
     }
 
     .shimmer-overlay {
@@ -130,18 +130,18 @@ import { SpecializationService, Specialty } from '../../../core/services/special
     }
 
     .specialty-card:hover {
-      transform: translateY(-8px) scale(1.03);
-      @apply shadow-xl shadow-emerald-200/50 border-emerald-300;
+      transform: translateY(-6px) scale(1.02);
+      @apply shadow-xl shadow-[#0E93A5]/15 border-[#0E93A5]/40;
     }
 
     .specialty-card:hover .card-bg-gradient {
-      background: linear-gradient(135deg, #f0fdf4 0%, #bbf7d0 100%);
+      background: linear-gradient(135deg, #f0fafa 0%, #d4ecef 100%);
     }
 
     .icon-container-mini {
-      @apply w-12 h-12 rounded-[1rem] bg-white shadow-sm border border-emerald-50
-             flex items-center justify-center text-emerald-600 flex-shrink-0
-             group-hover:scale-110 group-hover:rotate-6 group-hover:bg-emerald-600 
+      @apply w-12 h-12 rounded-[1rem] bg-white shadow-sm border border-[#C6E6EB]
+             flex items-center justify-center text-[#0E93A5] flex-shrink-0
+             group-hover:scale-110 group-hover:rotate-3 group-hover:bg-[#0E93A5]
              group-hover:text-white transition-all duration-500 ease-in-out;
     }
 

@@ -10,30 +10,30 @@ import { MockApiService } from '../../../core/services/mock-api.service';
   standalone: true,
   imports: [CommonModule, RouterModule, LucideAngularModule],
   template: `
-    <div class="min-h-screen bg-slate-50 pb-12 overflow-hidden">
+    <div class="min-h-screen bg-[#F4FAFA] pb-12 overflow-hidden">
       <!-- Background orbs -->
-      <div class="fixed inset-0 pointer-events-none opacity-20">
-        <div class="absolute top-[-10%] right-[-5%] w-[40rem] h-[40rem] bg-emerald-100 rounded-full blur-[100px]"></div>
-        <div class="absolute bottom-[-5%] left-[-10%] w-[35rem] h-[35rem] bg-teal-50 rounded-full blur-[100px]"></div>
+      <div class="fixed inset-0 pointer-events-none opacity-40">
+        <div class="absolute top-[-10%] right-[-5%] w-[40rem] h-[40rem] bg-[#17A5B6]/15 rounded-full blur-[100px]"></div>
+        <div class="absolute bottom-[-5%] left-[-10%] w-[35rem] h-[35rem] bg-emerald-100 rounded-full blur-[100px]"></div>
       </div>
 
       <!-- Sticky App Header -->
-      <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-slate-100">
+      <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-[#D4EBEF]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <a routerLink="/specialties" aria-label="Back to Specialties"
-               class="w-9 h-9 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-emerald-600 hover:border-emerald-200 transition-colors">
+               class="w-9 h-9 rounded-xl bg-[#EAF4F5] border border-[#C6E6EB] flex items-center justify-center text-[#0A6073] hover:bg-[#0E93A5] hover:text-white transition-colors">
               <i-lucide name="arrow-left" class="w-4 h-4"></i-lucide>
             </a>
             <a routerLink="/" class="flex items-center gap-2">
               <img src="assets/hospital-athome-logo.jpg" alt="HospitalAthome" class="w-8 h-8 rounded-lg object-cover shadow-xs" />
-              <span class="text-lg font-bold text-slate-800 font-heading tracking-tight">
-                Hospital<span class="text-emerald-600">Athome</span>
+              <span class="text-lg font-extrabold text-slate-900 font-heading tracking-tight">
+                Hospital<span class="text-[#0E93A5]">Athome</span>
               </span>
             </a>
           </div>
           <a routerLink="/specialties"
-             class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-bold transition-colors flex items-center gap-1.5">
+             class="px-4 py-2 rounded-full bg-[#EAF4F5] text-[#0A6073] hover:bg-[#D5ECEF] text-xs font-extrabold transition-colors flex items-center gap-1.5">
             <i-lucide name="layout-grid" class="w-3.5 h-3.5"></i-lucide>
             <span>Specialties</span>
           </a>
@@ -44,12 +44,12 @@ import { MockApiService } from '../../../core/services/mock-api.service';
         
         <!-- Breadcrumbs -->
         <nav class="flex flex-wrap items-center mb-4 md:mb-6 text-[10px] sm:text-[11px] uppercase tracking-widest font-black text-slate-400 reveal-header">
-          <a routerLink="/" class="hover:text-emerald-600 transition-colors">Home</a>
+          <a routerLink="/" class="hover:text-[#0E93A5] transition-colors">Home</a>
           <span class="mx-2 sm:mx-3 text-slate-300">/</span>
-          <a routerLink="/specialties" class="hover:text-emerald-600 transition-colors">Specialties</a>
+          <a routerLink="/specialties" class="hover:text-[#0E93A5] transition-colors">Specialties</a>
           <ng-container *ngIf="selectedSpecialty">
             <span class="mx-2 sm:mx-3 text-slate-300">/</span>
-            <span class="text-emerald-700 bg-emerald-50 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg">{{ selectedSpecialty }}</span>
+            <span class="text-[#0A6073] bg-[#EAF4F5] px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full">{{ selectedSpecialty }}</span>
           </ng-container>
         </nav>
 
@@ -57,9 +57,9 @@ import { MockApiService } from '../../../core/services/mock-api.service';
         <div class="flex flex-col lg:flex-row lg:items-center justify-between mb-6 md:mb-10 gap-4 reveal-header">
           <div class="max-w-3xl">
             <h1 class="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-2 md:mb-4 font-heading tracking-tight leading-tight">
-              Our <span class="bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 to-teal-500">{{ selectedSpecialty || 'Medical' }}</span> Specialists
+              Our <span class="bg-clip-text text-transparent bg-gradient-to-r from-[#0E93A5] to-[#10B981]">{{ selectedSpecialty || 'Medical' }}</span> Specialists
             </h1>
-            <p class="text-slate-500 text-sm sm:text-base md:text-xl font-light max-w-2xl leading-relaxed">
+            <p class="text-slate-600 text-sm sm:text-base md:text-xl font-normal max-w-2xl leading-relaxed">
               Handpicked medical experts ensuring you receive world-class care and personalized attention.
             </p>
           </div>

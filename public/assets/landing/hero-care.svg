@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7F7F9"/>
+      <stop offset="55%" stop-color="#F4FCFC"/>
+      <stop offset="100%" stop-color="#DDF2F4"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17A5B6"/>
+      <stop offset="100%" stop-color="#0A6073"/>
+    </linearGradient>
+    <linearGradient id="mintGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#0E93A5"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0A6073" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" rx="28" fill="url(#bg)"/>
+  <!-- Soft decorative blobs -->
+  <circle cx="115" cy="95" r="78" fill="#BAE6EA" fill-opacity="0.45"/>
+  <circle cx="695" cy="410" r="105" fill="#A7E8DC" fill-opacity="0.4"/>
+  <circle cx="655" cy="90" r="46" fill="#FFFFFF" fill-opacity="0.7"/>
+  <circle cx="210" cy="425" r="34" fill="#17A5B6" fill-opacity="0.1"/>
+
+  <!-- Floor oval -->
+  <ellipse cx="400" cy="436" rx="270" ry="24" fill="#0E93A5" fill-opacity="0.09"/>
+
+  <!-- Floating Health Dashboard Card (back left) -->
+  <g filter="url(#shadow)" transform="translate(56, 130)">
+    <rect width="170" height="122" rx="20" fill="#FFFFFF"/>
+    <circle cx="30" cy="30" r="14" fill="#EAF4F5"/>
+    <path d="M22 30h5l2.5-6 4 12 2.5-6h4" stroke="#0E93A5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="54" y="22" width="76" height="8" rx="4" fill="#0F172A" fill-opacity="0.15"/>
+    <rect x="54" y="36" width="52" height="6" rx="3" fill="#0E93A5" fill-opacity="0.35"/>
+    <path d="M22 86 L48 72 L76 80 L108 58 L146 66" stroke="url(#mintGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="108" cy="58" r="5" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="22" y="98" width="124" height="6" rx="3" fill="#EAF4F5"/>
+  </g>
+
+  <!-- Floating Verified Shield (top right) -->
+  <g filter="url(#shadow)" transform="translate(585, 92)">
+    <rect width="142" height="72" rx="18" fill="#FFFFFF"/>
+    <rect x="14" y="16" width="40" height="40" rx="12" fill="url(#tealGrad)"/>
+    <path d="M34 26l10 4v7c0 6.5-4.3 11.4-10 13-5.7-1.6-10-6.5-10-13v-7l10-4z" fill="#FFFFFF" fill-opacity="0.2" stroke="#FFFFFF" stroke-width="1.8"/>
+    <path d="M30 37l3 3 6-6" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="64" y="24" width="60" height="8" rx="4" fill="#0F172A" fill-opacity="0.78"/>
+    <rect x="64" y="39" width="42" height="6" rx="3" fill="#10B981"/>
+  </g>
+
+  <!-- Floating Appointment Pill (bottom right) -->
+  <g filter="url(#shadow)" transform="translate(560, 290)">
+    <rect width="176" height="82" rx="20" fill="#FFFFFF"/>
+    <circle cx="38" cy="41" r="20" fill="#ECFDF5"/>
+    <path d="M31 41l5 5 10-10" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="68" y="25" width="84" height="9" rx="4.5" fill="#0A6073"/>
+    <rect x="68" y="42" width="62" height="7" rx="3.5" fill="#94A3B8"/>
+    <rect x="68" y="55" width="44" height="6" rx="3" fill="#17A5B6" fill-opacity="0.45"/>
+  </g>
+
+  <!-- Main Cartoon Doctor (Left-Center) -->
+  <g transform="translate(230, 88)">
+    <!-- Coat shadow -->
+    <rect x="26" y="160" width="140" height="186" rx="44" fill="#DCECEF"/>
+    <!-- Legs -->
+    <rect x="52" y="290" width="32" height="58" rx="14" fill="#0A6073"/>
+    <rect x="108" y="290" width="32" height="58" rx="14" fill="#0A6073"/>
+    <ellipse cx="66" cy="348" rx="22" ry="9" fill="#0F172A"/>
+    <ellipse cx="126" cy="348" rx="22" ry="9" fill="#0F172A"/>
+    <!-- White coat body -->
+    <path d="M32 182c0-28 24-46 64-46s64 18 64 46l8 122H24l8-122z" fill="#FFFFFF" stroke="#D5EAEE" stroke-width="3"/>
+    <!-- Scrubs V-neck -->
+    <path d="M74 138h44l-22 68-22-68z" fill="url(#tealGrad)"/>
+    <!-- Stethoscope -->
+    <path d="M68 148c-12 22-8 56 8 68" stroke="#0E93A5" stroke-width="5" stroke-linecap="round"/>
+    <path d="M124 148c12 22 8 56-8 68" stroke="#0E93A5" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="116" cy="222" r="10" fill="#17A5B6" stroke="#FFFFFF" stroke-width="3"/>
+    <!-- Coat pocket + badge -->
+    <rect x="114" y="218" width="34" height="26" rx="6" fill="#EAF4F5"/>
+    <rect x="44" y="198" width="24" height="16" rx="4" fill="#10B981" fill-opacity="0.25"/>
+    <!-- Left Arm waving / holding tablet -->
+    <path d="M34 176c-22 14-34 38-28 66" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="6" cy="242" r="14" fill="#F4C7A1"/>
+    <!-- Right Arm gesturing -->
+    <path d="M158 176c24 14 40 34 46 58" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="206" cy="236" r="14" fill="#F4C7A1"/>
+    <!-- Neck -->
+    <rect x="82" y="116" width="28" height="28" rx="12" fill="#EBB990"/>
+    <!-- Head -->
+    <circle cx="96" cy="82" r="46" fill="#F4C7A1"/>
+    <!-- Hair -->
+    <path d="M52 78c-2-34 22-56 46-54 24-2 46 18 44 50-10-18-24-26-44-24-22-2-36 8-46 28z" fill="#1E293B"/>
+    <!-- Ears -->
+    <circle cx="49" cy="86" r="9" fill="#EBB990"/>
+    <circle cx="143" cy="86" r="9" fill="#EBB990"/>
+    <!-- Glasses -->
+    <rect x="65" y="75" width="24" height="18" rx="6" stroke="#0A6073" stroke-width="3" fill="#FFFFFF" fill-opacity="0.35"/>
+    <rect x="103" y="75" width="24" height="18" rx="6" stroke="#0A6073" stroke-width="3" fill="#FFFFFF" fill-opacity="0.35"/>
+    <path d="M89 84h14" stroke="#0A6073" stroke-width="3"/>
+    <!-- Eyes & smile -->
+    <circle cx="77" cy="84" r="3.2" fill="#0F172A"/>
+    <circle cx="115" cy="84" r="3.2" fill="#0F172A"/>
+    <path d="M82 103c8 8 20 8 28 0" stroke="#9A3412" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Blush -->
+    <ellipse cx="68" cy="98" rx="7" ry="4" fill="#FB7185" fill-opacity="0.3"/>
+    <ellipse cx="124" cy="98" rx="7" ry="4" fill="#FB7185" fill-opacity="0.3"/>
+  </g>
+
+  <!-- Friendly Cartoon Patient (Right) -->
+  <g transform="translate(415, 134)">
+    <!-- Legs -->
+    <rect x="34" y="242" width="28" height="58" rx="12" fill="#334155"/>
+    <rect x="82" y="242" width="28" height="58" rx="12" fill="#334155"/>
+    <ellipse cx="48" cy="300" rx="20" ry="8" fill="#0E93A5"/>
+    <ellipse cx="96" cy="300" rx="20" ry="8" fill="#0E93A5"/>
+    <!-- Sweater -->
+    <path d="M18 144c0-26 22-42 54-42s54 16 54 42l6 106H12l6-106z" fill="url(#tealGrad)"/>
+    <!-- Arms holding tablet -->
+    <path d="M18 158c-16 14-18 36-6 50" stroke="#17A5B6" stroke-width="20" stroke-linecap="round"/>
+    <path d="M126 158c16 14 14 36-2 50" stroke="#17A5B6" stroke-width="20" stroke-linecap="round"/>
+    <!-- Tablet -->
+    <rect x="26" y="182" width="84" height="54" rx="10" fill="#0F172A"/>
+    <rect x="32" y="188" width="72" height="42" rx="6" fill="#EAF4F5"/>
+    <path d="M40 214h12l4-10 6 16 5-8h26" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="26" cy="208" r="10" fill="#F1C29B"/>
+    <circle cx="110" cy="208" r="10" fill="#F1C29B"/>
+    <!-- Neck & Head -->
+    <rect x="60" y="88" width="24" height="22" rx="10" fill="#E3B18A"/>
+    <circle cx="72" cy="58" r="38" fill="#F1C29B"/>
+    <!-- Hair -->
+    <path d="M32 62c0-30 18-48 40-48 26 0 42 18 42 52-8-14-14-26-42-26-22 0-32 10-40 22z" fill="#334155"/>
+    <!-- Eyes & smile -->
+    <circle cx="58" cy="58" r="3" fill="#0F172A"/>
+    <circle cx="86" cy="58" r="3" fill="#0F172A"/>
+    <path d="M61 73c6 6 16 6 22 0" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="49" cy="69" rx="6" ry="3.5" fill="#FB7185" fill-opacity="0.32"/>
+    <ellipse cx="95" cy="69" rx="6" ry="3.5" fill="#FB7185" fill-opacity="0.32"/>
+  </g>
+
+  <!-- Floating Heart Badge -->
+  <g filter="url(#shadow)" transform="translate(362, 62)">
+    <circle cx="28" cy="28" r="28" fill="#FFFFFF"/>
+    <path d="M28 40s-12-7.2-12-15.5c0-4.4 3.4-7.5 7.4-7.5 2.4 0 4 1.3 4.6 2.5.6-1.2 2.2-2.5 4.6-2.5 4 0 7.4 3.1 7.4 7.5C40 32.8 28 40 28 40z" fill="#10B981"/>
+  </g>
+</svg>

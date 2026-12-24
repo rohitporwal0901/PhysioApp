@@ -29,7 +29,15 @@ export class DoctorProfileComponent implements OnInit {
 
     doctor: any = null;
     activeTab: 'profile' | 'book' = 'profile';
+    profileTab: 'appointment' | 'details' = 'appointment';
+    bookingStage: 'date' | 'slot' = 'date';
     isProcessing = false;
+
+    // Month calendar state (matches internal book-appointment flow)
+    weekDayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    monthViewYear = new Date().getFullYear();
+    monthViewMonth = new Date().getMonth();
+    monthGridDays: Array<{ dayNum: number; dateStr: string; isPast: boolean; isToday: boolean } | null> = [];
 
     // Booking form
     selectedDate = getLocalDateString();
@@ -57,7 +65,9 @@ export class DoctorProfileComponent implements OnInit {
       'https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=600&auto=format&fit=crop'
     ];
 
-    ngOnInit() {
+    async ngOnInit() {
+        this.buildMonthGrid();
+
         // Try to get doctor from navigation state
         const nav = this.router.getCurrentNavigation();
         const state = nav?.extras?.state as { doctor: any };
@@ -70,17 +80,109 @@ export class DoctorProfileComponent implements OnInit {
             this.api.getDoctors().subscribe(docs => {
                 this.doctor = docs.find(d => d.id === docId) || docs[0];
                 this.setDefaultConsultationType();
-            });
-        }
-        
-        this.route.queryParams.subscribe(params => {
-            if (params['tab'] === 'book') {
-                if (this.isPatientRegistered) {
-                    this.activeTab = 'book';
+                if (this.doctor && this.selectedDate) {
                     this.onDateChange();
                 }
+            });
+        }
+
+        // Wait for auth to settle so returning from /login?returnUrl=...?tab=book opens the slot step reliably
+        await this.authService.waitForAuth();
+        this.route.queryParams.subscribe(params => {
+            if (params['tab'] === 'book' && this.isPatientRegistered) {
+                this.activeTab = 'book';
+                this.bookingStage = 'slot';
+                this.bookingError = '';
+                this.onDateChange();
             }
         });
+    }
+
+    get monthViewLabel(): string {
+        const d = new Date(this.monthViewYear, this.monthViewMonth, 1);
+        return d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+    }
+
+    get canGoPrevMonth(): boolean {
+        const now = new Date();
+        return this.monthViewYear > now.getFullYear() ||
+            (this.monthViewYear === now.getFullYear() && this.monthViewMonth > now.getMonth());
+    }
+
+    get formattedDate(): string {
+        if (!this.selectedDate) return '';
+        const d = new Date(this.selectedDate + 'T00:00:00');
+        return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    shiftMonth(delta: number) {
+        if (delta < 0 && !this.canGoPrevMonth) return;
+        const next = new Date(this.monthViewYear, this.monthViewMonth + delta, 1);
+        this.monthViewYear = next.getFullYear();
+        this.monthViewMonth = next.getMonth();
+        this.buildMonthGrid();
+    }
+
+    private buildMonthGrid() {
+        const firstDay = new Date(this.monthViewYear, this.monthViewMonth, 1).getDay();
+        const daysInMonth = new Date(this.monthViewYear, this.monthViewMonth + 1, 0).getDate();
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const todayStr = getLocalDateString(today);
+
+        const cells: Array<{ dayNum: number; dateStr: string; isPast: boolean; isToday: boolean } | null> = [];
+        for (let i = 0; i < firstDay; i++) cells.push(null);
+
+        for (let d = 1; d <= daysInMonth; d++) {
+            const cellDate = new Date(this.monthViewYear, this.monthViewMonth, d);
+            const dateStr = getLocalDateString(cellDate);
+            cells.push({
+                dayNum: d,
+                dateStr,
+                isPast: cellDate.getTime() < today.getTime(),
+                isToday: dateStr === todayStr
+            });
+        }
+        this.monthGridDays = cells;
+    }
+
+    pickMonthDate(dateStr: string, isPast: boolean) {
+        if (isPast) return;
+        this.selectedDate = dateStr;
+        this.prevDate = dateStr;
+        this.selectedSlot = '';
+        this.onDateChange();
+    }
+
+    goToSlotStep() {
+        if (!this.isPatientRegistered) {
+            this.startBooking();
+            return;
+        }
+        this.bookingError = '';
+        this.bookingStage = 'slot';
+        this.activeTab = 'book';
+        this.onDateChange();
+    }
+
+    backToDateStep() {
+        this.bookingStage = 'date';
+        this.bookingError = '';
+    }
+
+    trackByGridIndex(index: number): number {
+        return index;
+    }
+
+    onBookTabClick() {
+        if (this.isPatientRegistered) {
+            this.activeTab = 'book';
+            this.bookingStage = 'slot';
+            this.bookingError = '';
+            this.onDateChange();
+        } else {
+            this.startBooking();
+        }
     }
 
     /** Check if the patient is registered */

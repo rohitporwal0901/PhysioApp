@@ -73,17 +73,17 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     private heroImageInterval: any;
     heroImages = [
         {
-            url: 'assets/hero/doctor-care.jpg',
+            url: 'assets/landing/hero-care.svg',
             label: 'Expert Medical Care',
             caption: 'Trusted doctors across all medical specialties'
         },
         {
-            url: 'assets/hero/slide-2.jpg',
+            url: 'assets/landing/hero-video.svg',
             label: '24/7 Video Consultation',
             caption: 'Connect with verified specialists in minutes'
         },
         {
-            url: 'assets/hero/slide-3.jpg',
+            url: 'assets/landing/hero-labs.svg',
             label: 'Home Lab Diagnostics',
             caption: 'Certified sample pickup & digital reports'
         }

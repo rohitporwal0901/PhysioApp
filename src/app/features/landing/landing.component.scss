@@ -11,16 +11,16 @@ html {
   scroll-behavior: smooth;
 }
 
-/* ── Text gradient ── */
+/* ── Text gradient (Carewell Light Teal Palette) ── */
 .text-gradient {
-  background: linear-gradient(135deg, #0F9B8E, #10B981);
+  background: linear-gradient(135deg, #0E93A5, #17A5B6 55%, #10B981);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .text-gradient-animated {
-  background: linear-gradient(130deg, #0F9B8E 0%, #10B981 40%, #34D399 70%, #0F9B8E 100%);
+  background: linear-gradient(130deg, #0A6073 0%, #0E93A5 40%, #17A5B6 70%, #10B981 100%);
   background-size: 220% 220%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -40,26 +40,26 @@ html {
   }
 }
 
-/* ── Section chips ── */
+/* ── Section chips (Carewell Teal) ── */
 .section-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #edfaf8;
-  border: 1px solid #a8e9de;
-  color: #0b6e64;
+  background: #eaf4f5;
+  border: 1px solid #b8dfe4;
+  color: #0a6073;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 5px 14px;
+  padding: 6px 14px;
   border-radius: 999px;
 
   &::before {
     content: '';
-    width: 5px;
-    height: 5px;
-    background: #0F9B8E;
+    width: 6px;
+    height: 6px;
+    background: #0e93a5;
     border-radius: 50%;
   }
 }
@@ -68,28 +68,28 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(15, 155, 142, 0.15);
-  border: 1px solid rgba(15, 155, 142, 0.3);
-  color: #6fd8ca;
+  background: #ffffff;
+  border: 1px solid #b8dfe4;
+  color: #0a6073;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 5px 14px;
+  padding: 6px 14px;
   border-radius: 999px;
 
   &::before {
     content: '';
-    width: 5px;
-    height: 5px;
-    background: #3cc0b0;
+    width: 6px;
+    height: 6px;
+    background: #10b981;
     border-radius: 50%;
   }
 }
 
 /* ── Primary button ── */
 .btn-primary {
-  background: linear-gradient(135deg, #0F9B8E, #059669);
+  background: linear-gradient(135deg, #17a5b6, #0a6073);
   border: none;
   position: relative;
   overflow: hidden;
@@ -153,7 +153,7 @@ nav {
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, #0F9B8E, #10B981);
+    background: linear-gradient(90deg, #17a5b6, #0a6073);
     border-radius: 1px;
     transform: scaleX(0);
     transform-origin: left;
@@ -161,7 +161,7 @@ nav {
   }
 
   &:hover {
-    color: #0F9B8E;
+    color: #0e93a5;
 
     &::after {
       transform: scaleX(1);
@@ -307,6 +307,7 @@ nav {
   from {
     transform: scale(1);
   }
+
   to {
     transform: scale(1.08);
   }
@@ -582,444 +583,439 @@ nav {
 /* ── Doctor cards ── */
 .doctor-card {
   position: relative;
+  background: #f8fcfc;
+  border-color: #e2f0f2;
 
-  &::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    background: linear-gradient(135deg, transparent, transparent);
-    border-radius: 1.1rem;
-    z-index: -1;
-    transition: all 0.4s ease;
-    opacity: 0;
-  }
-
-  &:hover::before {
-    background: linear-gradient(135deg, #0F9B8E, #10B981, #34D399);
-    opacity: 1;
-  }
-
-  &:not(.is-visible) {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  &.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  transition: opacity 0.55s ease,
-  transform 0.55s ease,
-  box-shadow 0.45s ease !important;
-}
-
-/* ── Lab cards ── */
-.lab-card {
-  transition: all 0.4s ease;
-
-  &--unavailable {
-    opacity: 0.7;
-    filter: grayscale(0.3);
 
     &:hover {
-      opacity: 0.8;
-      filter: grayscale(0.15);
+      background: #ffffff;
+      border-color: #0e93a5;
+      box-shadow: 0 18px 40px rgba(14, 147, 165, 0.14);
+    }
+
+    &:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    &.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    transition: opacity 0.55s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease !important;
+  }
+
+  /* ── Lab cards ── */
+  .lab-card {
+    transition: all 0.4s ease;
+
+    &--unavailable {
+      opacity: 0.7;
+      filter: grayscale(0.3);
+
+      &:hover {
+        opacity: 0.8;
+        filter: grayscale(0.15);
+      }
     }
   }
-}
 
-/* ── Skeleton shimmer ── */
-.skeleton-shimmer {
-  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite linear;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
+  /* ── Skeleton shimmer ── */
+  .skeleton-shimmer {
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
   }
 
-  100% {
-    background-position: 200% 0;
-  }
-}
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
 
-/* ── Platform card ── */
-.platform-card {
-  border: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-/* ── Why choose items ── */
-.why-item {
-  &:not(.is-visible) {
-    opacity: 0.6;
-  }
-}
-
-/* ── Testimonials ── */
-.testimonial-featured-card {
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  min-height: 200px;
-  animation: testimonialSlide 0.5s ease both;
-}
-
-@keyframes testimonialSlide {
-  from {
-    opacity: 0.7;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.testimonial-dot {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  transition: all 0.3s ease;
-  opacity: 0.45;
-  overflow: hidden;
-
-  &.active {
-    width: 44px;
-    height: 44px;
-    border-color: #0F9B8E;
-    opacity: 1;
-    box-shadow: 0 0 0 3px rgba(15, 155, 142, 0.25);
-  }
-}
-
-.mini-testimonial-card {
-  transition: all 0.25s ease;
-
-  &:hover {
-    transform: translateY(-3px);
-  }
-
-  &.active-card {
-    background: rgba(255, 255, 255, 0.12) !important;
-    border-color: rgba(15, 155, 142, 0.35) !important;
-    box-shadow: 0 0 16px rgba(15, 155, 142, 0.1);
-  }
-}
-
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* ── FAQ accordion ── */
-.faq-item {
-  transition: border-color 0.2s ease;
-
-  &.faq-open {
-    border-color: #a8e9de;
-  }
-}
-
-.faq-body {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-
-  &--open {
-    max-height: 300px;
-  }
-}
-
-.faq-chevron {
-  transition: all 0.3s ease;
-
-  &--open {
-    background: #edfaf8;
-    transform: rotate(180deg);
-
-    i-lucide {
-      color: #0F9B8E !important;
+    100% {
+      background-position: 200% 0;
     }
   }
-}
 
-/* ── Gradient color utilities for service icons ── */
-.from-primary-400 {
-  --tw-gradient-from: #3cc0b0;
-}
-
-.to-primary-600 {
-  --tw-gradient-to: #0d8679;
-}
-
-.from-rose-400 {
-  --tw-gradient-from: #fb7185;
-}
-
-.to-rose-600 {
-  --tw-gradient-to: #e11d48;
-}
-
-.from-amber-400 {
-  --tw-gradient-from: #fbbf24;
-}
-
-.to-amber-600 {
-  --tw-gradient-to: #d97706;
-}
-
-.from-violet-400 {
-  --tw-gradient-from: #a78bfa;
-}
-
-.to-violet-600 {
-  --tw-gradient-to: #7c3aed;
-}
-
-.from-secondary-400 {
-  --tw-gradient-from: #34D399;
-}
-
-.to-secondary-600 {
-  --tw-gradient-to: #059669;
-}
-
-.from-accent-400 {
-  --tw-gradient-from: #38bdf8;
-}
-
-.to-accent-600 {
-  --tw-gradient-to: #0284c7;
-}
-
-/* ── Pulse glow utility ── */
-@keyframes pulseGlow {
-
-  0%,
-  100% {
-    box-shadow: 0 0 12px rgba(15, 155, 142, 0.2);
+  /* ── Platform card ── */
+  .platform-card {
+    border: 1px solid rgba(255, 255, 255, 0.15);
   }
 
-  50% {
-    box-shadow: 0 0 28px rgba(15, 155, 142, 0.45);
-  }
-}
-
-/* ── Animation delays ── */
-.animation-delay-1000 {
-  animation-delay: 1s;
-}
-
-.animation-delay-2000 {
-  animation-delay: 2s;
-}
-
-.animation-delay-4000 {
-  animation-delay: 4s;
-}
-
-/* ── Mobile hero image ── */
-.hero-mobile-image {
-  animation: scaleFade 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s both;
-}
-
-/* ── Safe area for bottom CTA ── */
-.safe-area-bottom {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-/* ── Mobile responsiveness & GPU optimization ── */
-@media (max-width: 767px) {
-
-  /* Disable heavy GPU backdrop-blur and large blur orbs on mobile to prevent scroll lag */
-  .orb {
-    display: none !important;
-  }
-
-  .backdrop-blur-sm,
-  .backdrop-blur-md,
-  .backdrop-blur-xl {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-}
-
-@media (max-width: 640px) {
-  .hero-section {
-    min-height: 100dvh;
-    padding-bottom: 4.5rem;
-  }
-
-  .hero-content h1 {
-    font-size: 2.2rem;
-    line-height: 1.12;
-  }
-
-  .search-widget {
-    max-width: 100%;
-  }
-
-  .floating-card {
-    display: none !important;
-  }
-
-  /* Better section headings on mobile */
-  .section-chip {
-    font-size: 0.65rem;
-    padding: 4px 10px;
-  }
-
-  /* Compact stat cards on smaller screens */
-  .stat-card {
-    .text-3xl {
-      font-size: 1.6rem;
+  /* ── Why choose items ── */
+  .why-item {
+    &:not(.is-visible) {
+      opacity: 0.6;
     }
   }
-}
 
-@media (max-width: 380px) {
-  .hero-content h1 {
-    font-size: 1.9rem;
+  /* ── Testimonials ── */
+  .testimonial-featured-card {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 200px;
+    animation: testimonialSlide 0.5s ease both;
   }
 
-  .stat-card {
-    .text-3xl {
-      font-size: 1.4rem;
+  @keyframes testimonialSlide {
+    from {
+      opacity: 0.7;
+      transform: translateY(8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
-}
 
-/* ── Tablet improvements ── */
-@media (min-width: 641px) and (max-width: 1023px) {
-  .hero-section {
-    min-height: auto;
-  }
-}
+  .testimonial-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    opacity: 0.45;
+    overflow: hidden;
 
-/* ── Tap highlight removal ── */
-a,
-button {
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* ── Floating Booking Card (HealthHub Theme) ── */
-.reveal-side {
-  animation: revealSide 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-@keyframes revealSide {
-  from {
-    opacity: 0;
-    transform: translateX(120px) scale(0.9);
+    &.active {
+      width: 44px;
+      height: 44px;
+      border-color: #0F9B8E;
+      opacity: 1;
+      box-shadow: 0 0 0 3px rgba(15, 155, 142, 0.25);
+    }
   }
 
-  to {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
-}
+  .mini-testimonial-card {
+    transition: all 0.25s ease;
 
-@keyframes bounce-subtle {
+    &:hover {
+      transform: translateY(-3px);
+    }
 
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.animate-bounce-subtle {
-  animation: bounce-subtle 3s infinite ease-in-out;
-}
-
-/* Card Shine Effect */
-.card-shine {
-  position: relative;
-  overflow: hidden;
-  mask-image: -webkit-radial-gradient(white, black); // Fixes overflow:hidden on some browsers with border-radius
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -150%;
-    width: 200%;
-    height: 200%;
-    background: linear-gradient(115deg,
-        transparent 0%,
-        transparent 40%,
-        rgba(255, 255, 255, 0.15) 50%,
-        transparent 60%,
-        transparent 100%);
-    transition: left 0.75s ease;
-    pointer-events: none;
-    z-index: 20;
+    &.active-card {
+      background: rgba(255, 255, 255, 0.12) !important;
+      border-color: rgba(15, 155, 142, 0.35) !important;
+      box-shadow: 0 0 16px rgba(15, 155, 142, 0.1);
+    }
   }
 
-  &:hover::before {
-    left: 150%;
-  }
-}
-
-@media (max-width: 768px) {
-  .fixed.bottom-6.right-6 {
-    bottom: 5.5rem !important;
-    /* Move above the mobile bottom CTA */
-    right: 1.2rem !important;
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
-  /* Different entry for mobile arrow */
+  /* ── FAQ accordion ── */
+  .faq-item {
+    transition: border-color 0.2s ease;
+
+    &.faq-open {
+      border-color: #a8e9de;
+    }
+  }
+
+  .faq-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &--open {
+      max-height: 300px;
+    }
+  }
+
+  .faq-chevron {
+    transition: all 0.3s ease;
+
+    &--open {
+      background: #edfaf8;
+      transform: rotate(180deg);
+
+      i-lucide {
+        color: #0F9B8E !important;
+      }
+    }
+  }
+
+  /* ── Gradient color utilities for service icons ── */
+  .from-primary-400 {
+    --tw-gradient-from: #3cc0b0;
+  }
+
+  .to-primary-600 {
+    --tw-gradient-to: #0d8679;
+  }
+
+  .from-rose-400 {
+    --tw-gradient-from: #fb7185;
+  }
+
+  .to-rose-600 {
+    --tw-gradient-to: #e11d48;
+  }
+
+  .from-amber-400 {
+    --tw-gradient-from: #fbbf24;
+  }
+
+  .to-amber-600 {
+    --tw-gradient-to: #d97706;
+  }
+
+  .from-violet-400 {
+    --tw-gradient-from: #a78bfa;
+  }
+
+  .to-violet-600 {
+    --tw-gradient-to: #7c3aed;
+  }
+
+  .from-secondary-400 {
+    --tw-gradient-from: #34D399;
+  }
+
+  .to-secondary-600 {
+    --tw-gradient-to: #059669;
+  }
+
+  .from-accent-400 {
+    --tw-gradient-from: #38bdf8;
+  }
+
+  .to-accent-600 {
+    --tw-gradient-to: #0284c7;
+  }
+
+  /* ── Pulse glow utility ── */
+  @keyframes pulseGlow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 12px rgba(15, 155, 142, 0.2);
+    }
+
+    50% {
+      box-shadow: 0 0 28px rgba(15, 155, 142, 0.45);
+    }
+  }
+
+  /* ── Animation delays ── */
+  .animation-delay-1000 {
+    animation-delay: 1s;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+
+  /* ── Mobile hero image ── */
+  .hero-mobile-image {
+    animation: scaleFade 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s both;
+  }
+
+  /* ── Safe area for bottom CTA ── */
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* ── Mobile responsiveness & GPU optimization ── */
+  @media (max-width: 767px) {
+
+    /* Disable heavy GPU backdrop-blur and large blur orbs on mobile to prevent scroll lag */
+    .orb {
+      display: none !important;
+    }
+
+    .backdrop-blur-sm,
+    .backdrop-blur-md,
+    .backdrop-blur-xl {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero-section {
+      min-height: 100dvh;
+      padding-bottom: 4.5rem;
+    }
+
+    .hero-content h1 {
+      font-size: 2.2rem;
+      line-height: 1.12;
+    }
+
+    .search-widget {
+      max-width: 100%;
+    }
+
+    .floating-card {
+      display: none !important;
+    }
+
+    /* Better section headings on mobile */
+    .section-chip {
+      font-size: 0.65rem;
+      padding: 4px 10px;
+    }
+
+    /* Compact stat cards on smaller screens */
+    .stat-card {
+      .text-3xl {
+        font-size: 1.6rem;
+      }
+    }
+  }
+
+  @media (max-width: 380px) {
+    .hero-content h1 {
+      font-size: 1.9rem;
+    }
+
+    .stat-card {
+      .text-3xl {
+        font-size: 1.4rem;
+      }
+    }
+  }
+
+  /* ── Tablet improvements ── */
+  @media (min-width: 641px) and (max-width: 1023px) {
+    .hero-section {
+      min-height: auto;
+    }
+  }
+
+  /* ── Tap highlight removal ── */
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ── Floating Booking Card (HealthHub Theme) ── */
   .reveal-side {
-    animation: revealUpMobile 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-  }
-}
-
-@keyframes revealUpMobile {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.8);
+    animation: revealSide 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
+  @keyframes revealSide {
+    from {
+      opacity: 0;
+      transform: translateX(120px) scale(0.9);
+    }
 
-/* ── Custom Utilities for Slider ── */
-.no-scrollbar {
-  -ms-overflow-style: none;
-  /* IE and Edge */
-  scrollbar-width: none;
-
-  /* Firefox */
-  &::-webkit-scrollbar {
-    display: none;
-    /* Chrome, Safari and Opera */
-  }
-}
-
-@keyframes pulseSlow {
-
-  0%,
-  100% {
-    opacity: 0.1;
+    to {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
   }
 
-  50% {
-    opacity: 0.3;
-  }
-}
+  @keyframes bounce-subtle {
 
-.animate-pulse-slow {
-  animation: pulseSlow 4s ease-in-out infinite;
-}
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .animate-bounce-subtle {
+    animation: bounce-subtle 3s infinite ease-in-out;
+  }
+
+  /* Card Shine Effect */
+  .card-shine {
+    position: relative;
+    overflow: hidden;
+    mask-image: -webkit-radial-gradient(white, black); // Fixes overflow:hidden on some browsers with border-radius
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -150%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(115deg,
+          transparent 0%,
+          transparent 40%,
+          rgba(255, 255, 255, 0.15) 50%,
+          transparent 60%,
+          transparent 100%);
+      transition: left 0.75s ease;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    &:hover::before {
+      left: 150%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .fixed.bottom-6.right-6 {
+      bottom: 5.5rem !important;
+      /* Move above the mobile bottom CTA */
+      right: 1.2rem !important;
+    }
+
+    /* Different entry for mobile arrow */
+    .reveal-side {
+      animation: revealUpMobile 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+  }
+
+  @keyframes revealUpMobile {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.8);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* ── Custom Utilities for Slider ── */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+
+    /* Firefox */
+    &::-webkit-scrollbar {
+      display: none;
+      /* Chrome, Safari and Opera */
+    }
+  }
+
+  @keyframes pulseSlow {
+
+    0%,
+    100% {
+      opacity: 0.1;
+    }
+
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  .animate-pulse-slow {
+    animation: pulseSlow 4s ease-in-out infinite;
+  }
