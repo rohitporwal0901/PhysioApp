@@ -1,0 +1,548 @@
+<div class="chat-shell -mx-3 lg:mx-0 flex lg:rounded-[26px] lg:border lg:border-slate-200/80 lg:dark:border-slate-700/70 lg:shadow-xl lg:shadow-slate-900/5 overflow-hidden bg-white dark:bg-[#111827]"
+    (click)="closeMessageMenus()">
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- LEFT PANE: CONVERSATIONS & ELIGIBLE CONTACTS               -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <aside class="w-full lg:w-[340px] xl:w-[370px] flex-shrink-0 flex flex-col border-r border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#141c28]"
+        [ngClass]="selectedRoom ? 'hidden lg:flex' : 'flex'">
+
+        <!-- Carewell Teal Curved Header -->
+        <header
+            class="relative overflow-hidden px-4 pt-4 pb-4 rounded-b-[24px] lg:rounded-none text-white bg-gradient-to-br from-[#17A5B6] to-[#0A6073] dark:from-[#0b4d46] dark:via-[#0d3b3e] dark:to-[#0f2933] shadow-md flex-shrink-0"
+            style="padding-top: max(1rem, env(safe-area-inset-top, 0px));">
+            <div class="pointer-events-none absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl"></div>
+
+            <div class="relative z-10 flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <button type="button" (click)="goBackFromChat()" aria-label="Go back"
+                        class="lg:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center flex-shrink-0 active:scale-95 transition-all">
+                        <i-lucide name="arrow-left" class="w-[18px] h-[18px]"></i-lucide>
+                    </button>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-xl font-extrabold tracking-tight leading-tight">Messages</h1>
+                            <span *ngIf="totalUnread > 0"
+                                class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-400 text-[#083842]">
+                                {{ totalUnread }}
+                            </span>
+                        </div>
+                        <p class="text-[11px] font-medium text-white/80 flex items-center gap-1 mt-0.5">
+                            <i-lucide name="shield-check" class="w-3 h-3 text-emerald-300"></i-lucide>
+                            <span>Private &bull; {{ isDoctor ? 'Doctor ↔ Patient' : 'Patient ↔ Doctor' }}</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                    <button type="button" (click)="activeListTab = activeListTab === 'chats' ? 'contacts' : 'chats'"
+                        [title]="'New chat with ' + partnerRoleLabel"
+                        class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center active:scale-95 transition-all">
+                        <i-lucide [name]="activeListTab === 'chats' ? 'plus' : 'message-circle'" class="w-[18px] h-[18px]"></i-lucide>
+                    </button>
+                    <button type="button" (click)="toggleDarkMode()" aria-label="Toggle dark mode"
+                        class="lg:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center active:scale-95 transition-all">
+                        <i-lucide [name]="isDarkMode ? 'sun' : 'moon'" class="w-[17px] h-[17px]"></i-lucide>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="relative z-10 flex items-center gap-2.5 h-10 px-3.5 rounded-full bg-white dark:bg-[#0f172a]/90 shadow-inner">
+                <i-lucide name="search" class="w-4 h-4 text-slate-400 flex-shrink-0 pointer-events-none"></i-lucide>
+                <input type="text" [(ngModel)]="searchQuery"
+                    [placeholder]="activeListTab === 'chats' ? 'Search conversations...' : ('Search ' + partnerRoleLabel.toLowerCase() + '...')"
+                    class="flex-1 min-w-0 bg-transparent border-0 p-0 text-xs font-semibold text-slate-800 dark:text-white placeholder:text-slate-400 outline-none" />
+                <button *ngIf="searchQuery" type="button" (click)="searchQuery = ''"
+                    class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center flex-shrink-0">
+                    <i-lucide name="x" class="w-3 h-3"></i-lucide>
+                </button>
+            </div>
+        </header>
+
+        <!-- Segmented Pill Switch: Chats / Doctors|Patients -->
+        <div class="px-3 pt-3 pb-2 flex-shrink-0">
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-[#1a2232]">
+                <button type="button" (click)="activeListTab = 'chats'"
+                    class="py-1.5 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5"
+                    [ngClass]="activeListTab === 'chats'
+                        ? 'bg-[#0E93A5] dark:bg-emerald-500 text-white shadow-sm'
+                        : 'text-slate-600 dark:text-slate-400'">
+                    <i-lucide name="message-circle" class="w-3.5 h-3.5"></i-lucide>
+                    <span>Chats</span>
+                </button>
+                <button type="button" (click)="activeListTab = 'contacts'"
+                    class="py-1.5 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5"
+                    [ngClass]="activeListTab === 'contacts'
+                        ? 'bg-[#0E93A5] dark:bg-emerald-500 text-white shadow-sm'
+                        : 'text-slate-600 dark:text-slate-400'">
+                    <i-lucide [name]="isDoctor ? 'users' : 'stethoscope'" class="w-3.5 h-3.5"></i-lucide>
+                    <span>{{ partnerRoleLabel }}</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Conversations List -->
+        <div *ngIf="activeListTab === 'chats'" class="flex-1 overflow-y-auto px-2 pb-4 space-y-1 chat-scroll">
+            <!-- Loading -->
+            <div *ngIf="isLoadingRooms" class="p-3 space-y-2.5 animate-pulse">
+                <div *ngFor="let i of [1,2,3,4]" class="flex items-center gap-3 p-2.5 rounded-2xl bg-slate-100 dark:bg-[#1a2232]">
+                    <div class="w-12 h-12 rounded-full bg-slate-200 dark:bg-slate-700 flex-shrink-0"></div>
+                    <div class="flex-1 space-y-2">
+                        <div class="h-3.5 w-2/3 rounded bg-slate-200 dark:bg-slate-700"></div>
+                        <div class="h-3 w-4/5 rounded bg-slate-200/70 dark:bg-slate-700/60"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty Chats -->
+            <div *ngIf="!isLoadingRooms && filteredRooms.length === 0" class="text-center py-12 px-5">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-[#EAF4F5] dark:bg-emerald-500/15 text-[#0E93A5] dark:text-emerald-400 flex items-center justify-center">
+                    <i-lucide name="message-square" class="w-7 h-7"></i-lucide>
+                </div>
+                <h3 class="text-sm font-extrabold text-slate-800 dark:text-white">No conversations yet</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">
+                    Start a private chat with your {{ isDoctor ? 'patients' : 'doctors' }}.
+                </p>
+                <button type="button" (click)="activeListTab = 'contacts'"
+                    class="px-4 py-2 rounded-full bg-[#0E93A5] dark:bg-emerald-500 text-white text-xs font-extrabold shadow-md active:scale-95 transition-all">
+                    Browse {{ partnerRoleLabel }}
+                </button>
+            </div>
+
+            <!-- Room Rows -->
+            <button *ngFor="let room of filteredRooms; trackBy: trackByRoomId" type="button"
+                (click)="selectRoom(room)"
+                class="w-full text-left flex items-center gap-3 p-2.5 rounded-2xl transition-all active:scale-[0.99]"
+                [ngClass]="selectedRoom?.id === room.id
+                    ? 'bg-[#EAF4F5] dark:bg-emerald-500/15 ring-1 ring-[#0E93A5]/30 dark:ring-emerald-400/30'
+                    : 'hover:bg-slate-50 dark:hover:bg-[#1a2232]/80'">
+
+                <div class="relative w-12 h-12 flex-shrink-0">
+                    <img [src]="getPartnerImage(room)" [alt]="getPartnerName(room)"
+                        class="w-12 h-12 rounded-full object-cover object-top ring-2 ring-[#0E93A5]/20 dark:ring-emerald-500/20 bg-slate-200 dark:bg-slate-700" />
+                    <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white dark:border-[#141c28]"></span>
+                </div>
+
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="text-[13.5px] font-extrabold text-slate-900 dark:text-white truncate">
+                            {{ getPartnerName(room) }}
+                        </h4>
+                        <span class="text-[10px] font-semibold flex-shrink-0"
+                            [ngClass]="getUnreadCount(room) > 0 ? 'text-[#0E93A5] dark:text-emerald-400' : 'text-slate-400'">
+                            {{ formatListTime(room.lastMessageAt) }}
+                        </span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 mt-0.5">
+                        <p *ngIf="room.typing?.[getPartnerId(room)]"
+                            class="text-[11.5px] font-bold text-emerald-600 dark:text-emerald-400 italic truncate">
+                            typing...
+                        </p>
+                        <p *ngIf="!room.typing?.[getPartnerId(room)]"
+                            class="text-[11.5px] font-medium text-slate-500 dark:text-slate-400 truncate flex items-center gap-1">
+                            <i-lucide *ngIf="room.lastMessageSenderId === currentUser?.uid && room.lastMessage"
+                                name="check-check" class="w-3.5 h-3.5 text-[#0E93A5] dark:text-emerald-400 flex-shrink-0"></i-lucide>
+                            <i-lucide *ngIf="room.lastMessageType === 'image'" name="image" class="w-3 h-3 flex-shrink-0"></i-lucide>
+                            <i-lucide *ngIf="room.lastMessageType === 'file'" name="file-text" class="w-3 h-3 flex-shrink-0"></i-lucide>
+                            <span class="truncate">{{ room.lastMessage || 'Tap to start chatting' }}</span>
+                        </p>
+
+                        <span *ngIf="getUnreadCount(room) > 0"
+                            class="min-w-[20px] h-5 px-1.5 rounded-full bg-[#0E93A5] dark:bg-emerald-500 text-white text-[10px] font-black flex items-center justify-center flex-shrink-0">
+                            {{ getUnreadCount(room) > 99 ? '99+' : getUnreadCount(room) }}
+                        </span>
+                    </div>
+                </div>
+            </button>
+        </div>
+
+        <!-- Eligible Contacts List (Strict opposite role only) -->
+        <div *ngIf="activeListTab === 'contacts'" class="flex-1 overflow-y-auto px-2 pb-4 space-y-1 chat-scroll">
+            <div *ngIf="isLoadingContacts" class="p-6 text-center text-slate-400">
+                <i-lucide name="loader-2" class="w-6 h-6 animate-spin mx-auto text-[#0E93A5] dark:text-emerald-400"></i-lucide>
+            </div>
+
+            <div *ngIf="!isLoadingContacts && filteredContacts.length === 0" class="text-center py-12 px-5">
+                <p class="text-sm font-bold text-slate-700 dark:text-slate-300">No {{ partnerRoleLabel.toLowerCase() }} found</p>
+            </div>
+
+            <button *ngFor="let contact of filteredContacts; trackBy: trackByContactId" type="button"
+                (click)="startChatWithContact(contact)"
+                class="w-full text-left flex items-center gap-3 p-2.5 rounded-2xl hover:bg-slate-50 dark:hover:bg-[#1a2232]/80 transition-all active:scale-[0.99]">
+                <img [src]="getContactImage(contact)" [alt]="contact.fullName"
+                    class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-[#0E93A5]/15 flex-shrink-0 bg-slate-200 dark:bg-slate-700" />
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h4 class="text-[13.5px] font-extrabold text-slate-900 dark:text-white truncate">
+                            {{ formatContactName(contact) }}
+                        </h4>
+                        <span *ngIf="contact.hasAppointment"
+                            class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-[#EAF4F5] dark:bg-emerald-500/15 text-[#0E93A5] dark:text-emerald-300 flex-shrink-0">
+                            Booked
+                        </span>
+                    </div>
+                    <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                        {{ contact.specialty || (contact.role === 'doctor' ? 'Verified Specialist' : 'Patient') }}
+                    </p>
+                </div>
+                <span class="w-8 h-8 rounded-full bg-[#EAF4F5] dark:bg-emerald-500/15 text-[#0E93A5] dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
+                    <i-lucide name="message-circle" class="w-4 h-4"></i-lucide>
+                </span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- RIGHT PANE: ACTIVE WHATSAPP-STYLE CHAT                     -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <section class="flex-1 flex flex-col min-w-0 relative"
+        [ngClass]="selectedRoom ? 'flex' : 'hidden lg:flex'">
+
+        <!-- Empty State (Desktop when no chat selected) -->
+        <div *ngIf="!selectedRoom"
+            class="flex-1 flex flex-col items-center justify-center p-8 text-center chat-canvas">
+            <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-[#17A5B6] to-[#0A6073] text-white flex items-center justify-center shadow-xl shadow-[#0E93A5]/25 mb-5">
+                <i-lucide name="message-circle" class="w-10 h-10"></i-lucide>
+            </div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                Carewell Secure Chat
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-sm mt-2 leading-relaxed">
+                Real-time private messaging strictly between <strong>Doctors &amp; Patients</strong>. Share reports, prescriptions, images, and quick replies securely.
+            </p>
+            <div class="mt-5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700 text-[11px] font-bold text-[#0E93A5] dark:text-emerald-400">
+                <i-lucide name="shield-check" class="w-3.5 h-3.5"></i-lucide>
+                No Patient-to-Patient or Doctor-to-Doctor messaging
+            </div>
+        </div>
+
+        <!-- Active Conversation View -->
+        <ng-container *ngIf="selectedRoom as room">
+
+            <!-- Chat Header -->
+            <header
+                class="relative z-20 px-3 sm:px-4 py-3 text-white bg-gradient-to-r from-[#17A5B6] to-[#0A6073] dark:from-[#0b4d46] dark:via-[#0d3b3e] dark:to-[#0f2933] shadow-md flex items-center justify-between gap-2 flex-shrink-0"
+                style="padding-top: max(0.75rem, env(safe-area-inset-top, 0px));">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <button type="button" (click)="closeActiveChat()" aria-label="Back to chats"
+                        class="lg:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center flex-shrink-0 active:scale-95 transition-all">
+                        <i-lucide name="arrow-left" class="w-5 h-5"></i-lucide>
+                    </button>
+
+                    <div class="relative w-10 h-10 flex-shrink-0">
+                        <img [src]="getPartnerImage(room)" [alt]="getPartnerName(room)"
+                            class="w-10 h-10 rounded-full object-cover object-top ring-2 ring-white/30 bg-white/20" />
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#0E8392] dark:border-[#0b4d46]"></span>
+                    </div>
+
+                    <div class="min-w-0">
+                        <h3 class="text-sm sm:text-[15px] font-extrabold truncate leading-tight">
+                            {{ getPartnerName(room) }}
+                        </h3>
+                        <p *ngIf="isPartnerTyping" class="text-[11px] font-bold text-emerald-200 animate-pulse">
+                            typing...
+                        </p>
+                        <p *ngIf="!isPartnerTyping" class="text-[11px] font-medium text-white/80 truncate">
+                            {{ getPartnerSubtitle(room) }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                    <a *ngIf="getPartnerPhone(room) as phone" [href]="'tel:' + phone" aria-label="Call"
+                        class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center active:scale-95 transition-all">
+                        <i-lucide name="phone" class="w-4 h-4"></i-lucide>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Messages Stream -->
+            <div #messagesContainer
+                class="flex-1 overflow-y-auto px-3 sm:px-5 py-4 space-y-2 chat-canvas chat-scroll relative">
+
+                <div *ngIf="isLoadingMessages" class="py-12 flex flex-col items-center justify-center text-slate-400">
+                    <i-lucide name="loader-2" class="w-6 h-6 animate-spin text-[#0E93A5] dark:text-emerald-400 mb-2"></i-lucide>
+                    <span class="text-xs font-medium">Loading messages...</span>
+                </div>
+
+                <div *ngIf="!isLoadingMessages && messages.length === 0" class="py-12 flex flex-col items-center text-center">
+                    <div class="px-4 py-2 rounded-2xl bg-white/90 dark:bg-[#1a2232] border border-slate-200/70 dark:border-slate-700/70 shadow-sm max-w-xs">
+                        <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Say hello to {{ getPartnerName(room) }} 👋</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                            Messages &amp; files here are private between you and your {{ isDoctor ? 'patient' : 'doctor' }}.
+                        </p>
+                    </div>
+                </div>
+
+                <ng-container *ngFor="let msg of messages; let i = index; trackBy: trackByMsgId">
+                    <!-- Date Separator Pill -->
+                    <div *ngIf="shouldShowDateSeparator(i)" class="flex justify-center my-3">
+                        <span class="px-3 py-1 rounded-full bg-white/90 dark:bg-[#1a2232]/95 text-[10.5px] font-extrabold text-slate-600 dark:text-slate-300 shadow-sm border border-slate-200/60 dark:border-slate-700/60">
+                            {{ formatDateSeparator(msg.createdAt) }}
+                        </span>
+                    </div>
+
+                    <!-- Message Row -->
+                    <div [id]="'msg-' + msg.id"
+                        class="flex flex-col group transition-all duration-300"
+                        [ngClass]="isMyMessage(msg) ? 'items-end' : 'items-start'">
+
+                        <div class="relative flex items-end gap-1.5 max-w-[85%] sm:max-w-[70%]"
+                            [ngClass]="isMyMessage(msg) ? 'flex-row-reverse' : 'flex-row'">
+
+                            <!-- Message Bubble -->
+                            <div class="relative rounded-[18px] px-3 py-2 shadow-sm transition-all duration-300 break-words"
+                                [ngClass]="[
+                                    isMyMessage(msg)
+                                        ? 'bg-gradient-to-br from-[#0E93A5] to-[#0A6073] dark:from-[#0f5c54] dark:to-[#0b4d46] text-white rounded-br-[4px]'
+                                        : 'bg-white dark:bg-[#1a2232] text-slate-800 dark:text-slate-100 border border-slate-200/70 dark:border-slate-700/70 rounded-bl-[4px]',
+                                    highlightedMessageId === msg.id ? 'ring-2 ring-amber-400 scale-[1.02]' : ''
+                                ]">
+
+                                <!-- Deleted Message -->
+                                <p *ngIf="msg.deletedForEveryone"
+                                    class="text-xs italic opacity-75 flex items-center gap-1.5 pr-1">
+                                    <i-lucide name="slash" class="w-3.5 h-3.5 flex-shrink-0"></i-lucide>
+                                    <span>This message was deleted</span>
+                                </p>
+
+                                <ng-container *ngIf="!msg.deletedForEveryone">
+                                    <!-- Quoted Reply Preview -->
+                                    <div *ngIf="msg.replyTo"
+                                        (click)="scrollToMessage(msg.replyTo.messageId)"
+                                        class="mb-1.5 rounded-xl px-2.5 py-1.5 cursor-pointer border-l-[3px] text-[11px] transition-opacity hover:opacity-90"
+                                        [ngClass]="isMyMessage(msg)
+                                            ? 'bg-black/15 border-emerald-300 text-white/95'
+                                            : 'bg-[#EAF4F5] dark:bg-[#111827] border-[#0E93A5] dark:border-emerald-400 text-slate-700 dark:text-slate-200'">
+                                        <p class="font-extrabold text-[10px]"
+                                            [ngClass]="isMyMessage(msg) ? 'text-emerald-200' : 'text-[#0E93A5] dark:text-emerald-400'">
+                                            {{ msg.replyTo.senderId === currentUser?.uid ? 'You' : msg.replyTo.senderName }}
+                                        </p>
+                                        <p class="truncate opacity-85 max-w-[220px]">{{ msg.replyTo.text }}</p>
+                                    </div>
+
+                                    <!-- Image Attachment -->
+                                    <div *ngIf="msg.type === 'image' && msg.file" class="mb-1.5 -mx-1 -mt-0.5">
+                                        <img [src]="msg.file.url" [alt]="msg.file.name"
+                                            (click)="openLightbox(msg.file.url, msg.file.name)"
+                                            loading="lazy"
+                                            class="max-h-64 max-w-[250px] sm:max-w-[290px] w-full object-cover rounded-xl cursor-pointer hover:opacity-95 transition-opacity" />
+                                    </div>
+
+                                    <!-- File Attachment Card (PDF/Doc/etc.) -->
+                                    <a *ngIf="msg.type === 'file' && msg.file"
+                                        [href]="msg.file.url" target="_blank" rel="noopener noreferrer"
+                                        class="mb-1.5 flex items-center gap-2.5 p-2.5 rounded-xl transition-colors"
+                                        [ngClass]="isMyMessage(msg)
+                                            ? 'bg-black/15 hover:bg-black/25 text-white'
+                                            : 'bg-slate-100 dark:bg-[#111827] hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100'">
+                                        <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+                                            [ngClass]="isMyMessage(msg) ? 'bg-white/20 text-white' : 'bg-[#EAF4F5] dark:bg-emerald-500/15 text-[#0E93A5] dark:text-emerald-400'">
+                                            <i-lucide name="file-text" class="w-4 h-4"></i-lucide>
+                                        </div>
+                                        <div class="min-w-0 flex-1">
+                                            <p class="text-xs font-bold truncate max-w-[170px]">{{ msg.file.name }}</p>
+                                            <p class="text-[10px] opacity-75">{{ formatFileSize(msg.file.size) }}</p>
+                                        </div>
+                                        <i-lucide name="download" class="w-4 h-4 opacity-80 flex-shrink-0"></i-lucide>
+                                    </a>
+
+                                    <!-- Message Text -->
+                                    <p *ngIf="msg.text" class="text-[13.5px] leading-relaxed whitespace-pre-wrap">{{ msg.text }}</p>
+                                </ng-container>
+
+                                <!-- Footer: Time + Read Receipt -->
+                                <div class="flex items-center justify-end gap-1 mt-1 -mb-0.5 text-[9.5px] font-semibold select-none"
+                                    [ngClass]="isMyMessage(msg) ? 'text-white/75' : 'text-slate-400'">
+                                    <span>{{ formatTime(msg.createdAt) }}</span>
+                                    <i-lucide *ngIf="isMyMessage(msg) && !msg.deletedForEveryone"
+                                        [name]="isMessageReadByOther(msg) ? 'check-check' : 'check'"
+                                        class="w-3.5 h-3.5"
+                                        [ngClass]="isMessageReadByOther(msg) ? 'text-emerald-300' : 'text-white/70'">
+                                    </i-lucide>
+                                </div>
+                            </div>
+
+                            <!-- Hover/Tap Action Trigger -->
+                            <div *ngIf="!msg.deletedForEveryone" class="relative flex-shrink-0">
+                                <button type="button" (click)="toggleMessageMenu(msg.id, $event)"
+                                    aria-label="Message actions"
+                                    class="w-7 h-7 rounded-full bg-white/85 dark:bg-[#1a2232] border border-slate-200/70 dark:border-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center opacity-70 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity shadow-sm">
+                                    <i-lucide name="more-vertical" class="w-3.5 h-3.5"></i-lucide>
+                                </button>
+
+                                <!-- Context Popover Menu -->
+                                <div *ngIf="activeMenuMessageId === msg.id" (click)="$event.stopPropagation()"
+                                    class="absolute z-30 w-44 rounded-2xl bg-white dark:bg-[#1e2736] border border-slate-200 dark:border-slate-700 shadow-2xl p-1.5 space-y-1 animate-fade-in"
+                                    [ngClass]="[
+                                        isMyMessage(msg) ? 'right-0' : 'left-0',
+                                        i < 2 ? 'top-8' : 'bottom-8'
+                                    ]">
+                                    <!-- Quick Reactions -->
+                                    <div class="flex items-center justify-between px-1 py-1 border-b border-slate-100 dark:border-slate-700/80">
+                                        <button *ngFor="let emoji of quickReactions" type="button"
+                                            (click)="reactToMessage(msg, emoji)"
+                                            class="w-7 h-7 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-sm active:scale-125 transition-transform">
+                                            {{ emoji }}
+                                        </button>
+                                    </div>
+                                    <button type="button" (click)="startReply(msg)"
+                                        class="w-full px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/70 flex items-center gap-2">
+                                        <i-lucide name="reply" class="w-3.5 h-3.5 text-[#0E93A5] dark:text-emerald-400"></i-lucide>
+                                        Reply
+                                    </button>
+                                    <button *ngIf="msg.text" type="button" (click)="copyMessageText(msg)"
+                                        class="w-full px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/70 flex items-center gap-2">
+                                        <i-lucide name="copy" class="w-3.5 h-3.5 text-slate-500"></i-lucide>
+                                        Copy
+                                    </button>
+                                    <button *ngIf="isMyMessage(msg)" type="button" (click)="deleteMessage(msg)"
+                                        class="w-full px-2.5 py-1.5 rounded-xl text-xs font-bold text-red-500 hover:bg-red-500/10 flex items-center gap-2">
+                                        <i-lucide name="trash-2" class="w-3.5 h-3.5"></i-lucide>
+                                        Delete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reaction Pills -->
+                        <div *ngIf="!msg.deletedForEveryone && getReactionList(msg).length > 0"
+                            class="flex flex-wrap items-center gap-1 mt-1 px-1"
+                            [ngClass]="isMyMessage(msg) ? 'justify-end' : 'justify-start'">
+                            <button *ngFor="let r of getReactionList(msg)" type="button"
+                                (click)="reactToMessage(msg, r.emoji)"
+                                class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[11px] font-bold border shadow-sm transition-transform active:scale-95"
+                                [ngClass]="r.mine
+                                    ? 'bg-[#EAF4F5] dark:bg-emerald-500/20 border-[#0E93A5]/40 dark:border-emerald-400/40 text-[#0A6073] dark:text-emerald-200'
+                                    : 'bg-white dark:bg-[#1a2232] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'">
+                                <span>{{ r.emoji }}</span>
+                                <span *ngIf="r.count > 1" class="text-[10px]">{{ r.count }}</span>
+                            </button>
+                        </div>
+                    </div>
+                </ng-container>
+
+                <!-- Typing Indicator Bubble -->
+                <div *ngIf="isPartnerTyping" class="flex items-start pt-1">
+                    <div class="px-3.5 py-2.5 rounded-[18px] rounded-bl-[4px] bg-white dark:bg-[#1a2232] border border-slate-200/70 dark:border-slate-700/70 shadow-sm flex items-center gap-1">
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot" style="animation-delay: 0.16s"></span>
+                        <span class="typing-dot" style="animation-delay: 0.32s"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emoji Picker Tray -->
+            <div *ngIf="showEmojiPicker"
+                class="px-3 py-2.5 bg-white dark:bg-[#141c28] border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-8 gap-1 flex-shrink-0">
+                <button *ngFor="let emoji of emojiPalette" type="button" (click)="insertEmoji(emoji)"
+                    class="h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-[#1e2736] flex items-center justify-center text-lg active:scale-125 transition-transform">
+                    {{ emoji }}
+                </button>
+            </div>
+
+            <!-- Reply Preview Bar -->
+            <div *ngIf="replyingTo as rt"
+                class="px-3 sm:px-4 py-2 bg-[#EAF4F5] dark:bg-[#1a2232] border-t border-[#0E93A5]/20 dark:border-slate-700 flex items-center justify-between gap-2 flex-shrink-0">
+                <div class="border-l-[3px] border-[#0E93A5] dark:border-emerald-400 pl-2.5 min-w-0 flex-1">
+                    <p class="text-[11px] font-extrabold text-[#0E93A5] dark:text-emerald-400">
+                        Replying to {{ rt.senderId === currentUser?.uid ? 'yourself' : rt.senderName }}
+                    </p>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 truncate">
+                        {{ rt.text || (rt.type === 'image' ? 'Photo' : rt.file?.name || 'Attachment') }}
+                    </p>
+                </div>
+                <button type="button" (click)="cancelReply()" aria-label="Cancel reply"
+                    class="w-7 h-7 rounded-full hover:bg-black/10 dark:hover:bg-white/10 text-slate-500 dark:text-slate-300 flex items-center justify-center">
+                    <i-lucide name="x" class="w-4 h-4"></i-lucide>
+                </button>
+            </div>
+
+            <!-- Attachment Preview Bar -->
+            <div *ngIf="selectedFile as sf"
+                class="px-3 sm:px-4 py-2.5 bg-white dark:bg-[#1a2232] border-t border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3 flex-shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                    <img *ngIf="selectedFilePreviewUrl" [src]="selectedFilePreviewUrl" alt="Preview"
+                        class="w-11 h-11 rounded-xl object-cover border border-slate-200 dark:border-slate-700 flex-shrink-0" />
+                    <div *ngIf="!selectedFilePreviewUrl"
+                        class="w-11 h-11 rounded-xl bg-[#EAF4F5] dark:bg-emerald-500/15 text-[#0E93A5] dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
+                        <i-lucide name="file-text" class="w-5 h-5"></i-lucide>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-extrabold text-slate-800 dark:text-white truncate">{{ sf.name }}</p>
+                        <p class="text-[10.5px] text-slate-500 dark:text-slate-400">
+                            {{ formatFileSize(sf.size) }}
+                            <span *ngIf="uploadProgress > 0 && isSending"> &bull; Uploading {{ uploadProgress }}%</span>
+                        </p>
+                        <div *ngIf="isSending && uploadProgress > 0" class="w-full h-1 rounded-full bg-slate-200 dark:bg-slate-700 mt-1 overflow-hidden">
+                            <div class="h-full bg-[#0E93A5] dark:bg-emerald-400 transition-all" [style.width.%]="uploadProgress"></div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" (click)="clearSelectedFile()" [disabled]="isSending"
+                    class="w-7 h-7 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center">
+                    <i-lucide name="x" class="w-4 h-4"></i-lucide>
+                </button>
+            </div>
+
+            <!-- Message Composer -->
+            <footer class="px-2.5 sm:px-3.5 py-2.5 bg-white dark:bg-[#141c28] border-t border-slate-200/80 dark:border-slate-800 flex items-end gap-2 flex-shrink-0"
+                style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom, 0px));">
+                <input #fileInput type="file" class="hidden"
+                    accept="image/*,.pdf,.doc,.docx,.txt,.csv,.xlsx,.xls"
+                    (change)="onFileSelected($event)" />
+
+                <div class="flex-1 flex items-end gap-1 rounded-[24px] bg-slate-100 dark:bg-[#1e2736] border border-slate-200/70 dark:border-slate-700/70 px-2 py-1.5">
+                    <button type="button" (click)="showEmojiPicker = !showEmojiPicker" aria-label="Emoji"
+                        class="w-8 h-8 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-700/70 text-slate-500 dark:text-slate-300 flex items-center justify-center flex-shrink-0 transition-colors">
+                        <i-lucide name="smile" class="w-[19px] h-[19px]"></i-lucide>
+                    </button>
+
+                    <textarea #messageInput [(ngModel)]="messageText"
+                        (input)="onMessageInput()"
+                        (keydown)="onComposerKeydown($event)"
+                        rows="1"
+                        placeholder="Type a message..."
+                        class="flex-1 max-h-28 bg-transparent text-[13.5px] font-medium text-slate-800 dark:text-white placeholder:text-slate-400 outline-none resize-none py-1.5 px-1 leading-snug"></textarea>
+
+                    <button type="button" (click)="triggerFilePicker()" aria-label="Attach file"
+                        class="w-8 h-8 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-700/70 text-slate-500 dark:text-slate-300 flex items-center justify-center flex-shrink-0 transition-colors">
+                        <i-lucide name="paperclip" class="w-[18px] h-[18px]"></i-lucide>
+                    </button>
+                </div>
+
+                <button type="button" (click)="sendMessage()"
+                    [disabled]="isSending || (!messageText.trim() && !selectedFile)"
+                    aria-label="Send message"
+                    class="w-11 h-11 rounded-full bg-gradient-to-br from-[#17A5B6] to-[#0A6073] dark:from-emerald-500 dark:to-teal-600 text-white flex items-center justify-center shadow-lg shadow-[#0E93A5]/30 disabled:opacity-45 disabled:shadow-none active:scale-90 transition-all flex-shrink-0">
+                    <i-lucide *ngIf="!isSending" name="send" class="w-[18px] h-[18px]"></i-lucide>
+                    <i-lucide *ngIf="isSending" name="loader-2" class="w-[18px] h-[18px] animate-spin"></i-lucide>
+                </button>
+            </footer>
+        </ng-container>
+    </section>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- IMAGE LIGHTBOX VIEWER                                      -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div *ngIf="lightboxImage as img" (click)="closeLightbox()"
+    class="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 animate-fade-in">
+    <div class="w-full max-w-3xl flex items-center justify-between text-white mb-3" (click)="$event.stopPropagation()">
+        <p class="text-sm font-bold truncate pr-4">{{ img.name }}</p>
+        <div class="flex items-center gap-2">
+            <a [href]="img.url" target="_blank" rel="noopener noreferrer"
+                class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+                <i-lucide name="download" class="w-4 h-4"></i-lucide>
+            </a>
+            <button type="button" (click)="closeLightbox()"
+                class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+                <i-lucide name="x" class="w-5 h-5"></i-lucide>
+            </button>
+        </div>
+    </div>
+    <img [src]="img.url" [alt]="img.name" (click)="$event.stopPropagation()"
+        class="max-w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl" />
+</div>

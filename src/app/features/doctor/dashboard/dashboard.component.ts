@@ -8,6 +8,7 @@ import { MockApiService } from '../../../core/services/mock-api.service';
 import { BookingService, BookedAppointment, getLocalDateString } from '../../../core/services/booking.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
+import { ChatService } from '../../../core/services/chat.service';
 import { Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -23,10 +24,12 @@ export class DashboardComponent implements OnInit {
   private bookingService = inject(BookingService);
   private authService = inject(AuthService);
   private toast = inject(ToastService);
+  private chatService = inject(ChatService);
   private destroyRef = inject(DestroyRef);
 
   isAvailable = true;
   isTogglingAvailability = false;
+  unreadChatCount = 0;
   private doctorUid = '';
 
   appointments: BookedAppointment[] = [];
@@ -63,6 +66,20 @@ export class DashboardComponent implements OnInit {
           this.updateStats(apts);
           this.filterAppointments();
           this.isLoading = false;
+        });
+
+      this.chatService.listenUserRooms(user.uid)
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe({
+          next: rooms => {
+            this.unreadChatCount = rooms.reduce(
+              (sum, r) => sum + (r.unreadCounts?.[user.uid] || 0),
+              0
+            );
+          },
+          error: () => {
+            this.unreadChatCount = 0;
+          }
         });
     }
   }

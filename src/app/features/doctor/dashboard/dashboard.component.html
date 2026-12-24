@@ -33,6 +33,14 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-white shadow-xs"></span>
                         </span>
                     </button>
+                    <a [routerLink]="['/doctor/chat']" aria-label="Messages"
+                        class="lg:hidden relative w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center backdrop-blur-md active:scale-95 transition-all flex-shrink-0">
+                        <i-lucide name="message-circle" class="w-[17px] h-[17px]"></i-lucide>
+                        <span *ngIf="unreadChatCount > 0"
+                            class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[9.5px] font-black flex items-center justify-center ring-2 ring-[#0E8392] dark:ring-[#0b4d46] shadow-sm">
+                            {{ unreadChatCount > 99 ? '99+' : unreadChatCount }}
+                        </span>
+                    </a>
                     <button type="button" (click)="toggleDarkMode()" aria-label="Toggle dark mode"
                         class="lg:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center backdrop-blur-md active:scale-95 transition-all flex-shrink-0">
                         <i-lucide [name]="isDarkMode ? 'sun' : 'moon'" class="w-[17px] h-[17px]"></i-lucide>

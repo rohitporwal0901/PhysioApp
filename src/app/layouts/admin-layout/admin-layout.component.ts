@@ -1,4 +1,5 @@
-import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { filter } from 'rxjs/operators';
@@ -21,6 +22,7 @@ export class AdminLayoutComponent implements OnInit {
   private router = inject(Router);
   private authService = inject(AuthService);
   private paymentService = inject(PaymentService);
+  private destroyRef = inject(DestroyRef);
 
   @ViewChild('mainScroll') mainScroll?: ElementRef<HTMLElement>;
 
@@ -32,6 +34,7 @@ export class AdminLayoutComponent implements OnInit {
   plans = SUBSCRIPTION_PLANS;
 
   isMobileMenuOpen = false;
+  isChatRoute = false;
   currentRole = 'Admin';
   pageTitle = 'Dashboard';
   mobileBottomTabs: Array<{ label: string; icon: string; path: string }> = [];
@@ -53,14 +56,16 @@ export class AdminLayoutComponent implements OnInit {
   ];
 
   ngOnInit() {
-    this.authService.currentUser$.subscribe(user => {
-      if (user) {
-        this.currentRole = user.role.charAt(0).toUpperCase() + user.role.slice(1);
-        this.updateBottomTabs(user.role);
-      } else {
-        this.mobileBottomTabs = [];
-      }
-    });
+    this.authService.currentUser$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(user => {
+        if (user) {
+          this.currentRole = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+          this.updateBottomTabs(user.role);
+        } else {
+          this.mobileBottomTabs = [];
+        }
+      });
 
     this.updateLayoutState(this.router.url);
 
@@ -81,7 +86,9 @@ export class AdminLayoutComponent implements OnInit {
   }
 
   updateLayoutState(url: string) {
+    this.isChatRoute = url.includes('/chat');
     if (url.includes('agenda')) this.pageTitle = 'My Agenda';
+    else if (url.includes('chat')) this.pageTitle = 'Messages';
     else if (url.includes('book-appointment') || url.includes('book-session')) this.pageTitle = 'Book Appointment';
     else if (url.includes('transactions')) this.pageTitle = 'Transactions';
     else if (url.includes('patients')) this.pageTitle = 'Patients Directory';

@@ -6,6 +6,7 @@ import { RouterModule } from '@angular/router';
 import { MockApiService } from '../../../core/services/mock-api.service';
 import { BookingService, BookedAppointment } from '../../../core/services/booking.service';
 import { AuthService } from '../../../core/services/auth.service';
+import { ChatService } from '../../../core/services/chat.service';
 import { Observable, combineLatest, map, of } from 'rxjs';
 import { LucideAngularModule } from 'lucide-angular';
 
@@ -20,11 +21,13 @@ export class DashboardComponent implements OnInit {
   private api = inject(MockApiService);
   private bookingService = inject(BookingService);
   private authService = inject(AuthService);
+  private chatService = inject(ChatService);
   private destroyRef = inject(DestroyRef);
 
   doctors$: Observable<any[]> | null = null;
   upcomingAppointments: BookedAppointment[] = [];
   recentAppointments: BookedAppointment[] = [];
+  unreadChatCount = 0;
   private doctorPhoneMap = new Map<string, string>();
   private doctorImageMap = new Map<string, string>();
   patientName = 'Guest';
@@ -55,6 +58,21 @@ export class DashboardComponent implements OnInit {
       this.userLocation = (user as any)?.city || '';
 
       const appointments$ = this.bookingService.getPatientAppointments(user.uid);
+
+      // Listen for unread chat count badge on dashboard header icon
+      this.chatService.listenUserRooms(user.uid)
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe({
+          next: rooms => {
+            this.unreadChatCount = rooms.reduce(
+              (sum, r) => sum + (r.unreadCounts?.[user.uid] || 0),
+              0
+            );
+          },
+          error: () => {
+            this.unreadChatCount = 0;
+          }
+        });
 
       // Show only doctors with whom the patient has booked an appointment (same data as before)
       this.doctors$ = combineLatest([this.api.getDoctors(), appointments$]).pipe(

@@ -101,6 +101,11 @@ export const routes: Routes = [
                 loadComponent: () => import('./features/doctor/patients/patients.component').then(m => m.PatientsComponent)
             },
             {
+                path: 'doctor/chat',
+                canActivate: [roleGuard(['doctor'])],
+                loadComponent: () => import('./shared/components/chat/chat.component').then(m => m.ChatComponent)
+            },
+            {
                 path: 'doctor/transactions',
                 canActivate: [roleGuard(['doctor'])],
                 loadComponent: () => import('./features/admin/transactions/transactions.component').then(m => m.TransactionsComponent)
@@ -130,6 +135,11 @@ export const routes: Routes = [
                 path: 'patient/lab-services',
                 canActivate: [roleGuard(['patient'])],
                 loadComponent: () => import('./features/patient/lab-services/lab-services.component').then(m => m.LabServicesComponent)
+            },
+            {
+                path: 'patient/chat',
+                canActivate: [roleGuard(['patient'])],
+                loadComponent: () => import('./shared/components/chat/chat.component').then(m => m.ChatComponent)
             },
             {
                 path: 'patient/profile',
