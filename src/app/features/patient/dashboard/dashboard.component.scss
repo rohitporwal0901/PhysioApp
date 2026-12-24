@@ -19,3 +19,53 @@
     display: none;
   }
 }
+
+.call-btn-pulse {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 9999px;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    animation: callPulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    pointer-events: none;
+  }
+}
+
+.call-icon-ring {
+  animation: phoneRing 2.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes callPulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes phoneRing {
+  0%, 70%, 100% {
+    transform: rotate(0deg);
+  }
+  76% {
+    transform: rotate(16deg);
+  }
+  82% {
+    transform: rotate(-14deg);
+  }
+  88% {
+    transform: rotate(12deg);
+  }
+  94% {
+    transform: rotate(-8deg);
+  }
+}

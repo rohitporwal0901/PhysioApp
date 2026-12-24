@@ -208,9 +208,30 @@
 
             <!-- Loading Skeleton (Matches Actual Page Layout) -->
             <ng-template #loadingDocs>
-                <div class="space-y-5 animate-pulse">
-                    <!-- Greeting Header Skeleton -->
-                    <div class="flex items-center justify-between gap-3 pt-1">
+                <div class="space-y-4 sm:space-y-5">
+                    <!-- Mobile Carewell Teal Header Skeleton (hidden on desktop) -->
+                    <section
+                        class="lg:hidden relative overflow-hidden -mx-3 px-5 pt-5 pb-7 rounded-b-[30px] text-white bg-gradient-to-br from-[#17A5B6] to-[#0A6073] dark:from-[#0b4d46] dark:via-[#0d3b3e] dark:to-[#0f2933] shadow-lg"
+                        style="padding-top: max(1.25rem, env(safe-area-inset-top, 0px));">
+                        <div class="pointer-events-none absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/10 blur-3xl"></div>
+                        <div class="relative z-10 flex flex-col gap-4 animate-pulse">
+                            <div class="flex items-center justify-between gap-3">
+                                <div class="space-y-2">
+                                    <div class="h-6 w-36 rounded-lg bg-white/25"></div>
+                                    <div class="h-3 w-28 rounded-md bg-white/15"></div>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-white/15 border border-white/25 flex-shrink-0"></div>
+                            </div>
+                            <!-- Mobile Pill Search Bar Skeleton -->
+                            <div class="h-12 w-full rounded-full bg-white/95 dark:bg-[#111827]/80 border border-white/40 dark:border-white/10 shadow-lg shadow-black/10 flex items-center gap-3 px-4">
+                                <div class="w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+                                <div class="h-3.5 w-40 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Desktop Greeting Header Skeleton -->
+                    <div class="hidden lg:flex items-center justify-between gap-3 pt-1 animate-pulse">
                         <div class="space-y-2 flex-1">
                             <div class="h-7 w-36 rounded-xl bg-slate-200 dark:bg-[#1a2232]"></div>
                             <div class="h-3.5 w-48 rounded-lg bg-slate-200/80 dark:bg-[#1a2232]/80"></div>
@@ -218,37 +239,50 @@
                         <div class="w-11 h-11 rounded-full bg-slate-200 dark:bg-[#1a2232]"></div>
                     </div>
 
-                    <!-- Search Bar Skeleton -->
+                    <!-- Desktop Search Bar Skeleton -->
                     <div
-                        class="h-12 rounded-2xl bg-white/80 dark:bg-[#1a2232] border border-slate-200/60 dark:border-slate-700/50">
+                        class="hidden lg:block h-12 rounded-2xl bg-white/80 dark:bg-[#1a2232] border border-slate-200/60 dark:border-slate-700/50 animate-pulse">
                     </div>
 
                     <!-- Specialty Cards Skeleton -->
-                    <div class="flex gap-3 overflow-hidden">
+                    <div class="flex gap-3 overflow-hidden px-1 animate-pulse">
                         <div *ngFor="let i of [1,2,3,4,5,6]"
-                            class="flex-shrink-0 w-[104px] sm:w-[116px] rounded-[22px] p-3.5 bg-white dark:bg-[#1a2232] border border-slate-200/60 dark:border-slate-700/50 flex flex-col items-center gap-2.5">
-                            <div class="w-11 h-11 rounded-2xl bg-slate-200 dark:bg-slate-700/60"></div>
-                            <div class="h-3 w-14 rounded-full bg-slate-200 dark:bg-slate-700/60"></div>
+                            class="flex-shrink-0 w-[104px] sm:w-[116px] rounded-[22px] p-3.5 flex flex-col items-center gap-2.5 border"
+                            [ngClass]="i === 1
+                                ? 'bg-teal-500/10 dark:bg-emerald-500/15 border-[#0E93A5]/40 dark:border-emerald-500/40'
+                                : 'bg-white dark:bg-[#1a2232] border-slate-200/70 dark:border-slate-700/60'">
+                            <div class="w-11 h-11 rounded-2xl"
+                                [ngClass]="i === 1 ? 'bg-[#0E93A5]/25 dark:bg-emerald-500/30' : 'bg-slate-200 dark:bg-slate-700/60'">
+                            </div>
+                            <div class="h-3 w-14 rounded-full"
+                                [ngClass]="i === 1 ? 'bg-[#0E93A5]/25 dark:bg-emerald-500/30' : 'bg-slate-200 dark:bg-slate-700/60'">
+                            </div>
                         </div>
                     </div>
 
                     <!-- Section Header Skeleton -->
-                    <div class="flex items-center gap-2 pt-1">
+                    <div class="flex items-center gap-2 px-0.5 pt-1 animate-pulse">
                         <div class="h-5 w-28 rounded-lg bg-slate-200 dark:bg-[#1a2232]"></div>
-                        <div class="h-5 w-8 rounded-full bg-emerald-500/20"></div>
+                        <div class="h-5 w-8 rounded-full bg-[#0E93A5]/15 dark:bg-emerald-500/20"></div>
                     </div>
 
                     <!-- Doctor Cards Grid Skeleton -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 animate-pulse">
                         <div *ngFor="let i of [1,2,3,4]"
-                            class="rounded-[22px] p-4 bg-white dark:bg-[#1a2232] border border-slate-200/60 dark:border-slate-700/50 flex items-center gap-3.5">
-                            <div class="w-16 h-16 rounded-full bg-slate-200 dark:bg-slate-700/60 flex-shrink-0"></div>
-                            <div class="flex-1 space-y-2.5 min-w-0">
-                                <div class="h-4 w-3/5 rounded-lg bg-slate-200 dark:bg-slate-700/60"></div>
+                            class="rounded-[22px] p-4 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/60 flex items-center gap-3.5 shadow-sm">
+                            <div class="relative w-16 h-16 flex-shrink-0">
+                                <div class="w-16 h-16 rounded-full bg-slate-200 dark:bg-slate-700/60 ring-2 ring-[#0E93A5]/15 dark:ring-emerald-500/20"></div>
+                                <div class="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-[#0E93A5]/35 dark:bg-emerald-500/40 border-2 border-white dark:border-[#1a2232]"></div>
+                            </div>
+                            <div class="flex-1 space-y-2 min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <div class="h-4 w-3/5 rounded-lg bg-slate-200 dark:bg-slate-700/60"></div>
+                                    <div class="w-4 h-4 rounded-full bg-[#0E93A5]/20 dark:bg-emerald-500/25 flex-shrink-0"></div>
+                                </div>
                                 <div class="h-3 w-2/5 rounded-lg bg-slate-200/80 dark:bg-slate-700/40"></div>
                                 <div class="flex items-center justify-between pt-1">
                                     <div class="h-3 w-24 rounded-full bg-slate-200/80 dark:bg-slate-700/40"></div>
-                                    <div class="h-3 w-10 rounded-full bg-amber-500/20"></div>
+                                    <div class="h-3 w-10 rounded-full bg-amber-400/25"></div>
                                 </div>
                             </div>
                         </div>

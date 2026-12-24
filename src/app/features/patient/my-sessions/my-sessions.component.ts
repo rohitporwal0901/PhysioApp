@@ -74,13 +74,27 @@ export class MySessionsComponent implements OnInit {
   }
 
   private parseTime(timeStr: string): number {
-    const match = timeStr.match(/(\d+):(\d+)\s+(AM|PM)/i);
+    if (!timeStr) return 0;
+    const match = timeStr.match(/(\d+):(\d+)\s*(AM|PM)/i);
     if (!match) return 0;
-    let hours = parseInt(match[1]);
-    const minutes = parseInt(match[2]);
-    if (match[3].toUpperCase() === 'PM' && hours < 12) hours += 12;
-    if (match[3].toUpperCase() === 'AM' && hours === 12) hours = 0;
+    let hours = parseInt(match[1], 10);
+    const minutes = parseInt(match[2], 10);
+    const period = match[3].toUpperCase();
+    if (period === 'PM' && hours < 12) hours += 12;
+    if (period === 'AM' && hours === 12) hours = 0;
     return hours * 60 + minutes;
+  }
+
+  isSessionExpired(session: BookedAppointment): boolean {
+    if (session.status !== 'pending' && session.status !== 'confirmed') return false;
+    if (!session.date) return false;
+    const sessionDate = new Date(session.date + 'T00:00:00');
+    if (isNaN(sessionDate.getTime())) return false;
+    if (session.time) {
+      const totalMinutes = this.parseTime(session.time);
+      sessionDate.setHours(Math.floor(totalMinutes / 60), totalMinutes % 60, 0, 0);
+    }
+    return sessionDate.getTime() < Date.now();
   }
 
   getDoctorImage(session: any, index: number): string {

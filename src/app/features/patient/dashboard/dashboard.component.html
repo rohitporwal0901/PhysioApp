@@ -154,9 +154,18 @@
                         <span>{{ apt.date | date:'EEE, d MMM' }} at {{ apt.time }}</span>
                     </p>
                 </div>
-                <div class="relative z-10 w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0 bg-white/15 border border-white/25 shadow-md">
-                    <img [src]="getAppointmentImage(apt, 0)" (error)="onDoctorImgError($event, 0)"
-                        class="w-full h-full object-cover object-top" [alt]="apt.doctorName" />
+                <div class="relative z-10 w-24 h-24 flex-shrink-0">
+                    <div class="w-full h-full rounded-2xl overflow-hidden bg-white/15 border border-white/25 shadow-md">
+                        <img [src]="getAppointmentImage(apt, 0)" (error)="onDoctorImgError($event, 0)"
+                            class="w-full h-full object-cover object-top" [alt]="apt.doctorName" />
+                    </div>
+                    <a *ngIf="getDoctorPhone(apt) as phone"
+                        [href]="'tel:' + phone"
+                        (click)="$event.stopPropagation()"
+                        aria-label="Call doctor"
+                        class="call-btn-pulse absolute -bottom-2 -left-2.5 w-10 h-10 rounded-full bg-white text-[#0E93A5] dark:bg-emerald-400 dark:text-[#0b262c] flex items-center justify-center shadow-lg border-2 border-[#0E8392] dark:border-[#0b4d46] active:scale-90 transition-transform z-20">
+                        <i-lucide name="phone" class="w-4 h-4 call-icon-ring"></i-lucide>
+                    </a>
                 </div>
             </article>
 

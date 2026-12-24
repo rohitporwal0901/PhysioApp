@@ -25,6 +25,8 @@ export class DashboardComponent implements OnInit {
   doctors$: Observable<any[]> | null = null;
   upcomingAppointments: BookedAppointment[] = [];
   recentAppointments: BookedAppointment[] = [];
+  private doctorPhoneMap = new Map<string, string>();
+  private doctorImageMap = new Map<string, string>();
   patientName = 'Guest';
   userFullName = 'Guest';
   userLocation = '';
@@ -57,6 +59,20 @@ export class DashboardComponent implements OnInit {
       // Show only doctors with whom the patient has booked an appointment (same data as before)
       this.doctors$ = combineLatest([this.api.getDoctors(), appointments$]).pipe(
         map(([doctors, appointments]) => {
+          this.doctorPhoneMap.clear();
+          this.doctorImageMap.clear();
+          for (const doc of doctors) {
+            const phone = (doc.phone || '').toString().trim();
+            const image = (doc.image || '').toString().trim();
+            if (doc.id) {
+              if (phone) this.doctorPhoneMap.set(doc.id, phone);
+              if (image) this.doctorImageMap.set(doc.id, image);
+            }
+            if (doc.uid) {
+              if (phone) this.doctorPhoneMap.set(doc.uid, phone);
+              if (image) this.doctorImageMap.set(doc.uid, image);
+            }
+          }
           const bookedDoctorIds = new Set(
             appointments
               .map(apt => apt.doctorId)
@@ -70,15 +86,15 @@ export class DashboardComponent implements OnInit {
       appointments$
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe(appointments => {
-          // Pending & confirmed upcoming sessions
+          // Pending & confirmed upcoming sessions whose date & time have not passed yet
           this.upcomingAppointments = appointments
-            .filter(apt => apt.status === 'pending' || apt.status === 'confirmed')
-            .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+            .filter(apt => (apt.status === 'pending' || apt.status === 'confirmed') && !this.isAppointmentInPast(apt))
+            .sort((a, b) => this.parseAppointmentDateTime(a.date, a.time) - this.parseAppointmentDateTime(b.date, b.time));
 
           // Past completed / cancelled appointments for "Recent appointment" list
           this.recentAppointments = appointments
             .filter(apt => apt.status === 'completed' || apt.status === 'cancelled')
-            .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+            .sort((a, b) => this.parseAppointmentDateTime(b.date, b.time) - this.parseAppointmentDateTime(a.date, a.time));
 
           this.isLoading = false;
         });
@@ -138,7 +154,39 @@ export class DashboardComponent implements OnInit {
     if (apt?.doctorImage && !apt.doctorImage.includes('ui-avatars.com')) {
       return apt.doctorImage;
     }
+    const mapped = apt?.doctorId ? this.doctorImageMap.get(apt.doctorId) : '';
+    if (mapped && !mapped.includes('ui-avatars.com')) {
+      return mapped;
+    }
     return this.doctorImages[index % this.doctorImages.length];
+  }
+
+  getDoctorPhone(apt: BookedAppointment): string {
+    return (apt as any)?.doctorPhone || (apt?.doctorId ? this.doctorPhoneMap.get(apt.doctorId) : '') || '';
+  }
+
+  private parseAppointmentDateTime(dateStr: string, timeStr?: string): number {
+    if (!dateStr) return 0;
+    const base = new Date(dateStr + 'T00:00:00');
+    if (isNaN(base.getTime())) return 0;
+    if (timeStr) {
+      const match = timeStr.match(/(\d+):(\d+)\s*(AM|PM)/i);
+      if (match) {
+        let hours = parseInt(match[1], 10);
+        const minutes = parseInt(match[2], 10);
+        const period = match[3].toUpperCase();
+        if (period === 'PM' && hours < 12) hours += 12;
+        if (period === 'AM' && hours === 12) hours = 0;
+        base.setHours(hours, minutes, 0, 0);
+      }
+    }
+    return base.getTime();
+  }
+
+  private isAppointmentInPast(apt: BookedAppointment): boolean {
+    const aptTime = this.parseAppointmentDateTime(apt.date, apt.time);
+    if (!aptTime) return false;
+    return aptTime < Date.now();
   }
 
   onDoctorImgError(event: Event, index: number) {
