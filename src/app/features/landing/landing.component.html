@@ -212,7 +212,7 @@
           </div>
 
           <!-- Floating Top-Left Pill -->
-          <div class="hidden sm:flex items-center gap-2.5 absolute -top-4 -left-4 bg-white rounded-2xl px-3.5 py-2.5 shadow-lg border border-[#D4EBEF]">
+          <div class="hidden sm:flex items-center gap-2.5 absolute z-20 -top-4 -left-4 bg-white rounded-2xl px-3.5 py-2.5 shadow-lg border border-[#D4EBEF]">
             <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <i-lucide name="badge-check" class="w-5 h-5"></i-lucide>
             </span>
@@ -223,7 +223,7 @@
           </div>
 
           <!-- Floating Bottom-Right Pill -->
-          <div class="hidden sm:flex items-center gap-2.5 absolute -bottom-4 -right-3 bg-white rounded-2xl px-3.5 py-2.5 shadow-lg border border-[#D4EBEF]">
+          <div class="hidden sm:flex items-center gap-2.5 absolute z-20 -bottom-4 -right-3 bg-white rounded-2xl px-3.5 py-2.5 shadow-lg border border-[#D4EBEF]">
             <span class="w-9 h-9 rounded-xl bg-[#EAF4F5] text-[#0E93A5] flex items-center justify-center">
               <i-lucide name="clock" class="w-5 h-5"></i-lucide>
             </span>
@@ -239,7 +239,7 @@
 
   <!-- ══════════════════ LIGHT QUICK SERVICE TILES ══════════════════ -->
   <section class="relative -mt-8 z-20 px-4 sm:px-6 lg:px-8 pb-6">
-    <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
       <button (click)="goToSpecialties()"
         class="group flex items-center gap-4 bg-white p-4 sm:p-5 rounded-3xl border border-[#D4EBEF] shadow-[0_12px_30px_rgba(14,147,165,0.08)] hover:border-[#0E93A5] hover:-translate-y-1 transition-all text-left">
         <div class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-[#17A5B6] to-[#0A6073] text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform flex-shrink-0">
@@ -259,17 +259,6 @@
         <div class="flex-1 min-w-0">
           <p class="text-slate-900 font-extrabold text-sm leading-tight">Lab Tests at Home</p>
           <p class="text-emerald-600 text-[11px] font-bold mt-0.5">Sample pickup &rarr;</p>
-        </div>
-      </button>
-
-      <button (click)="isLoggedIn ? goToDashboard() : goToRegister()"
-        class="group flex items-center gap-4 bg-white p-4 sm:p-5 rounded-3xl border border-[#D4EBEF] shadow-[0_12px_30px_rgba(14,147,165,0.08)] hover:border-sky-400 hover:-translate-y-1 transition-all text-left">
-        <div class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-sky-500 to-[#0E93A5] text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform flex-shrink-0">
-          <i-lucide name="video" class="w-6 h-6"></i-lucide>
-        </div>
-        <div class="flex-1 min-w-0">
-          <p class="text-slate-900 font-extrabold text-sm leading-tight">Video Consultation</p>
-          <p class="text-sky-600 text-[11px] font-bold mt-0.5">Instant connect &rarr;</p>
         </div>
       </button>
     </div>
@@ -308,10 +297,10 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0">
         @for (step of howItWorks; track step.title; let i = $index) {
         <div
-          class="how-step reveal group relative bg-[#F8FCFC] hover:bg-white rounded-3xl p-6 border border-[#E2F0F2] hover:border-[#0E93A5]/40 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+          class="how-step reveal flex-shrink-0 w-[265px] sm:w-auto snap-start group relative bg-[#F8FCFC] hover:bg-white rounded-3xl p-6 border border-[#E2F0F2] hover:border-[#0E93A5]/40 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
           [style.transition-delay]="(i * 80) + 'ms'">
           <div class="flex items-center justify-between mb-5">
             <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#17A5B6] to-[#0A6073] text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
@@ -349,10 +338,10 @@
         </button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0">
         @for (service of services; track service.title; let i = $index) {
         <div (click)="filterDoctorsBySpecialty(service.specialty)"
-          class="service-card reveal group relative overflow-hidden bg-white border border-[#D4EBEF] hover:border-[#0E93A5] rounded-3xl p-6 shadow-xs hover:shadow-[0_18px_40px_rgba(14,147,165,0.12)] hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+          class="service-card reveal flex-shrink-0 w-[275px] sm:w-auto snap-start group relative overflow-hidden bg-white border border-[#D4EBEF] hover:border-[#0E93A5] rounded-3xl p-6 shadow-xs hover:shadow-[0_18px_40px_rgba(14,147,165,0.12)] hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between"
           [style.transition-delay]="(i * 60) + 'ms'">
           <!-- Subtle top-right teal accent circle -->
           <div class="pointer-events-none absolute -top-8 -right-8 w-24 h-24 rounded-full bg-[#EAF4F5] group-hover:scale-150 transition-transform duration-500"></div>
@@ -637,10 +626,10 @@
       </div>
 
       <ng-container *ngIf="(feedbacks$ | async) as realFeedbacks; else staticTestimonials">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar pb-3 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0">
           @for (item of getDisplayTestimonials(realFeedbacks); track item.name + $index; let i = $index) {
           <div (click)="setTestimonial(i)"
-            class="reveal bg-white rounded-3xl p-6 border border-[#D4EBEF] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between"
+            class="reveal flex-shrink-0 w-[285px] md:w-auto snap-start bg-white rounded-3xl p-6 border border-[#D4EBEF] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between"
             [ngClass]="i === (activeTestimonial % 3) ? 'ring-2 ring-[#0E93A5]/30' : ''">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
@@ -666,10 +655,10 @@
       </ng-container>
 
       <ng-template #staticTestimonials>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar pb-3 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0">
           @for (t of testimonials.slice(0, 3); track t.name; let i = $index) {
           <div (click)="setTestimonial(i)"
-            class="reveal bg-white rounded-3xl p-6 border border-[#D4EBEF] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between">
+            class="reveal flex-shrink-0 w-[285px] md:w-auto snap-start bg-white rounded-3xl p-6 border border-[#D4EBEF] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <div class="flex gap-0.5">
