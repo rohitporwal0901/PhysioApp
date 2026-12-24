@@ -18,7 +18,8 @@
       </a>
 
       <!-- Desktop nav -->
-      <div class="hidden lg:flex items-center gap-6 px-5 py-2 rounded-full bg-white/80 backdrop-blur-md border border-[#D4EBEF] shadow-xs">
+      <div
+        class="hidden lg:flex items-center gap-6 px-5 py-2 rounded-full bg-white/80 backdrop-blur-md border border-[#D4EBEF] shadow-xs">
         <a href="#services" class="nav-link text-sm font-semibold text-slate-600">Services</a>
         <a href="#how-it-works" class="nav-link text-sm font-semibold text-slate-600">How It Works</a>
         <a href="#doctors" class="nav-link text-sm font-semibold text-slate-600">Doctors</a>
@@ -39,7 +40,8 @@
       <!-- Desktop CTA -->
       <div class="hidden md:flex items-center gap-2.5 flex-shrink-0">
         <ng-container *ngIf="isAuthChecking; else authContent">
-          <div class="flex items-center gap-2.5 px-4 py-2 bg-white/90 rounded-full border border-[#D4EBEF] animate-pulse">
+          <div
+            class="flex items-center gap-2.5 px-4 py-2 bg-white/90 rounded-full border border-[#D4EBEF] animate-pulse">
             <div class="w-3.5 h-3.5 rounded-full border-2 border-[#0E93A5] border-t-transparent animate-spin"></div>
             <span class="text-xs font-bold text-slate-500">Checking...</span>
           </div>
@@ -110,34 +112,43 @@
   </nav>
 
   <!-- ══════════════════ HERO (SPLIT + CARTOON ILLUSTRATION) ══════════════════ -->
-  <section class="relative pt-24 sm:pt-28 lg:pt-32 pb-16 sm:pb-20 overflow-hidden bg-gradient-to-br from-[#F4FAFA] via-[#EBF6F8] to-[#E2F4F2]">
+  <section
+    class="relative pt-24 sm:pt-28 lg:pt-32 pb-16 sm:pb-20 overflow-hidden bg-gradient-to-br from-[#F4FAFA] via-[#EBF6F8] to-[#E2F4F2]">
     <!-- Soft Light Ambient Glows -->
-    <div class="pointer-events-none absolute -top-24 -right-24 w-[460px] h-[460px] rounded-full bg-[#17A5B6]/15 blur-3xl"></div>
-    <div class="pointer-events-none absolute -bottom-24 -left-24 w-[420px] h-[420px] rounded-full bg-emerald-300/20 blur-3xl"></div>
+    <div
+      class="pointer-events-none absolute -top-24 -right-24 w-[460px] h-[460px] rounded-full bg-[#17A5B6]/15 blur-3xl">
+    </div>
+    <div
+      class="pointer-events-none absolute -bottom-24 -left-24 w-[420px] h-[420px] rounded-full bg-emerald-300/20 blur-3xl">
+    </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
         <!-- Left Column: Copy + CTAs + Trust Chips -->
         <div class="lg:col-span-6 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#C6E6EB] shadow-sm mb-5">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#C6E6EB] shadow-sm mb-5">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span class="text-xs font-extrabold text-[#0A6073] tracking-tight">
               India's Trusted Home &amp; Online Healthcare
             </span>
           </div>
 
-          <h1 class="text-[2.25rem] sm:text-5xl xl:text-[3.6rem] font-black font-heading text-slate-900 leading-[1.08] tracking-tight mb-4">
+          <h1
+            class="text-[2.25rem] sm:text-5xl xl:text-[3.6rem] font-black font-heading text-slate-900 leading-[1.08] tracking-tight mb-4">
             Smarter Care,
             <span class="block text-gradient">Right at Home.</span>
           </h1>
 
           <p class="text-sm sm:text-base lg:text-[17px] text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-7">
-            Book verified doctors, schedule at-home diagnostic lab tests, and track prescriptions digitally — all from one calm, effortless platform.
+            Book verified doctors, schedule at-home diagnostic lab tests, and track prescriptions digitally — all from
+            one calm, effortless platform.
           </p>
 
           <!-- Primary CTAs -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 mb-7">
+          <div
+            class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 mb-7">
             <button (click)="isLoggedIn ? goToDashboard() : goToRegister()"
               class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#17A5B6] to-[#0A6073] hover:brightness-105 text-white text-sm font-extrabold shadow-xl shadow-[#0E93A5]/25 active:scale-95 transition-all">
               <i-lucide name="calendar-check" class="w-4 h-4"></i-lucide>
@@ -154,10 +165,14 @@
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-5 pt-2">
             <div class="flex items-center gap-2.5">
               <div class="flex -space-x-2">
-                <img src="https://randomuser.me/api/portraits/women/32.jpg" class="w-8 h-8 rounded-full ring-2 ring-white object-cover" alt="">
-                <img src="https://randomuser.me/api/portraits/men/45.jpg" class="w-8 h-8 rounded-full ring-2 ring-white object-cover" alt="">
-                <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-8 h-8 rounded-full ring-2 ring-white object-cover" alt="">
-                <span class="w-8 h-8 rounded-full ring-2 ring-white bg-[#0E93A5] text-white text-[10px] font-black flex items-center justify-center">+5K</span>
+                <img src="https://randomuser.me/api/portraits/women/32.jpg"
+                  class="w-8 h-8 rounded-full ring-2 ring-white object-cover" alt="">
+                <img src="https://randomuser.me/api/portraits/men/45.jpg"
+                  class="w-8 h-8 rounded-full ring-2 ring-white object-cover" alt="">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg"
+                  class="w-8 h-8 rounded-full ring-2 ring-white object-cover" alt="">
+                <span
+                  class="w-8 h-8 rounded-full ring-2 ring-white bg-[#0E93A5] text-white text-[10px] font-black flex items-center justify-center">+5K</span>
               </div>
               <div class="text-left">
                 <div class="flex items-center gap-0.5 text-amber-400">
@@ -182,7 +197,8 @@
 
         <!-- Right Column: Cartoon Illustration Showcase -->
         <div class="lg:col-span-6 relative">
-          <div class="relative rounded-[32px] p-2.5 bg-white/90 border border-white shadow-[0_24px_60px_rgba(10,96,115,0.14)]">
+          <div
+            class="relative rounded-[32px] p-2.5 bg-white/90 border border-white shadow-[0_24px_60px_rgba(10,96,115,0.14)]">
             <div class="hero-slideshow relative w-full aspect-[16/10] rounded-[24px] overflow-hidden bg-[#EAF4F5]">
               @for (slide of heroImages; track slide.url; let i = $index) {
               <div class="hero-slide absolute inset-0" [class.hero-slide--active]="activeHeroImage === i">
@@ -196,8 +212,7 @@
               <div class="flex items-center gap-1.5 flex-wrap">
                 @for (slide of heroImages; track slide.url; let i = $index) {
                 <button (click)="goToHeroImage(i)" type="button"
-                  class="px-3 py-1.5 rounded-full text-[11px] font-extrabold transition-all"
-                  [ngClass]="activeHeroImage === i
+                  class="px-3 py-1.5 rounded-full text-[11px] font-extrabold transition-all" [ngClass]="activeHeroImage === i
                     ? 'bg-[#0E93A5] text-white shadow-sm'
                     : 'bg-[#EAF4F5] text-[#0A6073] hover:bg-[#D5ECEF]'">
                   {{ i === 0 ? 'Doctor Care' : (i === 1 ? 'Video Consult' : 'Home Labs') }}
@@ -212,7 +227,8 @@
           </div>
 
           <!-- Floating Top-Left Pill -->
-          <div class="hidden sm:flex items-center gap-2.5 absolute z-20 -top-4 -left-4 bg-white rounded-2xl px-3.5 py-2.5 shadow-lg border border-[#D4EBEF]">
+          <div
+            class="hidden sm:flex items-center gap-2.5 absolute z-20 -top-4 -left-4 bg-white rounded-2xl px-3.5 py-2.5 shadow-lg border border-[#D4EBEF]">
             <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <i-lucide name="badge-check" class="w-5 h-5"></i-lucide>
             </span>
@@ -223,7 +239,8 @@
           </div>
 
           <!-- Floating Bottom-Right Pill -->
-          <div class="hidden sm:flex items-center gap-2.5 absolute z-20 -bottom-4 -right-3 bg-white rounded-2xl px-3.5 py-2.5 shadow-lg border border-[#D4EBEF]">
+          <div
+            class="hidden sm:flex items-center gap-2.5 absolute z-20 -bottom-4 -right-3 bg-white rounded-2xl px-3.5 py-2.5 shadow-lg border border-[#D4EBEF]">
             <span class="w-9 h-9 rounded-xl bg-[#EAF4F5] text-[#0E93A5] flex items-center justify-center">
               <i-lucide name="clock" class="w-5 h-5"></i-lucide>
             </span>
@@ -242,7 +259,8 @@
     <div class="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
       <button (click)="goToSpecialties()"
         class="group flex items-center gap-4 bg-white p-4 sm:p-5 rounded-3xl border border-[#D4EBEF] shadow-[0_12px_30px_rgba(14,147,165,0.08)] hover:border-[#0E93A5] hover:-translate-y-1 transition-all text-left">
-        <div class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-[#17A5B6] to-[#0A6073] text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform flex-shrink-0">
+        <div
+          class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-[#17A5B6] to-[#0A6073] text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform flex-shrink-0">
           <i-lucide name="stethoscope" class="w-6 h-6"></i-lucide>
         </div>
         <div class="flex-1 min-w-0">
@@ -253,7 +271,8 @@
 
       <button (click)="scrollToSection('labs')"
         class="group flex items-center gap-4 bg-white p-4 sm:p-5 rounded-3xl border border-[#D4EBEF] shadow-[0_12px_30px_rgba(14,147,165,0.08)] hover:border-emerald-400 hover:-translate-y-1 transition-all text-left">
-        <div class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform flex-shrink-0">
+        <div
+          class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform flex-shrink-0">
           <i-lucide name="flask-conical" class="w-6 h-6"></i-lucide>
         </div>
         <div class="flex-1 min-w-0">
@@ -267,7 +286,8 @@
   <!-- ══════════════════ STAT COUNTERS ══════════════════ -->
   <section class="py-10 sm:py-14 bg-[#F4FAFA]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="stats-trigger bg-white rounded-[28px] border border-[#D4EBEF] shadow-sm p-5 sm:p-7 grid grid-cols-2 sm:grid-cols-4 gap-5">
+      <div
+        class="stats-trigger bg-white rounded-[28px] border border-[#D4EBEF] shadow-sm p-5 sm:p-7 grid grid-cols-2 sm:grid-cols-4 gap-5">
         @for (stat of statCounters; track stat.label; let i = $index) {
         <div class="stat-card text-center px-2 py-2 relative"
           [ngClass]="i < 3 ? 'sm:border-r sm:border-[#EAF4F5]' : ''">
@@ -297,13 +317,15 @@
         </p>
       </div>
 
-      <div class="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0">
+      <div
+        class="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0">
         @for (step of howItWorks; track step.title; let i = $index) {
         <div
           class="how-step reveal flex-shrink-0 w-[265px] sm:w-auto snap-start group relative bg-[#F8FCFC] hover:bg-white rounded-3xl p-6 border border-[#E2F0F2] hover:border-[#0E93A5]/40 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
           [style.transition-delay]="(i * 80) + 'ms'">
           <div class="flex items-center justify-between mb-5">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#17A5B6] to-[#0A6073] text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <div
+              class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#17A5B6] to-[#0A6073] text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
               <i-lucide [name]="step.icon" class="w-5 h-5"></i-lucide>
             </div>
             <span class="px-2.5 py-1 rounded-full bg-[#EAF4F5] text-[#0A6073] text-xs font-black">
@@ -338,24 +360,30 @@
         </button>
       </div>
 
-      <div class="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0">
+      <div
+        class="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0">
         @for (service of services; track service.title; let i = $index) {
         <div (click)="filterDoctorsBySpecialty(service.specialty)"
           class="service-card reveal flex-shrink-0 w-[275px] sm:w-auto snap-start group relative overflow-hidden bg-white border border-[#D4EBEF] hover:border-[#0E93A5] rounded-3xl p-6 shadow-xs hover:shadow-[0_18px_40px_rgba(14,147,165,0.12)] hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between"
           [style.transition-delay]="(i * 60) + 'ms'">
           <!-- Subtle top-right teal accent circle -->
-          <div class="pointer-events-none absolute -top-8 -right-8 w-24 h-24 rounded-full bg-[#EAF4F5] group-hover:scale-150 transition-transform duration-500"></div>
+          <div
+            class="pointer-events-none absolute -top-8 -right-8 w-24 h-24 rounded-full bg-[#EAF4F5] group-hover:scale-150 transition-transform duration-500">
+          </div>
 
           <div class="relative z-10">
-            <div class="w-12 h-12 rounded-2xl bg-[#EAF4F5] border border-[#C6E6EB] text-[#0E93A5] group-hover:bg-gradient-to-br group-hover:from-[#17A5B6] group-hover:to-[#0A6073] group-hover:text-white group-hover:border-transparent flex items-center justify-center mb-4 shadow-xs group-hover:scale-105 transition-all duration-300">
+            <div
+              class="w-12 h-12 rounded-2xl bg-[#EAF4F5] border border-[#C6E6EB] text-[#0E93A5] group-hover:bg-gradient-to-br group-hover:from-[#17A5B6] group-hover:to-[#0A6073] group-hover:text-white group-hover:border-transparent flex items-center justify-center mb-4 shadow-xs group-hover:scale-105 transition-all duration-300">
               <i-lucide [name]="service.icon" class="w-6 h-6"></i-lucide>
             </div>
-            <h3 class="text-lg font-extrabold text-slate-900 mb-2 font-heading group-hover:text-[#0A6073] transition-colors">
+            <h3
+              class="text-lg font-extrabold text-slate-900 mb-2 font-heading group-hover:text-[#0A6073] transition-colors">
               {{ service.title }}
             </h3>
             <p class="text-slate-600 text-sm leading-relaxed">{{ service.desc }}</p>
           </div>
-          <div class="relative z-10 flex items-center gap-1.5 mt-5 pt-3 border-t border-[#EAF4F5] text-[#0E93A5] group-hover:text-[#0A6073] text-xs font-extrabold">
+          <div
+            class="relative z-10 flex items-center gap-1.5 mt-5 pt-3 border-t border-[#EAF4F5] text-[#0E93A5] group-hover:text-[#0A6073] text-xs font-extrabold">
             <span>Explore specialists</span>
             <i-lucide name="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i-lucide>
           </div>
@@ -404,7 +432,8 @@
               <img [src]="getDoctorImage(doc, i)" alt="{{ doc.fullName }}" loading="lazy" decoding="async"
                 (error)="onTestImgError($event, doc.fullName)"
                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
-              <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1 bg-white/95 text-[#0A6073] text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">
+              <span
+                class="absolute top-2.5 left-2.5 inline-flex items-center gap-1 bg-white/95 text-[#0A6073] text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">
                 <i-lucide name="badge-check" class="w-3 h-3 text-[#0E93A5]"></i-lucide> Verified
               </span>
               <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-sm"
@@ -415,7 +444,8 @@
 
             <div class="px-1.5 pb-1">
               <h3 class="text-base font-extrabold text-slate-900 font-heading truncate">{{ doc.fullName }}</h3>
-              <p class="text-xs font-semibold text-[#0E93A5] truncate mt-0.5">{{ doc.specialization || doc.specialty }}</p>
+              <p class="text-xs font-semibold text-[#0E93A5] truncate mt-0.5">{{ doc.specialization || doc.specialty }}
+              </p>
 
               <div class="flex items-center justify-between mt-3 mb-3.5 text-xs">
                 <span class="inline-flex items-center gap-1 font-bold text-slate-700">
@@ -479,14 +509,17 @@
       </div>
 
       <ng-container *ngIf="labs$ | async as labs; else loadingLabs">
-        <div class="bg-white rounded-[28px] border border-[#D4EBEF] shadow-sm overflow-hidden divide-y divide-[#EAF4F5]">
+        <div
+          class="bg-white rounded-[28px] border border-[#D4EBEF] shadow-sm overflow-hidden divide-y divide-[#EAF4F5]">
           @for (lab of labs; track lab.id; let i = $index) {
-          <div class="lab-row group flex flex-col sm:flex-row sm:items-center gap-4 p-4 sm:p-5 hover:bg-[#F7FCFC] transition-colors"
+          <div
+            class="lab-row group flex flex-col sm:flex-row sm:items-center gap-4 p-4 sm:p-5 hover:bg-[#F7FCFC] transition-colors"
             [class.opacity-70]="!(lab.available)">
 
             <!-- Thumbnail -->
             <div class="flex items-center gap-3.5 sm:gap-4 flex-1 min-w-0">
-              <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-[#EAF4F5] border border-[#D4EBEF] flex-shrink-0">
+              <div
+                class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-[#EAF4F5] border border-[#D4EBEF] flex-shrink-0">
                 <img [src]="getLabImage(lab, i)" alt="{{ lab.fullName || lab.name }}" loading="lazy" decoding="async"
                   (error)="onTestImgError($event, lab.fullName || lab.name)"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -500,7 +533,8 @@
                   <h3 class="text-[15px] sm:text-base font-extrabold text-slate-900 font-heading truncate max-w-full">
                     {{ lab.fullName || lab.name }}
                   </h3>
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-black uppercase tracking-wider bg-[#EAF4F5] text-[#0A6073]">
+                  <span
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-black uppercase tracking-wider bg-[#EAF4F5] text-[#0A6073]">
                     Partner Lab
                   </span>
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold"
@@ -528,8 +562,7 @@
                 class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-1.5"
                 [ngClass]="lab.available
                   ? 'bg-[#EAF4F5] text-[#0A6073] hover:bg-[#D5ECEF]'
-                  : 'bg-slate-100 text-slate-300 cursor-not-allowed'"
-                [disabled]="!(lab.available)">
+                  : 'bg-slate-100 text-slate-300 cursor-not-allowed'" [disabled]="!(lab.available)">
                 <i-lucide name="phone" class="w-3.5 h-3.5"></i-lucide>
                 <span>Call</span>
               </button>
@@ -578,11 +611,13 @@
             class="w-full h-auto rounded-[24px] object-cover" />
         </div>
 
-        <div class="absolute -bottom-4 -left-2 sm:-left-4 bg-white rounded-2xl shadow-lg border border-[#D4EBEF] px-4 py-3">
+        <div
+          class="absolute -bottom-4 -left-2 sm:-left-4 bg-white rounded-2xl shadow-lg border border-[#D4EBEF] px-4 py-3">
           <p class="text-2xl font-black text-[#0E93A5] font-heading leading-none">98%</p>
           <p class="text-[11px] text-slate-500 font-bold mt-1">Patient satisfaction</p>
         </div>
-        <div class="absolute -top-4 -right-2 sm:-right-4 bg-white rounded-2xl shadow-lg border border-[#D4EBEF] px-4 py-3">
+        <div
+          class="absolute -top-4 -right-2 sm:-right-4 bg-white rounded-2xl shadow-lg border border-[#D4EBEF] px-4 py-3">
           <p class="text-xl font-black text-emerald-500 font-heading leading-none">50K+</p>
           <p class="text-[11px] text-slate-500 font-bold mt-1">Patients served</p>
         </div>
@@ -596,9 +631,11 @@
         </h2>
         <div class="space-y-3.5">
           @for (item of whyChoose; track item.title; let i = $index) {
-          <div class="why-item flex gap-4 p-4 rounded-2xl bg-[#F8FCFC] hover:bg-[#EAF4F5]/60 border border-[#E2F0F2] transition-all"
+          <div
+            class="why-item flex gap-4 p-4 rounded-2xl bg-[#F8FCFC] hover:bg-[#EAF4F5]/60 border border-[#E2F0F2] transition-all"
             [style.transition-delay]="(i * 60) + 'ms'">
-            <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-white border border-[#C6E6EB] flex items-center justify-center shadow-xs">
+            <div
+              class="flex-shrink-0 w-11 h-11 rounded-xl bg-white border border-[#C6E6EB] flex items-center justify-center shadow-xs">
               <i-lucide [name]="item.icon" class="w-5 h-5 text-[#0E93A5]"></i-lucide>
             </div>
             <div>
@@ -613,7 +650,8 @@
   </section>
 
   <!-- ══════════════════ TESTIMONIALS (LIGHT TEAL BAND) ══════════════════ -->
-  <section id="testimonials" class="py-14 sm:py-20 bg-gradient-to-br from-[#EDF8F9] via-[#F4FAFA] to-[#E2F3F4] border-t border-[#D4EBEF]">
+  <section id="testimonials"
+    class="py-14 sm:py-20 bg-gradient-to-br from-[#EDF8F9] via-[#F4FAFA] to-[#E2F3F4] border-t border-[#D4EBEF]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-10 reveal">
         <span class="section-chip-dark">Patient Stories</span>
@@ -626,7 +664,8 @@
       </div>
 
       <ng-container *ngIf="(feedbacks$ | async) as realFeedbacks; else staticTestimonials">
-        <div class="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar px-1 pt-2 pb-4 md:p-0">
+        <div
+          class="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar px-1 pt-2 pb-4 md:p-0">
           @for (item of getDisplayTestimonials(realFeedbacks); track item.name + $index; let i = $index) {
           <div (click)="setTestimonial(i)"
             class="reveal flex-shrink-0 w-[82vw] max-w-[300px] md:w-auto md:max-w-none snap-center bg-white rounded-3xl p-5 sm:p-6 border border-[#D4EBEF] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between"
@@ -638,12 +677,14 @@
                     [ngClass]="s <= item.rating ? 'text-amber-400 [&>svg]:fill-amber-400' : 'text-slate-200'"
                     class="w-4 h-4"></i-lucide>
                 </div>
-                <span class="text-[11px] font-semibold text-slate-400">{{ item.date ? (item.date | date:'shortDate') : 'Verified' }}</span>
+                <span class="text-[11px] font-semibold text-slate-400">{{ item.date ? (item.date | date:'shortDate') :
+                  'Verified' }}</span>
               </div>
               <p class="text-slate-700 text-sm italic mb-4 leading-relaxed line-clamp-3">"{{ item.text }}"</p>
             </div>
             <div class="flex items-center gap-3 pt-3 border-t border-[#F0F7F8]">
-              <img [src]="item.avatar" [alt]="item.name" class="w-10 h-10 rounded-full object-cover ring-2 ring-[#0E93A5]/20">
+              <img [src]="item.avatar" [alt]="item.name"
+                class="w-10 h-10 rounded-full object-cover ring-2 ring-[#0E93A5]/20">
               <div class="min-w-0">
                 <p class="font-extrabold text-slate-900 text-sm truncate">{{ item.name }}</p>
                 <p class="text-[#0E93A5] text-xs font-semibold truncate">{{ item.subtitle }}</p>
@@ -655,7 +696,8 @@
       </ng-container>
 
       <ng-template #staticTestimonials>
-        <div class="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar px-1 pt-2 pb-4 md:p-0">
+        <div
+          class="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar px-1 pt-2 pb-4 md:p-0">
           @for (t of testimonials.slice(0, 3); track t.name; let i = $index) {
           <div (click)="setTestimonial(i)"
             class="reveal flex-shrink-0 w-[82vw] max-w-[300px] md:w-auto md:max-w-none snap-center bg-white rounded-3xl p-5 sm:p-6 border border-[#D4EBEF] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between">
@@ -692,7 +734,8 @@
         <h2 class="text-3xl sm:text-4xl font-black font-heading text-slate-900 mt-3 mb-2">
           Frequently <span class="text-gradient">Asked Questions</span>
         </h2>
-        <p class="text-slate-600 text-sm sm:text-base">Everything you need to know before booking your first appointment.</p>
+        <p class="text-slate-600 text-sm sm:text-base">Everything you need to know before booking your first
+          appointment.</p>
       </div>
 
       <div class="space-y-3 reveal">
@@ -704,7 +747,8 @@
             class="w-full flex items-center justify-between gap-4 p-5 text-left hover:bg-[#F4FAFA] transition-colors"
             [attr.aria-expanded]="openFaqIndex === i">
             <span class="font-bold text-slate-900 text-sm sm:text-base">{{ faq.q }}</span>
-            <div class="faq-chevron flex-shrink-0 w-8 h-8 rounded-full bg-[#EAF4F5] flex items-center justify-center transition-all duration-300"
+            <div
+              class="faq-chevron flex-shrink-0 w-8 h-8 rounded-full bg-[#EAF4F5] flex items-center justify-center transition-all duration-300"
               [class.faq-chevron--open]="openFaqIndex === i">
               <i-lucide name="chevron-down" class="w-4 h-4 text-[#0A6073]"></i-lucide>
             </div>
@@ -735,11 +779,14 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
         <div class="sm:col-span-2 space-y-4">
           <div class="flex items-center gap-2.5">
-            <img src="assets/hospital-athome-logo.jpg" alt="HospitalAthome" class="w-9 h-9 rounded-xl object-cover shadow-md" />
-            <span class="text-xl font-extrabold text-white font-heading">Hospital<span class="text-[#5ED4E2]">Athome</span></span>
+            <img src="assets/hospital-athome-logo.jpg" alt="HospitalAthome"
+              class="w-9 h-9 rounded-xl object-cover shadow-md" />
+            <span class="text-xl font-extrabold text-white font-heading">Hospital<span
+                class="text-[#5ED4E2]">Athome</span></span>
           </div>
           <p class="text-sm leading-relaxed max-w-sm text-[#A9CFD5]">
-            India's trusted multi-specialty healthcare platform connecting patients with verified doctors for in-clinic, video, and home-visit consultations.
+            India's trusted multi-specialty healthcare platform connecting patients with verified doctors for in-clinic,
+            video, and home-visit consultations.
           </p>
           <div class="flex items-center gap-2.5 pt-2">
             @for (social of socialLinks; track social.label) {
@@ -759,7 +806,8 @@
             <li><a href="#doctors" class="hover:text-white transition-colors">Find a Specialist</a></li>
             <li><a href="#labs" class="hover:text-white transition-colors">Diagnostic Labs</a></li>
             <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
-            <li><button (click)="goToDoctorRegister()" class="hover:text-white transition-colors">For Doctors</button></li>
+            <li><button (click)="goToDoctorRegister()" class="hover:text-white transition-colors">For Doctors</button>
+            </li>
             <li><button (click)="goToLabRegister()" class="hover:text-white transition-colors">For Labs</button></li>
           </ul>
         </div>
@@ -777,7 +825,8 @@
             </li>
             <li class="flex items-center gap-2.5">
               <i-lucide name="mail" class="w-4 h-4 text-[#5ED4E2] flex-shrink-0"></i-lucide>
-              <a href="mailto:hello@hospitalathome.in" class="hover:text-white transition-colors">hello&#64;hospitalathome.in</a>
+              <a href="mailto:hello@hospitalathome.in"
+                class="hover:text-white transition-colors">hello&#64;hospitalathome.in</a>
             </li>
             <li class="flex items-center gap-2.5">
               <i-lucide name="clock" class="w-4 h-4 text-[#5ED4E2] flex-shrink-0"></i-lucide>
@@ -790,8 +839,10 @@
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#9CC4CA]">
         <p>© 2025 HospitalAthome · All rights reserved.</p>
         <div class="flex gap-5">
-          <a (click)="openLegalModal('privacy')" class="hover:text-white transition-colors cursor-pointer">Privacy Policy</a>
-          <a (click)="openLegalModal('terms')" class="hover:text-white transition-colors cursor-pointer">Terms of Service</a>
+          <a (click)="openLegalModal('privacy')" class="hover:text-white transition-colors cursor-pointer">Privacy
+            Policy</a>
+          <a (click)="openLegalModal('terms')" class="hover:text-white transition-colors cursor-pointer">Terms of
+            Service</a>
         </div>
       </div>
     </div>
@@ -808,21 +859,32 @@
     </div>
   </div>
 
-  <!-- Floating Scroll-to-Top / Quick Specialist Card -->
-  <div *ngIf="navScrolled" class="fixed bottom-20 right-4 sm:bottom-8 sm:right-8 z-50 flex flex-col items-end gap-3">
+  <!-- Floating Scroll-to-Top / Quick Specialist Pop-Out Cutout Card -->
+  <div *ngIf="navScrolled" class="fixed bottom-20 right-4 sm:bottom-6 sm:right-7 z-50 flex flex-col items-end gap-3">
     <div (click)="scrollToDoctorSection()"
-      class="hidden sm:flex items-center cursor-pointer group active:scale-95 transition-transform">
-      <div class="flex items-center justify-between bg-gradient-to-r from-[#17A5B6] to-[#0A6073] rounded-2xl shadow-2xl shadow-[#0A6073]/30 overflow-hidden hover:scale-[1.02] transition-transform border border-white/20 w-[330px] h-[126px] relative">
-        <div class="flex-1 flex flex-col gap-1.5 p-4 pr-2 relative z-10">
+      class="hidden sm:flex items-center cursor-pointer group active:scale-95 transition-transform pt-8">
+      <div
+        class="relative flex items-center bg-gradient-to-r from-[#17A5B6] to-[#0A6073] rounded-[24px] shadow-[0_18px_45px_rgba(10,96,115,0.38)] hover:shadow-[0_22px_55px_rgba(10,96,115,0.48)] transition-all border border-white/25 w-[348px] h-[122px] overflow-visible">
+        <!-- Subtle inner glow (clipped inside its own rounded container) -->
+        <div class="pointer-events-none absolute inset-0 rounded-[24px] overflow-hidden">
+          <div class="absolute -bottom-8 -left-8 w-28 h-28 rounded-full bg-white/10 blur-2xl"></div>
+        </div>
+
+        <!-- Left Text & CTA -->
+        <div class="relative z-10 w-[62%] flex flex-col gap-1.5 pl-5 pr-2">
           <span class="text-[9px] font-black text-emerald-200 tracking-[0.18em] uppercase">Specialist Care</span>
-          <h3 class="text-white font-extrabold text-sm leading-tight">Book with an expert today</h3>
-          <button (click)="scrollToDoctorSection(); $event.stopPropagation()"
-            class="mt-1.5 self-start bg-white text-[#0A6073] text-[10px] font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider flex items-center gap-1 shadow-sm">
+          <h3 class="text-white font-extrabold text-[14.5px] leading-snug">Book with an expert today</h3>
+          <button (click)="scrollToDoctorSection(); $event.stopPropagation()" class="mt-1 self-start bg-white hover:bg-[#EAF4F5] text-[#0A6073] text-[10px] font-black px-3.5 py-1.5
+                  rounded-full uppercase tracking-wider flex items-center gap-1 shadow-sm transition-colors">
             Explore <i-lucide name="arrow-right" class="w-3 h-3"></i-lucide>
           </button>
         </div>
-        <div class="relative w-[112px] h-full overflow-hidden flex-shrink-0">
-          <img src="assets/doctor/doctor-card.png" class="w-full h-full object-cover" alt="Specialist">
+
+        <!-- Right Pop-Out Doctor Cutout (Compact arms-crossed pose) -->
+        <div
+          class="pointer-events-none absolute right-2 bottom-0 w-[132px] h-[185px] rounded-br-[24px] overflow-hidden z-20">
+          <img src="assets/doctor/doctor-cutout-v2.png" alt="Specialist Doctor"
+            class="absolute right-0 bottom-0 h-[172px] w-auto object-contain object-bottom drop-shadow-[0_10px_18px_rgba(0,0,0,0.28)] group-hover:-translate-y-1 transition-transform duration-300" />
         </div>
       </div>
     </div>
