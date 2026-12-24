@@ -23,7 +23,7 @@ export class HeaderComponent implements OnInit {
   @Input() showMenuButton: boolean = true;
   @Output() toggleMenu = new EventEmitter<void>();
 
-  isDarkMode: boolean = true;
+  isDarkMode: boolean = false;
   isDoctor: boolean = false;
   isAvailable: boolean = true;
   isTogglingAvailability: boolean = false;
@@ -49,8 +49,10 @@ export class HeaderComponent implements OnInit {
     this.isDarkMode = !this.isDarkMode;
     if (this.isDarkMode) {
       document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
     } else {
       document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
     }
   }
 
