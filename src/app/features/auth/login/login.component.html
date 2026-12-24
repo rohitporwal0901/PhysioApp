@@ -1,75 +1,74 @@
-<div class="login-shell min-h-screen flex bg-[#0b1120] relative overflow-hidden">
+<div class="login-shell min-h-screen flex bg-[#F4FAFA] relative overflow-hidden">
+
+    <!-- Subtle Light Ambient Glows -->
+    <div class="pointer-events-none absolute -top-28 -left-24 w-96 h-96 rounded-full bg-[#17A5B6]/15 blur-[110px]"></div>
+    <div class="pointer-events-none absolute -bottom-28 -right-24 w-96 h-96 rounded-full bg-emerald-300/20 blur-[110px]"></div>
 
     <!-- ═══════════════════════════════════════════
-         MOBILE / APK AMBIENT BACKGROUND
+         LEFT PANEL — LIGHT CAREWELL HERO (WEB)
     ═══════════════════════════════════════════ -->
-    <div class="lg:hidden absolute inset-0 z-0 pointer-events-none">
-        <img src="assets/hero/doctor-care.jpg" class="w-full h-full object-cover opacity-25" alt="">
-        <div class="absolute inset-0 bg-gradient-to-b from-[#0b1120]/80 via-[#0b1120]/90 to-[#070b14]"></div>
-        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-emerald-500/20 blur-[90px]"></div>
-    </div>
+    <div class="hidden lg:flex lg:w-[50%] xl:w-[52%] relative flex-col justify-between p-10 xl:p-14 bg-gradient-to-br from-[#EAF6F8] via-[#F4FAFA] to-[#E2F3F1] border-r border-[#D4EBEF]">
 
-    <!-- ═══════════════════════════════════════════
-         LEFT PANEL — SIMPLE BRANDING HERO (WEB)
-    ═══════════════════════════════════════════ -->
-    <div class="hidden lg:flex lg:w-[50%] xl:w-[52%] relative flex-col overflow-hidden">
-        <div class="absolute inset-0">
-            <img src="assets/hero/doctor-care.jpg" alt="HospitalAthome" class="w-full h-full object-cover object-center">
-            <div class="absolute inset-0 bg-gradient-to-br from-[#052924]/90 via-[#09332f]/75 to-[#0b1120]/85"></div>
-            <div class="absolute top-[15%] -left-20 w-96 h-96 rounded-full bg-emerald-400/20 blur-[120px]"></div>
-            <div class="absolute bottom-[10%] -right-16 w-80 h-80 rounded-full bg-teal-400/15 blur-[110px]"></div>
-        </div>
+        <!-- Brand Logo -->
+        <a routerLink="/" class="flex items-center gap-3 w-fit group relative z-10">
+            <img src="assets/hospital-athome-logo.jpg" alt="HospitalAthome"
+                class="w-11 h-11 rounded-2xl object-cover shadow-md ring-2 ring-[#17A5B6]/20 group-hover:scale-105 transition-transform">
+            <div>
+                <span class="text-2xl font-black text-slate-900 font-heading tracking-tight block leading-none">
+                    Hospital<span class="text-[#0E93A5]">Athome</span>
+                </span>
+                <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#0A6073]/75">Expert Care at Home</span>
+            </div>
+        </a>
 
-        <div class="relative z-10 flex flex-col justify-between h-full p-10 xl:p-14">
-            <!-- Brand Logo -->
-            <a routerLink="/" class="flex items-center gap-3 w-fit group">
-                <img src="assets/hospital-athome-logo.jpg" alt="HospitalAthome"
-                    class="w-11 h-11 rounded-2xl object-cover shadow-lg ring-2 ring-white/20 group-hover:scale-105 transition-transform">
-                <div>
-                    <span class="text-2xl font-black text-white font-heading tracking-tight block leading-none">
-                        Hospital<span class="text-emerald-400">Athome</span>
-                    </span>
-                    <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-200/75">Expert Care at Home</span>
-                </div>
-            </a>
-
-            <!-- Simple, Clean Hero Copy -->
-            <div class="my-auto max-w-lg">
-                <h2 class="text-5xl xl:text-6xl font-black text-white leading-[1.08] tracking-tight font-heading mb-4">
+        <!-- Center Copy + Cartoon Illustration -->
+        <div class="my-auto py-6 max-w-xl space-y-6 relative z-10">
+            <div>
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#C6E6EB] shadow-xs text-[11px] font-extrabold text-[#0A6073] mb-4">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Trusted by 5,000+ Families
+                </span>
+                <h2 class="text-4xl xl:text-5xl font-black text-slate-900 leading-[1.08] tracking-tight font-heading mb-3">
                     Care Delivered<br>
-                    <span class="text-emerald-400">at Your Home.</span>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-[#0E93A5] to-[#10B981]">Right at Home.</span>
                 </h2>
-                <p class="text-slate-200/85 text-base xl:text-lg leading-relaxed font-medium max-w-md">
+                <p class="text-slate-600 text-sm xl:text-base leading-relaxed max-w-md">
                     Verified doctors, physiotherapists &amp; diagnostic labs — simple, secure, and right on your schedule.
                 </p>
             </div>
 
-            <!-- Trust Stats Footer -->
-            <div class="flex items-center gap-5 text-white/80 text-xs font-extrabold tracking-widest uppercase">
-                <span class="flex items-center gap-1.5">
-                    <span class="text-emerald-400 text-sm font-black">500+</span> Patients
-                </span>
-                <span class="w-1 h-1 rounded-full bg-white/30"></span>
-                <span class="flex items-center gap-1.5">
-                    <span class="text-emerald-400 text-sm font-black">15+</span> Specialists
-                </span>
-                <span class="w-1 h-1 rounded-full bg-white/30"></span>
-                <span class="flex items-center gap-1.5">
-                    <span class="text-emerald-400 text-sm font-black">98%</span> Success
-                </span>
+            <!-- Custom Cartoon Illustration Frame -->
+            <div class="rounded-[28px] p-2.5 bg-white/95 border border-white shadow-[0_20px_50px_rgba(14,147,165,0.14)]">
+                <img src="assets/landing/hero-care.svg" alt="HospitalAthome Care"
+                    class="w-full h-auto rounded-[20px] object-cover" />
             </div>
+        </div>
+
+        <!-- Trust Stats Footer -->
+        <div class="flex items-center gap-5 text-[#0A6073] text-xs font-extrabold tracking-wider uppercase relative z-10">
+            <span class="flex items-center gap-1.5">
+                <span class="text-[#0E93A5] text-sm font-black">500+</span> Patients
+            </span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#17A5B6]/40"></span>
+            <span class="flex items-center gap-1.5">
+                <span class="text-[#0E93A5] text-sm font-black">15+</span> Specialists
+            </span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#17A5B6]/40"></span>
+            <span class="flex items-center gap-1.5">
+                <span class="text-emerald-600 text-sm font-black">98%</span> Satisfaction
+            </span>
         </div>
     </div>
 
     <!-- ═══════════════════════════════════════════
-         RIGHT PANEL — LOGIN FORM (WEB & APK)
+         RIGHT PANEL — CLEAN LIGHT LOGIN FORM
     ═══════════════════════════════════════════ -->
-    <div class="flex-1 flex flex-col justify-between px-5 sm:px-10 py-6 lg:py-10 relative z-10 overflow-y-auto bg-transparent lg:bg-[#0f1623]">
+    <div class="flex-1 flex flex-col justify-between px-4 sm:px-10 py-6 lg:py-10 relative z-10 overflow-y-auto">
 
         <!-- Top Back Link (Desktop) -->
         <div class="hidden lg:flex items-center justify-end">
             <a routerLink="/"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-300 hover:text-white transition-all">
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#EAF4F5] border border-[#C6E6EB] text-xs font-extrabold text-[#0A6073] shadow-xs transition-all">
                 <i-lucide name="arrow-left" class="w-3.5 h-3.5"></i-lucide>
                 Back to Website
             </a>
@@ -79,81 +78,75 @@
         <div class="flex-1 flex flex-col items-center justify-center w-full py-4">
             <div class="w-full max-w-[420px]">
 
-                <!-- Mobile APK Brand Header -->
+                <!-- Mobile Brand Header -->
                 <div class="flex flex-col items-center text-center mb-6 lg:hidden fade-in-up">
-                    <div class="w-16 h-16 rounded-2xl p-0.5 bg-gradient-to-br from-emerald-400 to-teal-600 shadow-xl shadow-emerald-500/25 mb-3">
+                    <div class="w-16 h-16 rounded-2xl p-0.5 bg-gradient-to-br from-[#17A5B6] to-[#0A6073] shadow-xl shadow-[#0E93A5]/25 mb-3">
                         <img src="assets/hospital-athome-logo.jpg" alt="HospitalAthome" class="w-full h-full rounded-[14px] object-cover">
                     </div>
-                    <h2 class="text-2xl font-black text-white font-heading tracking-tight leading-none">
-                        Hospital<span class="text-emerald-400">Athome</span>
+                    <h2 class="text-2xl font-black text-slate-900 font-heading tracking-tight leading-none">
+                        Hospital<span class="text-[#0E93A5]">Athome</span>
                     </h2>
-                    <p class="text-[10px] font-bold tracking-[0.25em] uppercase text-emerald-300/70 mt-1.5">
+                    <p class="text-[10px] font-extrabold tracking-[0.22em] uppercase text-[#0A6073]/70 mt-1.5">
                         Expert Care, Where You Are
                     </p>
                 </div>
 
-                <!-- Form Card Surface -->
-                <div class="rounded-[28px] p-6 sm:p-8 bg-[#141c28]/90 lg:bg-[#1a2232]/90 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/40 fade-in-up">
+                <!-- Pure White Light Card -->
+                <div class="rounded-[30px] p-6 sm:p-8 bg-white/95 backdrop-blur-xl border border-[#D4EBEF] shadow-[0_24px_60px_rgba(14,147,165,0.12)] fade-in-up">
 
                     <!-- Heading -->
                     <div class="mb-6 text-center lg:text-left">
-                        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-heading">
+                        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-heading">
                             Welcome Back <span class="inline-block animate-wave ml-0.5">👋</span>
                         </h1>
-                        <p class="text-xs sm:text-sm text-slate-400 font-medium mt-1">
+                        <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">
                             Sign in to access your healthcare portal.
                         </p>
                     </div>
 
                     <!-- Error Alert -->
                     <div *ngIf="errorMessage"
-                        class="mb-4 flex items-start gap-2.5 p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 animate-shake">
-                        <i-lucide name="alert-circle" class="w-4 h-4 text-rose-400 mt-0.5 flex-shrink-0"></i-lucide>
-                        <p class="text-xs sm:text-sm text-rose-200 font-semibold leading-snug">{{ errorMessage }}</p>
+                        class="mb-4 flex items-start gap-2.5 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 animate-shake">
+                        <i-lucide name="alert-circle" class="w-4 h-4 text-rose-500 mt-0.5 flex-shrink-0"></i-lucide>
+                        <p class="text-xs sm:text-sm text-rose-700 font-semibold leading-snug">{{ errorMessage }}</p>
                     </div>
 
                     <!-- Login Form -->
                     <form (ngSubmit)="login()" class="space-y-4">
-                        <!-- Email Field -->
+                        <!-- Email Field (Flexbox — Zero Overlap) -->
                         <div class="space-y-1.5">
-                            <label for="email" class="block text-[11px] font-extrabold text-slate-300 uppercase tracking-wider ml-1">
+                            <label for="email" class="block text-[11px] font-extrabold text-[#0A6073] uppercase tracking-wider ml-1">
                                 Email Address
                             </label>
-                            <div class="relative flex items-center">
-                                <span class="absolute left-0 inset-y-0 w-12 flex items-center justify-center pointer-events-none z-10 text-emerald-400">
-                                    <i-lucide name="mail" class="w-[18px] h-[18px]"></i-lucide>
-                                </span>
+                            <div class="flex items-center gap-3 h-13 px-4 py-3 rounded-2xl bg-[#F4FAFA] border border-[#C6E6EB] focus-within:border-[#0E93A5] focus-within:ring-2 focus-within:ring-[#0E93A5]/20 focus-within:bg-white transition-all">
+                                <i-lucide name="mail" class="w-[18px] h-[18px] text-[#0E93A5] flex-shrink-0"></i-lucide>
                                 <input id="email" type="email" [(ngModel)]="email" name="email" required
                                     placeholder="name@example.com"
-                                    style="padding-left: 3rem;"
-                                    class="w-full pr-4 py-3.5 rounded-2xl bg-[#0f1623] border border-slate-700/80 text-white text-sm font-semibold placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/25 transition-all" />
+                                    class="flex-1 min-w-0 bg-transparent border-0 p-0 text-slate-900 text-sm font-semibold placeholder:text-slate-400 focus:outline-none" />
                             </div>
                         </div>
 
-                        <!-- Password Field -->
+                        <!-- Password Field (Flexbox — Zero Overlap) -->
                         <div class="space-y-1.5">
-                            <label for="password" class="block text-[11px] font-extrabold text-slate-300 uppercase tracking-wider ml-1">
+                            <label for="password" class="block text-[11px] font-extrabold text-[#0A6073] uppercase tracking-wider ml-1">
                                 Password
                             </label>
-                            <div class="relative flex items-center">
-                                <span class="absolute left-0 inset-y-0 w-12 flex items-center justify-center pointer-events-none z-10 text-emerald-400">
-                                    <i-lucide name="lock" class="w-[18px] h-[18px]"></i-lucide>
-                                </span>
+                            <div class="flex items-center gap-3 h-13 px-4 py-3 rounded-2xl bg-[#F4FAFA] border border-[#C6E6EB] focus-within:border-[#0E93A5] focus-within:ring-2 focus-within:ring-[#0E93A5]/20 focus-within:bg-white transition-all">
+                                <i-lucide name="lock" class="w-[18px] h-[18px] text-[#0E93A5] flex-shrink-0"></i-lucide>
                                 <input id="password" [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" name="password" required
                                     placeholder="Enter your password"
-                                    style="padding-left: 3rem;"
-                                    class="w-full pr-12 py-3.5 rounded-2xl bg-[#0f1623] border border-slate-700/80 text-white text-sm font-semibold placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/25 transition-all" />
+                                    class="flex-1 min-w-0 bg-transparent border-0 p-0 text-slate-900 text-sm font-semibold placeholder:text-slate-400 focus:outline-none" />
                                 <button type="button" (click)="togglePassword()"
                                     aria-label="Toggle password visibility"
-                                    class="absolute right-3.5 p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 transition-colors z-10">
+                                    class="p-1 rounded-lg text-slate-400 hover:text-[#0E93A5] transition-colors flex-shrink-0">
                                     <i-lucide [name]="showPassword ? 'eye-off' : 'eye'" class="w-4 h-4"></i-lucide>
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Primary Emerald CTA -->
+                        <!-- Primary Carewell Teal CTA -->
                         <button type="submit" [disabled]="isLoading"
-                            class="mt-2 w-full h-14 rounded-2xl font-extrabold text-sm tracking-wide text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 shadow-lg shadow-emerald-500/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                            class="mt-2 w-full h-14 rounded-2xl font-extrabold text-sm tracking-wide text-white bg-gradient-to-r from-[#17A5B6] to-[#0A6073] hover:brightness-105 shadow-lg shadow-[#0E93A5]/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
                             <ng-container *ngIf="!isLoading">
                                 <span>Sign In to Portal</span>
                                 <i-lucide name="arrow-right" class="w-4 h-4"></i-lucide>
@@ -167,37 +160,37 @@
 
                     <!-- Divider -->
                     <div class="flex items-center gap-3 my-6">
-                        <div class="flex-1 h-px bg-slate-700/70"></div>
-                        <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.18em] whitespace-nowrap">
+                        <div class="flex-1 h-px bg-[#E2F0F2]"></div>
+                        <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.16em] whitespace-nowrap">
                             New to HospitalAthome?
                         </span>
-                        <div class="flex-1 h-px bg-slate-700/70"></div>
+                        <div class="flex-1 h-px bg-[#E2F0F2]"></div>
                     </div>
 
-                    <!-- Sleek 3-Column Join Tiles (Both Web & Mobile APK) -->
+                    <!-- Unified Carewell Teal 3-Column Join Tiles -->
                     <div class="grid grid-cols-3 gap-2.5">
                         <a routerLink="/patient/register"
-                            class="flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-2xl bg-[#0f1623] border border-slate-700/70 hover:border-rose-400/50 active:scale-95 transition-all group">
-                            <span class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                            class="flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-2xl bg-[#F4FAFA] border border-[#D4EBEF] hover:border-[#0E93A5] hover:bg-[#EAF4F5] active:scale-95 transition-all group">
+                            <span class="w-9 h-9 rounded-xl bg-white border border-[#C6E6EB] text-[#0E93A5] flex items-center justify-center shadow-xs group-hover:bg-[#0E93A5] group-hover:text-white transition-all">
                                 <i-lucide name="heart" class="w-4 h-4"></i-lucide>
                             </span>
-                            <span class="text-[11px] font-extrabold text-slate-200">Patient</span>
+                            <span class="text-[11px] font-extrabold text-slate-800">Patient</span>
                         </a>
 
                         <a routerLink="/doctor/register"
-                            class="flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-2xl bg-[#0f1623] border border-slate-700/70 hover:border-sky-400/50 active:scale-95 transition-all group">
-                            <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                            class="flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-2xl bg-[#F4FAFA] border border-[#D4EBEF] hover:border-[#0E93A5] hover:bg-[#EAF4F5] active:scale-95 transition-all group">
+                            <span class="w-9 h-9 rounded-xl bg-white border border-[#C6E6EB] text-[#0E93A5] flex items-center justify-center shadow-xs group-hover:bg-[#0E93A5] group-hover:text-white transition-all">
                                 <i-lucide name="stethoscope" class="w-4 h-4"></i-lucide>
                             </span>
-                            <span class="text-[11px] font-extrabold text-slate-200">Doctor</span>
+                            <span class="text-[11px] font-extrabold text-slate-800">Doctor</span>
                         </a>
 
                         <a routerLink="/lab/register"
-                            class="flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-2xl bg-[#0f1623] border border-slate-700/70 hover:border-emerald-400/50 active:scale-95 transition-all group">
-                            <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                            class="flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-2xl bg-[#F4FAFA] border border-[#D4EBEF] hover:border-[#0E93A5] hover:bg-[#EAF4F5] active:scale-95 transition-all group">
+                            <span class="w-9 h-9 rounded-xl bg-white border border-[#C6E6EB] text-[#0E93A5] flex items-center justify-center shadow-xs group-hover:bg-[#0E93A5] group-hover:text-white transition-all">
                                 <i-lucide name="microscope" class="w-4 h-4"></i-lucide>
                             </span>
-                            <span class="text-[11px] font-extrabold text-slate-200">Lab</span>
+                            <span class="text-[11px] font-extrabold text-slate-800">Lab</span>
                         </a>
                     </div>
                 </div>
@@ -205,7 +198,7 @@
                 <!-- Mobile Back to Website -->
                 <div class="mt-5 flex justify-center lg:hidden">
                     <a routerLink="/"
-                        class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-emerald-400 transition-colors">
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#D4EBEF] text-xs font-extrabold text-[#0A6073] shadow-xs hover:bg-[#EAF4F5] transition-colors">
                         <i-lucide name="arrow-left" class="w-3.5 h-3.5"></i-lucide>
                         Back to Website
                     </a>
@@ -214,7 +207,7 @@
         </div>
 
         <!-- Footer -->
-        <p class="text-center text-[10px] font-bold tracking-[0.22em] text-slate-500 uppercase pt-3">
+        <p class="text-center text-[10px] font-bold tracking-[0.2em] text-slate-400 uppercase pt-3">
             &copy; 2026 HospitalAthome &bull; All Rights Reserved
         </p>
     </div>

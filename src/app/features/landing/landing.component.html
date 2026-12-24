@@ -626,10 +626,10 @@
       </div>
 
       <ng-container *ngIf="(feedbacks$ | async) as realFeedbacks; else staticTestimonials">
-        <div class="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar pb-3 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0">
+        <div class="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar px-1 pt-2 pb-4 md:p-0">
           @for (item of getDisplayTestimonials(realFeedbacks); track item.name + $index; let i = $index) {
           <div (click)="setTestimonial(i)"
-            class="reveal flex-shrink-0 w-[285px] md:w-auto snap-start bg-white rounded-3xl p-6 border border-[#D4EBEF] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between"
+            class="reveal flex-shrink-0 w-[82vw] max-w-[300px] md:w-auto md:max-w-none snap-center bg-white rounded-3xl p-5 sm:p-6 border border-[#D4EBEF] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between"
             [ngClass]="i === (activeTestimonial % 3) ? 'ring-2 ring-[#0E93A5]/30' : ''">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
@@ -640,7 +640,7 @@
                 </div>
                 <span class="text-[11px] font-semibold text-slate-400">{{ item.date ? (item.date | date:'shortDate') : 'Verified' }}</span>
               </div>
-              <p class="text-slate-700 text-sm italic mb-5 leading-relaxed">"{{ item.text }}"</p>
+              <p class="text-slate-700 text-sm italic mb-4 leading-relaxed line-clamp-3">"{{ item.text }}"</p>
             </div>
             <div class="flex items-center gap-3 pt-3 border-t border-[#F0F7F8]">
               <img [src]="item.avatar" [alt]="item.name" class="w-10 h-10 rounded-full object-cover ring-2 ring-[#0E93A5]/20">
@@ -655,10 +655,10 @@
       </ng-container>
 
       <ng-template #staticTestimonials>
-        <div class="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar pb-3 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0">
+        <div class="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar px-1 pt-2 pb-4 md:p-0">
           @for (t of testimonials.slice(0, 3); track t.name; let i = $index) {
           <div (click)="setTestimonial(i)"
-            class="reveal flex-shrink-0 w-[285px] md:w-auto snap-start bg-white rounded-3xl p-6 border border-[#D4EBEF] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between">
+            class="reveal flex-shrink-0 w-[82vw] max-w-[300px] md:w-auto md:max-w-none snap-center bg-white rounded-3xl p-5 sm:p-6 border border-[#D4EBEF] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <div class="flex gap-0.5">
@@ -668,7 +668,7 @@
                 </div>
                 <span class="text-[11px] font-semibold text-slate-400">Verified Patient</span>
               </div>
-              <p class="text-slate-700 text-sm italic mb-5 leading-relaxed">"{{ t.text }}"</p>
+              <p class="text-slate-700 text-sm italic mb-4 leading-relaxed line-clamp-3">"{{ t.text }}"</p>
             </div>
             <div class="flex items-center gap-3 pt-3 border-t border-[#F0F7F8]">
               <img [src]="t.avatar" alt="" class="w-10 h-10 rounded-full object-cover ring-2 ring-[#0E93A5]/20">
@@ -741,14 +741,6 @@
           <p class="text-sm leading-relaxed max-w-sm text-[#A9CFD5]">
             India's trusted multi-specialty healthcare platform connecting patients with verified doctors for in-clinic, video, and home-visit consultations.
           </p>
-          <div class="flex flex-wrap gap-2 pt-1">
-            @for (badge of trustBadges; track badge.label) {
-            <div class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-full text-xs text-white font-semibold">
-              <i-lucide [name]="badge.icon" class="w-3.5 h-3.5 text-[#5ED4E2]"></i-lucide>
-              {{ badge.label }}
-            </div>
-            }
-          </div>
           <div class="flex items-center gap-2.5 pt-2">
             @for (social of socialLinks; track social.label) {
             <a [href]="social.url" target="_blank" [attr.aria-label]="social.label"
