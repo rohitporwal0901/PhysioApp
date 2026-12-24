@@ -79,7 +79,7 @@ export class SidebarComponent {
           { label: 'Dashboard', icon: 'layout-dashboard', path: '/doctor/dashboard' },
           { label: 'My Agenda', icon: 'calendar', path: '/doctor/agenda', badge: 'Today', badgeColor: 'bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400' },
           { label: 'My Patients', icon: 'users', path: '/doctor/patients' },
-          { label: 'Messages', icon: 'message-circle', path: '/doctor/chat' },
+          // { label: 'Messages', icon: 'message-circle', path: '/doctor/chat' },
           { label: 'Transactions', icon: 'receipt', path: '/doctor/transactions' },
           { label: 'My Profile', icon: 'user', path: '/doctor/profile' },
         ];
@@ -88,7 +88,7 @@ export class SidebarComponent {
           { label: 'My Dashboard', icon: 'layout-dashboard', path: '/patient/dashboard' },
           { label: 'Book Session', icon: 'calendar-plus', path: '/patient/book-appointment', badge: 'New', badgeColor: 'bg-status-success/10 text-status-success dark:bg-status-success/20' },
           { label: 'My Sessions', icon: 'activity', path: '/patient/sessions' },
-          { label: 'Messages', icon: 'message-circle', path: '/patient/chat' },
+          // { label: 'Messages', icon: 'message-circle', path: '/patient/chat' },
           { label: 'Diagnostic Labs', icon: 'microscope', path: '/patient/lab-services' },
           { label: 'My Profile', icon: 'user', path: '/patient/profile' },
         ];

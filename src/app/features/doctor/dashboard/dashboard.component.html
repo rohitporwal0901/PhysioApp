@@ -5,16 +5,19 @@
         class="relative overflow-hidden -mx-3 lg:mx-0 rounded-b-[30px] lg:rounded-[26px] px-5 pt-5 pb-7 lg:p-7 bg-gradient-to-br from-[#17A5B6] to-[#0A6073] dark:from-[#0b4d46] dark:via-[#0d3b3e] dark:to-[#0f2933] border-b lg:border border-white/15 shadow-xl shadow-emerald-900/25 text-white"
         style="padding-top: max(1.25rem, env(safe-area-inset-top, 0px));">
         <div class="pointer-events-none absolute -top-14 -right-12 w-52 h-52 rounded-full bg-white/10 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-14 -left-10 w-44 h-44 rounded-full bg-sky-300/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-14 -left-10 w-44 h-44 rounded-full bg-sky-300/15 blur-3xl">
+        </div>
 
         <div class="relative z-10 flex flex-col gap-4">
             <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/15 text-[11px] font-semibold text-white">
+                <span
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/15 text-[11px] font-semibold text-white">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
                     {{ greeting }}
                 </span>
                 <div class="flex items-center gap-2">
-                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/20 border border-white/10 text-[11px] font-bold text-white">
+                    <span
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/20 border border-white/10 text-[11px] font-bold text-white">
                         <i-lucide name="calendar" class="w-3.5 h-3.5 text-emerald-300"></i-lucide>
                         {{ todayDate | date:'EEE, MMM d, y' }}
                     </span>
@@ -33,14 +36,14 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-white shadow-xs"></span>
                         </span>
                     </button>
-                    <a [routerLink]="['/doctor/chat']" aria-label="Messages"
+                        aria-label="Messages"
                         class="lg:hidden relative w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center backdrop-blur-md active:scale-95 transition-all flex-shrink-0">
                         <i-lucide name="message-circle" class="w-[17px] h-[17px]"></i-lucide>
                         <span *ngIf="unreadChatCount > 0"
                             class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[9.5px] font-black flex items-center justify-center ring-2 ring-[#0E8392] dark:ring-[#0b4d46] shadow-sm">
                             {{ unreadChatCount > 99 ? '99+' : unreadChatCount }}
                         </span>
-                    </a>
+                    </a> -->
                     <button type="button" (click)="toggleDarkMode()" aria-label="Toggle dark mode"
                         class="lg:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center backdrop-blur-md active:scale-95 transition-all flex-shrink-0">
                         <i-lucide [name]="isDarkMode ? 'sun' : 'moon'" class="w-[17px] h-[17px]"></i-lucide>
@@ -72,7 +75,8 @@
     <section class="grid grid-cols-4 gap-2.5 sm:gap-3 lg:hidden">
         <a routerLink="/doctor/agenda"
             class="flex flex-col items-center gap-2 p-3 rounded-[20px] bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm active:scale-95 transition-all">
-            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
+            <div
+                class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
                 <i-lucide name="calendar" class="w-5 h-5"></i-lucide>
             </div>
             <span class="text-[11px] font-bold text-slate-700 dark:text-slate-200">Agenda</span>
@@ -80,7 +84,8 @@
 
         <a routerLink="/doctor/patients"
             class="flex flex-col items-center gap-2 p-3 rounded-[20px] bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm active:scale-95 transition-all">
-            <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-600 dark:text-sky-300 flex items-center justify-center">
+            <div
+                class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-600 dark:text-sky-300 flex items-center justify-center">
                 <i-lucide name="users" class="w-5 h-5"></i-lucide>
             </div>
             <span class="text-[11px] font-bold text-slate-700 dark:text-slate-200">Patients</span>
@@ -88,7 +93,8 @@
 
         <a routerLink="/doctor/transactions"
             class="flex flex-col items-center gap-2 p-3 rounded-[20px] bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm active:scale-95 transition-all">
-            <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-300 flex items-center justify-center">
+            <div
+                class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-300 flex items-center justify-center">
                 <i-lucide name="receipt" class="w-5 h-5"></i-lucide>
             </div>
             <span class="text-[11px] font-bold text-slate-700 dark:text-slate-200">Earnings</span>
@@ -96,7 +102,8 @@
 
         <a routerLink="/doctor/profile"
             class="flex flex-col items-center gap-2 p-3 rounded-[20px] bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm active:scale-95 transition-all">
-            <div class="w-11 h-11 rounded-2xl bg-violet-500/15 text-violet-600 dark:text-violet-300 flex items-center justify-center">
+            <div
+                class="w-11 h-11 rounded-2xl bg-violet-500/15 text-violet-600 dark:text-violet-300 flex items-center justify-center">
                 <i-lucide name="user" class="w-5 h-5"></i-lucide>
             </div>
             <span class="text-[11px] font-bold text-slate-700 dark:text-slate-200">Profile</span>
@@ -105,45 +112,55 @@
 
     <!-- ── Compact KPI Grid (2x2 Mobile / 4-col Desktop) ── -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="rounded-[22px] p-4 sm:p-5 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:border-emerald-500/40 transition-all">
+        <div
+            class="rounded-[22px] p-4 sm:p-5 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:border-emerald-500/40 transition-all">
             <div class="flex items-center justify-between mb-3">
                 <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
                     <i-lucide name="calendar-check" class="w-5 h-5"></i-lucide>
                 </div>
-                <span class="text-[9.5px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Today</span>
+                <span
+                    class="text-[9.5px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Today</span>
             </div>
-            <p class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-none">{{ stats.todayPatients }}</p>
+            <p class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-none">{{
+                stats.todayPatients }}</p>
             <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1.5">Patients Today</p>
         </div>
 
-        <div class="rounded-[22px] p-4 sm:p-5 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:border-amber-500/40 transition-all">
+        <div
+            class="rounded-[22px] p-4 sm:p-5 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:border-amber-500/40 transition-all">
             <div class="flex items-center justify-between mb-3">
                 <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
                     <i-lucide name="clock" class="w-5 h-5"></i-lucide>
                 </div>
-                <span class="text-[9.5px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300">Action</span>
+                <span
+                    class="text-[9.5px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300">Action</span>
             </div>
-            <p class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-none">{{ stats.pendingConfirmations }}</p>
+            <p class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-none">{{
+                stats.pendingConfirmations }}</p>
             <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1.5">Pending Requests</p>
         </div>
 
-        <div class="rounded-[22px] p-4 sm:p-5 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:border-sky-500/40 transition-all">
+        <div
+            class="rounded-[22px] p-4 sm:p-5 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:border-sky-500/40 transition-all">
             <div class="flex items-center justify-between mb-3">
                 <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center">
                     <i-lucide name="users" class="w-5 h-5"></i-lucide>
                 </div>
             </div>
-            <p class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-none">{{ stats.totalPatients }}</p>
+            <p class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-none">{{
+                stats.totalPatients }}</p>
             <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1.5">Total Patients</p>
         </div>
 
-        <div class="rounded-[22px] p-4 sm:p-5 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:border-violet-500/40 transition-all">
+        <div
+            class="rounded-[22px] p-4 sm:p-5 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:border-violet-500/40 transition-all">
             <div class="flex items-center justify-between mb-3">
                 <div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-500 flex items-center justify-center">
                     <i-lucide name="activity" class="w-5 h-5"></i-lucide>
                 </div>
             </div>
-            <p class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-none">{{ stats.activeSessions }}</p>
+            <p class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-none">{{
+                stats.activeSessions }}</p>
             <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1.5">Confirmed Sessions</p>
         </div>
     </section>
@@ -152,14 +169,17 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
         <!-- Left: Appointment Activity Panel -->
-        <section class="lg:col-span-8 rounded-[24px] bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm overflow-hidden">
-            <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-700/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <section
+            class="lg:col-span-8 rounded-[24px] bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm overflow-hidden">
+            <div
+                class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-700/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
                     <div class="w-1.5 h-5 rounded-full bg-emerald-500"></div>
                     <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
                         Appointment Activity
                     </h2>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                    <span
+                        class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
                         {{ filteredAppointments.length }}
                     </span>
                 </div>
@@ -187,7 +207,8 @@
                 <!-- Empty -->
                 <div *ngIf="!isLoading && filteredAppointments.length === 0"
                     class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center flex flex-col items-center">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mb-3">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mb-3">
                         <i-lucide name="calendar" class="w-6 h-6"></i-lucide>
                     </div>
                     <h4 class="text-sm font-extrabold text-slate-900 dark:text-white mb-1">No Appointments</h4>
@@ -207,11 +228,13 @@
                         </div>
 
                         <div class="flex items-center gap-3.5 pl-1.5">
-                            <div class="flex-shrink-0 w-[64px] h-[56px] rounded-xl flex flex-col items-center justify-center bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-xs">
+                            <div
+                                class="flex-shrink-0 w-[64px] h-[56px] rounded-xl flex flex-col items-center justify-center bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-xs">
                                 <span class="text-[15px] font-black text-slate-900 dark:text-white leading-none">
                                     {{ apt.time.split(' ')[0] }}
                                 </span>
-                                <span class="text-[9px] font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mt-1">
+                                <span
+                                    class="text-[9px] font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mt-1">
                                     {{ apt.time.split(' ')[1] || '' }}
                                 </span>
                             </div>
@@ -221,26 +244,30 @@
                                     <h3 class="text-[15px] font-extrabold text-slate-900 dark:text-white truncate">
                                         {{ apt.patientName }}
                                     </h3>
-                                    <span class="flex-shrink-0 px-2.5 py-0.5 text-[10px] font-extrabold rounded-full capitalize"
+                                    <span
+                                        class="flex-shrink-0 px-2.5 py-0.5 text-[10px] font-extrabold rounded-full capitalize"
                                         [ngClass]="getStatusClass(apt.status)">
                                         {{ apt.status }}
                                     </span>
                                 </div>
-                                <div class="flex flex-wrap items-center gap-2 mt-1.5 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400">
+                                <div
+                                    class="flex flex-wrap items-center gap-2 mt-1.5 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400">
                                     <span class="inline-flex items-center gap-1">
                                         <i-lucide name="calendar" class="w-3.5 h-3.5 text-slate-400"></i-lucide>
                                         {{ apt.date | date:'MMM d, y' }}
                                     </span>
                                     <span class="text-slate-300 dark:text-slate-600">&bull;</span>
                                     <span class="inline-flex items-center gap-1">
-                                        <i-lucide [name]="(apt.type || '').toLowerCase().includes('online') ? 'video' : 'map-pin'"
+                                        <i-lucide
+                                            [name]="(apt.type || '').toLowerCase().includes('online') ? 'video' : 'map-pin'"
                                             class="w-3.5 h-3.5 text-emerald-500"></i-lucide>
                                         {{ apt.type }}
                                     </span>
                                 </div>
                             </div>
 
-                            <div class="w-9 h-9 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
+                            <div
+                                class="w-9 h-9 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
                                 <i-lucide name="chevron-right" class="w-4 h-4"></i-lucide>
                             </div>
                         </div>
@@ -252,18 +279,22 @@
         <!-- Right: Pending Requests & Clinic Shortcuts (Desktop Sidebar Card) -->
         <aside class="lg:col-span-4 space-y-4">
             <!-- Status Action Card -->
-            <div class="rounded-[24px] p-5 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm space-y-4">
+            <div
+                class="rounded-[24px] p-5 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm space-y-4">
                 <div class="flex items-center gap-3">
                     <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0"
                         [ngClass]="stats.pendingConfirmations > 0 ? 'bg-amber-500/15 text-amber-500' : 'bg-emerald-500/15 text-emerald-500'">
-                        <i-lucide [name]="stats.pendingConfirmations > 0 ? 'clock' : 'check-circle-2'" class="w-5 h-5"></i-lucide>
+                        <i-lucide [name]="stats.pendingConfirmations > 0 ? 'clock' : 'check-circle-2'"
+                            class="w-5 h-5"></i-lucide>
                     </div>
                     <div>
                         <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-tight">
-                            {{ stats.pendingConfirmations > 0 ? stats.pendingConfirmations + ' Pending Request' + (stats.pendingConfirmations > 1 ? 's' : '') : 'All Caught Up!' }}
+                            {{ stats.pendingConfirmations > 0 ? stats.pendingConfirmations + ' Pending Request' +
+                            (stats.pendingConfirmations > 1 ? 's' : '') : 'All Caught Up!' }}
                         </h3>
                         <p class="text-[11.5px] text-slate-500 dark:text-slate-400 mt-0.5">
-                            {{ stats.pendingConfirmations > 0 ? 'Review and confirm patient slots.' : 'No unconfirmed bookings right now.' }}
+                            {{ stats.pendingConfirmations > 0 ? 'Review and confirm patient slots.' : 'No unconfirmed
+                            bookings right now.' }}
                         </p>
                     </div>
                 </div>
@@ -276,7 +307,8 @@
             </div>
 
             <!-- Compact Quick Links (Desktop) -->
-            <div class="hidden lg:block rounded-[24px] p-4 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm">
+            <div
+                class="hidden lg:block rounded-[24px] p-4 bg-white dark:bg-[#1a2232] border border-slate-200/80 dark:border-slate-700/70 shadow-sm">
                 <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 px-2 mb-2">Quick Access</p>
                 <div class="space-y-1">
                     <a routerLink="/doctor/patients"
@@ -285,7 +317,8 @@
                             <i-lucide name="users" class="w-4 h-4 text-sky-500"></i-lucide>
                             My Patients
                         </span>
-                        <i-lucide name="chevron-right" class="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 transition-transform"></i-lucide>
+                        <i-lucide name="chevron-right"
+                            class="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 transition-transform"></i-lucide>
                     </a>
                     <a routerLink="/doctor/transactions"
                         class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#111827] transition-colors group">
@@ -293,7 +326,8 @@
                             <i-lucide name="receipt" class="w-4 h-4 text-amber-500"></i-lucide>
                             Earnings &amp; Transactions
                         </span>
-                        <i-lucide name="chevron-right" class="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 transition-transform"></i-lucide>
+                        <i-lucide name="chevron-right"
+                            class="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 transition-transform"></i-lucide>
                     </a>
                     <a routerLink="/doctor/profile"
                         class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#111827] transition-colors group">
@@ -301,7 +335,8 @@
                             <i-lucide name="user" class="w-4 h-4 text-violet-500"></i-lucide>
                             Profile &amp; Fees
                         </span>
-                        <i-lucide name="chevron-right" class="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 transition-transform"></i-lucide>
+                        <i-lucide name="chevron-right"
+                            class="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 transition-transform"></i-lucide>
                     </a>
                 </div>
             </div>
